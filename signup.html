@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign up for Fixr</title>
+    <title>Sign up for UrbanFix</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -264,7 +264,7 @@
 <body>
 
     <div class="signup-wrapper">
-        <a href="index.html" class="logo">Fix<span class="accent">r</span></a>
+        <a href="index.html" class="logo">Urban<span class="accent">Fix</span></a>
         
         <div class="signup-card">
             <h1 class="title">Start your 14-day free trial</h1>
@@ -415,13 +415,13 @@
                 
                 if (response.ok) {
                     // Auto-login or redirect to login. We'll set session info and go to dashboard.
-                    localStorage.setItem('fixr_userId', result.userId);
-                    localStorage.setItem('fixr_role', result.role);
-                    localStorage.setItem('fixr_name', result.name);
-                    localStorage.setItem('fixr_plan', result.plan);
-                    if (result.token) localStorage.setItem('fixr_token', result.token);
+                    localStorage.setItem('urbanfix_userId', result.userId);
+                    localStorage.setItem('urbanfix_role', result.role);
+                    localStorage.setItem('urbanfix_name', result.name);
+                    localStorage.setItem('urbanfix_plan', result.plan);
+                    if (result.token) localStorage.setItem('urbanfix_token', result.token);
                     
-                    localStorage.setItem('fixr_signup_success', 'true');
+                    localStorage.setItem('urbanfix_signup_success', 'true');
                     window.location.href = 'login.html';
                 } else {
                     showToast(result.error || 'Something went wrong.');

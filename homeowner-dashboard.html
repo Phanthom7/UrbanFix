@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Dashboard — Fixr</title>
+    <title>My Dashboard — UrbanFix</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
@@ -365,7 +365,7 @@
 <body>
 
 <div class="topbar">
-    <a href="index.html" class="logo">Fix<span class="accent">r</span></a>
+    <a href="index.html" class="logo">Urban<span class="accent">Fix</span></a>
     <div class="topbar-right">
         <div class="user-pill">
             <div class="user-avatar" id="avatar-initials">?</div>
@@ -419,10 +419,10 @@
 <div id="toast-container"></div>
 
 <script>
-    const userId = localStorage.getItem('fixr_userId');
-    const role   = localStorage.getItem('fixr_role');
-    const name   = localStorage.getItem('fixr_name') || 'You';
-    const token  = localStorage.getItem('fixr_token');
+    const userId = localStorage.getItem('urbanfix_userId');
+    const role   = localStorage.getItem('urbanfix_role');
+    const name   = localStorage.getItem('urbanfix_name') || 'You';
+    const token  = localStorage.getItem('urbanfix_token');
 
     let _sessionExpired = false;
     async function authFetch(url, options = {}) {
@@ -875,7 +875,7 @@
                     <div class="es-icon">📋</div>
                     <h3>No requests yet</h3>
                     <p>Submit your first project request to get quotes from local pros.</p>
-                    <a href="get-quote.html" class="btn-cta">Get a Free Quote</a>
+                    <a href="intake-funnel.html" class="btn-cta">Get a Free Quote</a>
                 </div>`;
             return;
         }
@@ -1003,10 +1003,10 @@
     }
 
     function logout() {
-        localStorage.removeItem('fixr_userId');
-        localStorage.removeItem('fixr_role');
-        localStorage.removeItem('fixr_name');
-        localStorage.removeItem('fixr_token');
+        localStorage.removeItem('urbanfix_userId');
+        localStorage.removeItem('urbanfix_role');
+        localStorage.removeItem('urbanfix_name');
+        localStorage.removeItem('urbanfix_token');
         window.location.href = 'index.html';
     }
 

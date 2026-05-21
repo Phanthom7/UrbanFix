@@ -12,10 +12,10 @@ async function seedData() {
     console.log('🌱 Starting seed process...');
     
     // Find our test user Mike Reynolds
-    const usersSnap = await db.collection('users').where('email', '==', 'mike@fixr.test').get();
+    const usersSnap = await db.collection('users').where('email', '==', 'mike@urbanfix.test').get();
     
     if (usersSnap.empty) {
-        console.error('❌ Could not find Mike Reynolds (mike@fixr.test) in users collection. Run the curl registration test first.');
+        console.error('❌ Could not find Mike Reynolds (mike@urbanfix.test) in users collection. Run the curl registration test first.');
         process.exit(1);
     }
     

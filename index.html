@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fixr — Find Trusted Local Home Service Pros</title>
+    <title>UrbanFix — Find Trusted Local Home Service Pros</title>
     <meta name="description" content="Get matched with vetted local contractors for plumbing, electrical, HVAC, painting, and more. Free quotes in minutes. Spartanburg, SC and surrounding areas.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
     <style>
         :root {
             --orange: #C85A2A;
@@ -154,6 +155,21 @@
         }
         .quote-btn:hover { background: var(--orange-hover); transform: translateY(-2px); }
 
+        .trade-picker { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .trade-pick {
+            display: flex; align-items: center; gap: 10px;
+            padding: 13px 14px;
+            border: 1px solid var(--border); border-radius: 10px;
+            background: #FAFAF8; color: var(--ink);
+            text-decoration: none; font-weight: 600; font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        .trade-pick:hover {
+            border-color: var(--orange); background: #fff;
+            transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+        }
+        .tp-icon { font-size: 1.35rem; line-height: 1; color: var(--orange); display: inline-flex; }
+
         /* ── SECTION LAYOUT ── */
         .section { padding: 96px 40px; }
         .container { max-width: 1100px; margin: 0 auto; }
@@ -174,6 +190,7 @@
             gap: 16px; margin-top: 48px;
         }
         .service-card {
+            display: block; text-decoration: none; color: inherit;
             background: var(--cream); border: 1px solid var(--border);
             border-radius: 16px; padding: 28px 20px;
             text-align: center; cursor: pointer;
@@ -183,7 +200,7 @@
             border-color: var(--orange); background: #fff;
             transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.06);
         }
-        .service-icon { font-size: 2.2rem; margin-bottom: 12px; }
+        .service-icon { font-size: 2.2rem; margin-bottom: 12px; color: var(--orange); line-height: 1; }
         .service-name { font-weight: 600; font-size: 0.95rem; }
 
         /* ── HOW IT WORKS ── */
@@ -213,7 +230,7 @@
             background: var(--cream); border: 1px solid var(--border);
             border-radius: 16px; padding: 28px;
         }
-        .stars { color: var(--orange); font-size: 1rem; margin-bottom: 14px; letter-spacing: 2px; }
+        .stars { display: inline-flex; gap: 3px; color: var(--orange); font-size: 1rem; margin-bottom: 14px; }
         .testimonial-text { font-size: 0.95rem; color: var(--ink); margin-bottom: 20px; line-height: 1.7; font-style: italic; }
         .testimonial-author { font-weight: 700; font-size: 0.9rem; }
         .testimonial-location { font-size: 0.8rem; color: var(--muted); }
@@ -283,7 +300,7 @@
 <body>
 
     <nav>
-        <a href="#" class="logo">Fix<span class="r">r</span></a>
+        <a href="#" class="logo">Urban<span class="r">Fix</span></a>
         <div class="nav-links">
             <a href="#services" class="nav-link">Services</a>
             <a href="#how" class="nav-link">How it Works</a>
@@ -298,11 +315,11 @@
         <div class="hero-glow-2"></div>
         <div class="hero-content">
             <div class="hero-text">
-                <div class="hero-eyebrow">📍 Spartanburg, SC &amp; Surrounding Areas</div>
+                <div class="hero-eyebrow"><i class="ti ti-map-pin"></i> Spartanburg, SC &amp; Surrounding Areas</div>
                 <h1>Get it fixed <span class="accent">right,</span> by someone you can trust.</h1>
-                <p class="hero-sub">Fixr connects you with vetted, local home service professionals — plumbers, electricians, painters, and more. Free quotes, no spam calls.</p>
+                <p class="hero-sub">UrbanFix connects you with vetted, local home service professionals — plumbers, electricians, painters, and more. Free quotes, no spam calls.</p>
                 <div class="hero-trust">
-                    <span>✓ No signup required to browse</span>
+                    <span><i class="ti ti-check"></i> No signup required to browse</span>
                     <div class="trust-dot"></div>
                     <span>Free quotes</span>
                     <div class="trust-dot"></div>
@@ -311,29 +328,18 @@
             </div>
 
             <div class="quote-card">
-                <h3>Get your free quote</h3>
-                <p>Tell us what you need — we'll match you with the best local pros.</p>
-                <div class="form-field">
-                    <label>What service do you need?</label>
-                    <select id="heroService">
-                        <option value="" disabled selected>Select a service</option>
-                        <option>Plumbing</option>
-                        <option>Electrical</option>
-                        <option>HVAC / Air Conditioning</option>
-                        <option>Painting</option>
-                        <option>Flooring</option>
-                        <option>Carpentry</option>
-                        <option>Roofing</option>
-                        <option>Landscaping</option>
-                        <option>Appliance Repair</option>
-                        <option>General Handyman</option>
-                    </select>
+                <h3>What we do</h3>
+                <p>Pick a service to start your free request — takes about 2 minutes.</p>
+                <div class="trade-picker">
+                    <a class="trade-pick" href="intake-funnel.html?trade=Plumbing"><span class="tp-icon"><i class="ti ti-droplet"></i></span><span>Plumbing</span></a>
+                    <a class="trade-pick" href="intake-funnel.html?trade=Electrical"><span class="tp-icon"><i class="ti ti-bolt"></i></span><span>Electrical</span></a>
+                    <a class="trade-pick" href="intake-funnel.html?trade=HVAC"><span class="tp-icon"><i class="ti ti-wind"></i></span><span>HVAC</span></a>
+                    <a class="trade-pick" href="intake-funnel.html?trade=Carpentry"><span class="tp-icon"><i class="ti ti-hammer"></i></span><span>Carpentry</span></a>
+                    <a class="trade-pick" href="intake-funnel.html?trade=Painting"><span class="tp-icon"><i class="ti ti-brush"></i></span><span>Painting</span></a>
+                    <a class="trade-pick" href="intake-funnel.html?trade=Landscaping"><span class="tp-icon"><i class="ti ti-plant"></i></span><span>Landscaping</span></a>
+                    <a class="trade-pick" href="intake-funnel.html?trade=Cleaning"><span class="tp-icon"><i class="ti ti-sparkles"></i></span><span>Cleaning</span></a>
+                    <a class="trade-pick" href="intake-funnel.html?trade=General"><span class="tp-icon"><i class="ti ti-tool"></i></span><span>General</span></a>
                 </div>
-                <div class="form-field">
-                    <label>Your ZIP Code</label>
-                    <input type="text" id="heroZip" placeholder="e.g. 29302" maxlength="5">
-                </div>
-                <button class="quote-btn" onclick="goToQuote()">Get Free Quotes →</button>
             </div>
         </div>
     </section>
@@ -345,38 +351,38 @@
             <h2 class="section-title">Every trade, one platform.</h2>
             <p class="section-sub">Whether it's an emergency fix or a long-planned renovation, we've got pros ready.</p>
             <div class="services-grid">
-                <div class="service-card" onclick="selectService('Plumbing')">
-                    <div class="service-icon">🔧</div>
+                <a class="service-card" href="intake-funnel.html?trade=Plumbing">
+                    <div class="service-icon"><i class="ti ti-droplet"></i></div>
                     <div class="service-name">Plumbing</div>
-                </div>
-                <div class="service-card" onclick="selectService('Electrical')">
-                    <div class="service-icon">⚡</div>
+                </a>
+                <a class="service-card" href="intake-funnel.html?trade=Electrical">
+                    <div class="service-icon"><i class="ti ti-bolt"></i></div>
                     <div class="service-name">Electrical</div>
-                </div>
-                <div class="service-card" onclick="selectService('HVAC / Air Conditioning')">
-                    <div class="service-icon">❄️</div>
+                </a>
+                <a class="service-card" href="intake-funnel.html?trade=HVAC">
+                    <div class="service-icon"><i class="ti ti-wind"></i></div>
                     <div class="service-name">HVAC</div>
-                </div>
-                <div class="service-card" onclick="selectService('Painting')">
-                    <div class="service-icon">🎨</div>
-                    <div class="service-name">Painting</div>
-                </div>
-                <div class="service-card" onclick="selectService('Flooring')">
-                    <div class="service-icon">🏠</div>
-                    <div class="service-name">Flooring</div>
-                </div>
-                <div class="service-card" onclick="selectService('Carpentry')">
-                    <div class="service-icon">🪚</div>
+                </a>
+                <a class="service-card" href="intake-funnel.html?trade=Carpentry">
+                    <div class="service-icon"><i class="ti ti-hammer"></i></div>
                     <div class="service-name">Carpentry</div>
-                </div>
-                <div class="service-card" onclick="selectService('Roofing')">
-                    <div class="service-icon">🏗️</div>
-                    <div class="service-name">Roofing</div>
-                </div>
-                <div class="service-card" onclick="selectService('General Handyman')">
-                    <div class="service-icon">🛠️</div>
-                    <div class="service-name">Handyman</div>
-                </div>
+                </a>
+                <a class="service-card" href="intake-funnel.html?trade=Painting">
+                    <div class="service-icon"><i class="ti ti-brush"></i></div>
+                    <div class="service-name">Painting</div>
+                </a>
+                <a class="service-card" href="intake-funnel.html?trade=Landscaping">
+                    <div class="service-icon"><i class="ti ti-plant"></i></div>
+                    <div class="service-name">Landscaping</div>
+                </a>
+                <a class="service-card" href="intake-funnel.html?trade=Cleaning">
+                    <div class="service-icon"><i class="ti ti-sparkles"></i></div>
+                    <div class="service-name">Cleaning</div>
+                </a>
+                <a class="service-card" href="intake-funnel.html?trade=General">
+                    <div class="service-icon"><i class="ti ti-tool"></i></div>
+                    <div class="service-name">General</div>
+                </a>
             </div>
         </div>
     </section>
@@ -413,19 +419,19 @@
             <h2 class="section-title">Real people, real results.</h2>
             <div class="testimonials-grid">
                 <div class="testimonial-card">
-                    <div class="stars">★★★★★</div>
+                    <div class="stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></div>
                     <p class="testimonial-text">"Got three quotes in under an hour. Picked one, he showed up the next day. The leak is fixed and I didn't have to call a single number."</p>
                     <div class="testimonial-author">Linda M.</div>
                     <div class="testimonial-location">Spartanburg, SC</div>
                 </div>
                 <div class="testimonial-card">
-                    <div class="stars">★★★★★</div>
-                    <p class="testimonial-text">"My AC went out in July. Used Fixr and had someone at my house same afternoon. Other sites would have taken days to even respond."</p>
+                    <div class="stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></div>
+                    <p class="testimonial-text">"My AC went out in July. Used UrbanFix and had someone at my house same afternoon. Other sites would have taken days to even respond."</p>
                     <div class="testimonial-author">DeShawn T.</div>
                     <div class="testimonial-location">Moore, SC</div>
                 </div>
                 <div class="testimonial-card">
-                    <div class="stars">★★★★★</div>
+                    <div class="stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></div>
                     <p class="testimonial-text">"I was nervous about finding someone reliable. The contractor they matched me with was professional, on time, and fairly priced. 10/10."</p>
                     <div class="testimonial-author">Patricia W.</div>
                     <div class="testimonial-location">Boiling Springs, SC</div>
@@ -443,7 +449,7 @@
                     <p>Free quotes. No account needed. Just describe what you need.</p>
                 </div>
                 <div class="cta-actions">
-                    <a href="get-quote.html" class="btn-light">Get Free Quotes</a>
+                    <a href="intake-funnel.html" class="btn-light">Get Free Quotes</a>
                     <a href="for-contractors.html" class="btn-orange">Are you a contractor?</a>
                 </div>
             </div>
@@ -452,44 +458,16 @@
 
     <footer>
         <div class="container">
-            <a href="#" class="footer-logo">Fix<span class="r">r</span></a>
+            <a href="#" class="footer-logo">Urban<span class="r">Fix</span></a>
             <div class="footer-links">
                 <a href="#services">Services</a>
                 <a href="#how">How It Works</a>
                 <a href="for-contractors.html">For Contractors</a>
                 <a href="login.html">Sign In</a>
             </div>
-            <p style="font-size:0.8rem;">© 2026 Fixr Inc. Spartanburg, SC · All rights reserved.</p>
+            <p style="font-size:0.8rem;">© 2026 UrbanFix Inc. Spartanburg, SC · All rights reserved.</p>
         </div>
     </footer>
 
-    <div id="toast-container"></div>
-
-    <script>
-        function goToQuote() {
-            const service = document.getElementById('heroService').value;
-            const zip = document.getElementById('heroZip').value.trim();
-            if (!service) { showToast('Please select a service.'); return; }
-            if (!zip) { showToast('Please enter your ZIP code.'); return; }
-            const params = new URLSearchParams({ service, zip });
-            window.location.href = `get-quote.html?${params.toString()}`;
-        }
-
-        function selectService(name) {
-            document.getElementById('heroService').value = name;
-            document.getElementById('heroZip').focus();
-            document.querySelector('.quote-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-
-        function showToast(msg) {
-            const c = document.getElementById('toast-container');
-            const t = document.createElement('div');
-            t.className = 'toast';
-            t.textContent = msg;
-            c.appendChild(t);
-            setTimeout(() => t.classList.add('show'), 10);
-            setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 350); }, 3200);
-        }
-    </script>
 </body>
 </html>

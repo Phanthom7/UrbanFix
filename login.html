@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fixr - Login</title>
+    <title>UrbanFix - Login</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -185,7 +185,7 @@
 
     <div class="login-wrapper">
         <div class="login-card">
-            <a href="index.html" class="logo">Fix<span class="accent">r</span></a>
+            <a href="index.html" class="logo">Urban<span class="accent">Fix</span></a>
             <p class="subtitle">Welcome back.</p>
 
             <div class="input-group">
@@ -202,7 +202,7 @@
 
             <button class="btn" id="login-btn" onclick="handleLogin()">Sign In</button>
             
-            <a href="index.html" class="back-link">&larr; Back to Fixr Home</a>
+            <a href="index.html" class="back-link">&larr; Back to UrbanFix Home</a>
         </div>
     </div>
 
@@ -210,8 +210,8 @@
 
     <script>
         // Show success toast if arriving from signup
-        if (localStorage.getItem('fixr_signup_success')) {
-            localStorage.removeItem('fixr_signup_success');
+        if (localStorage.getItem('urbanfix_signup_success')) {
+            localStorage.removeItem('urbanfix_signup_success');
             setTimeout(() => showToast('Account created! Please sign in.', 'success'), 300);
         }
 
@@ -250,13 +250,13 @@
                 const data = await res.json();
 
                 if (res.ok) {
-                    localStorage.setItem('fixr_userId', data.userId);
-                    localStorage.setItem('fixr_role',   data.role);
-                    localStorage.setItem('fixr_name',   data.name);
-                    if (data.token) localStorage.setItem('fixr_token', data.token);
+                    localStorage.setItem('urbanfix_userId', data.userId);
+                    localStorage.setItem('urbanfix_role',   data.role);
+                    localStorage.setItem('urbanfix_name',   data.name);
+                    if (data.token) localStorage.setItem('urbanfix_token', data.token);
                     
                     if (data.subscription && data.subscription.plan) {
-                        localStorage.setItem('fixr_plan', data.subscription.plan);
+                        localStorage.setItem('urbanfix_plan', data.subscription.plan);
                     }
 
                     if (data.role === 'contractor') {
