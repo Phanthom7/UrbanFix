@@ -1021,6 +1021,13 @@
     }
 
     loadLeads();
+
+    // Show confirmation toast when arriving from the intake funnel
+    if (new URLSearchParams(window.location.search).get('newJob') === '1') {
+        setTimeout(() => showToast('Your request is live! Contractors will be in touch soon.', 'success'), 600);
+        // Clean the URL without reloading so a refresh doesn't re-trigger the toast
+        history.replaceState(null, '', window.location.pathname);
+    }
 </script>
 </body>
 </html>
