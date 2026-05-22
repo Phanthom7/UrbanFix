@@ -296,6 +296,13 @@
       position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
       color: var(--success); font-size: 18px;
     }
+    .pw-input { padding-right: 42px; }
+    .pw-toggle {
+      position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; cursor: pointer;
+      color: #aaa; font-size: 18px; padding: 0; line-height: 1;
+    }
+    .pw-toggle:hover { color: var(--text); }
     .err-msg { color: var(--error); font-size: 12px; margin-top: 4px; }
 
     .trust-line {
@@ -835,25 +842,63 @@
 
     function Step5({ lead, setLead, onSubmit, onBack }) {
       const [name, setName] = useState(lead.name || '');
+      const [email, setEmail] = useState(lead.email || '');
+      const [password, setPassword] = useState('');
+      const [showPw, setShowPw] = useState(false);
       const [phone, setPhone] = useState(fmtPhone(lead.phone || ''));
       const [zip, setZip] = useState(lead.zip || '');
       const [touched, setTouched] = useState({});
       const [submitting, setSubmitting] = useState(false);
+      const [serverError, setServerError] = useState('');
 
       const rawPhone = phone.replace(/\D/g, '');
 
       const errors = {
-        name: name.trim().length < 2 ? 'Please enter your full name' : '',
-        phone: rawPhone.length !== 10 ? 'Enter a valid 10-digit phone number' : '',
-        zip: !/^\d{5}$/.test(zip) ? 'Enter a 5-digit ZIP code' : '',
+        name:     name.trim().length < 2 ? 'Please enter your full name' : '',
+        email:    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ? 'Enter a valid email address' : '',
+        password: password.length < 8 ? 'Password must be at least 8 characters' : '',
+        phone:    rawPhone.length !== 10 ? 'Enter a valid 10-digit phone number' : '',
+        zip:      !/^\d{5}$/.test(zip) ? 'Enter a 5-digit ZIP code' : '',
       };
-      const valid = !errors.name && !errors.phone && !errors.zip;
+      const valid = !errors.name && !errors.email && !errors.password && !errors.phone && !errors.zip;
 
-      const submit = () => {
+      const submit = async () => {
         if (!valid || submitting) return;
         setSubmitting(true);
-        setLead({ ...lead, name: name.trim(), phone: rawPhone, zip });
-        setTimeout(() => onSubmit(), 2000);
+        setServerError('');
+        try {
+          const res = await fetch('/api/auth/register/homeowner', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name:          name.trim(),
+              email:         email.trim().toLowerCase(),
+              password,
+              phone:         rawPhone,
+              service:       lead.trade,
+              job_title:     lead.problem    || null,
+              description:   lead.detail     || null,
+              urgency:       lead.urgency    || null,
+              property_type: lead.propertyType || null,
+              zip_code:      zip,
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            setServerError(data.error || 'Something went wrong. Please try again.');
+            setSubmitting(false);
+            return;
+          }
+          localStorage.setItem('urbanfix_token',  data.token);
+          localStorage.setItem('urbanfix_userId', data.userId);
+          localStorage.setItem('urbanfix_role',   data.role);
+          localStorage.setItem('urbanfix_name',   data.name);
+          setLead({ ...lead, name: name.trim(), email: email.trim(), phone: rawPhone, zip });
+          onSubmit();
+        } catch (err) {
+          setServerError('Could not connect. Please try again.');
+          setSubmitting(false);
+        }
       };
 
       return (
@@ -862,7 +907,7 @@
             <BackBtn onClick={onBack} />
             <h1 className="heading-xl" style={{ margin: 0, fontSize: 20 }}>Almost there</h1>
           </div>
-          <p className="sub">We only share your details with verified contractors.</p>
+          <p className="sub">Create your free account to track quotes and message contractors.</p>
 
           <div className="lead-summary">
             <div className="row">
@@ -891,6 +936,43 @@
               {!errors.name && <i className="ti ti-check input-check" />}
             </div>
             {touched.name && errors.name && <div className="err-msg">{errors.name}</div>}
+          </div>
+
+          <div className="field">
+            <div className="input-wrap">
+              <input
+                className={'input'
+                  + (touched.email && errors.email ? ' has-error' : '')
+                  + (!errors.email ? ' has-success' : '')}
+                type="email"
+                autoComplete="email"
+                placeholder="Email address"
+                value={email}
+                onChange={e => setEmail(e.target.value)}
+                onBlur={() => setTouched(t => ({ ...t, email: true }))}
+              />
+              {!errors.email && <i className="ti ti-check input-check" />}
+            </div>
+            {touched.email && errors.email && <div className="err-msg">{errors.email}</div>}
+          </div>
+
+          <div className="field">
+            <div className="input-wrap">
+              <input
+                className={'input pw-input'
+                  + (touched.password && errors.password ? ' has-error' : '')}
+                type={showPw ? 'text' : 'password'}
+                autoComplete="new-password"
+                placeholder="Create a password (8+ characters)"
+                value={password}
+                onChange={e => setPassword(e.target.value)}
+                onBlur={() => setTouched(t => ({ ...t, password: true }))}
+              />
+              <button type="button" className="pw-toggle" onClick={() => setShowPw(s => !s)} tabIndex={-1}>
+                <i className={'ti ' + (showPw ? 'ti-eye-off' : 'ti-eye')} />
+              </button>
+            </div>
+            {touched.password && errors.password && <div className="err-msg">{errors.password}</div>}
           </div>
 
           <div className="field">
@@ -931,6 +1013,10 @@
             {touched.zip && errors.zip && <div className="err-msg">{errors.zip}</div>}
           </div>
 
+          {serverError && (
+            <div className="err-msg" style={{ textAlign: 'center', marginBottom: 8 }}>{serverError}</div>
+          )}
+
           <div className="trust-line">
             <i className="ti ti-lock" />
             <span>All UrbanFix contractors are background-checked and insured</span>
@@ -940,11 +1026,11 @@
             {submitting ? (
               <>
                 <span className="spinner" />
-                <span>Finding contractors…</span>
+                <span>Creating your account…</span>
               </>
             ) : (
               <>
-                <span>Find my contractor</span>
+                <span>Create account & find contractors</span>
                 <i className="ti ti-arrow-right" />
               </>
             )}
