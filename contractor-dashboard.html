@@ -901,6 +901,164 @@
             flex-shrink: 0;
         }
 
+        .lead-availability {
+            margin-top: 10px;
+            padding: 8px 12px;
+            background: var(--orange-tint);
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            color: var(--ink-80);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            line-height: 1.35;
+        }
+
+        .lead-availability-label {
+            font-weight: 600;
+            color: var(--orange-dim);
+            letter-spacing: 0.02em;
+            flex-shrink: 0;
+        }
+
+        /* ── URGENCY SECTIONS ── */
+        .urgency-section {
+            margin-bottom: 20px;
+        }
+
+        .urgency-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .urgency-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: var(--radius);
+            margin-bottom: 10px;
+            min-height: 48px;
+        }
+
+        .urgency-header--emergency-active {
+            background: var(--orange);
+            color: #fff;
+            min-height: 56px;
+            box-shadow: 0 2px 8px rgba(200, 90, 42, 0.25);
+            padding: 14px 18px;
+        }
+
+        .urgency-header--emergency-active .urgency-title {
+            font-size: 1.05rem;
+            color: #fff;
+        }
+
+        .urgency-header--emergency-active .urgency-helper {
+            color: rgba(255, 255, 255, 0.78);
+        }
+
+        .urgency-header--soon-active {
+            background: var(--surface);
+            border: 1px solid var(--orange);
+        }
+
+        .urgency-header--standard-active,
+        .urgency-header--cool-active {
+            background: var(--surface);
+            border: 1px solid var(--border);
+        }
+
+        .urgency-header--empty {
+            background: transparent;
+            border: 1px dashed var(--border);
+            min-height: 40px;
+            padding: 8px 16px;
+            opacity: 0.7;
+        }
+
+        .urgency-title {
+            font-family: var(--font-head);
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: -0.01em;
+            color: var(--ink);
+            flex-shrink: 0;
+        }
+
+        .urgency-helper {
+            font-size: 0.78rem;
+            color: var(--muted);
+            flex: 1;
+        }
+
+        .urgency-header--empty .urgency-title,
+        .urgency-header--empty .urgency-helper {
+            font-size: 0.85rem;
+            color: var(--muted);
+            font-family: var(--font-body);
+            font-weight: 500;
+        }
+
+        .urgency-count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 28px;
+            height: 28px;
+            padding: 0 10px;
+            background: var(--orange);
+            color: #fff;
+            font-size: 0.82rem;
+            font-weight: 700;
+            border-radius: 14px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .urgency-header--emergency-active .urgency-count {
+            background: rgba(255, 255, 255, 0.18);
+            color: #fff;
+        }
+
+        .urgency-header--empty .urgency-count {
+            background: var(--border);
+            color: var(--muted);
+        }
+
+        .urgency-section-body {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .lead-card--emergency {
+            border-top: 4px solid var(--orange);
+            padding-top: 16px;
+        }
+
+        .lead-card--emergency .lead-service {
+            color: var(--orange);
+        }
+
+        .urgency-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: var(--orange);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 720px) {
+            .urgency-header {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            .urgency-helper {
+                flex-basis: 100%;
+                order: 3;
+            }
+        }
+
         .lead-detail-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1045,6 +1203,337 @@
             .quote-line {
                 grid-template-columns: 1fr 80px 96px 80px 36px;
             }
+        }
+
+        /* ── PROPOSE MEETING MODAL ── */
+        .appt-modal-backdrop {
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 10100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .appt-modal-backdrop.is-open { display: flex; }
+        .appt-modal {
+            background: #fff;
+            border-radius: var(--radius);
+            max-width: 520px;
+            width: 100%;
+            max-height: calc(100vh - 40px);
+            overflow: auto;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        .appt-modal-header {
+            padding: 20px 24px 14px;
+            border-bottom: 1px solid var(--border-soft);
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .appt-modal-title {
+            font-family: var(--font-head);
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--ink);
+        }
+        .appt-modal-close {
+            background: transparent;
+            border: none;
+            padding: 6px;
+            border-radius: 6px;
+            cursor: pointer;
+            color: var(--muted);
+        }
+        .appt-modal-close:hover { background: var(--bg); color: var(--ink); }
+        .appt-modal-body {
+            padding: 18px 24px 22px;
+            display: flex; flex-direction: column; gap: 16px;
+        }
+        .appt-availability {
+            background: var(--orange-tint);
+            border-radius: var(--radius-sm);
+            padding: 12px 14px;
+        }
+        .appt-availability-label {
+            font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.06em; color: var(--orange-dim);
+            margin-bottom: 6px;
+        }
+        .appt-availability-row {
+            display: flex; flex-wrap: wrap; gap: 6px;
+        }
+        .appt-availability-chip {
+            display: inline-flex; align-items: center;
+            padding: 3px 10px;
+            background: #fff;
+            border: 1px solid var(--orange);
+            color: var(--orange-dim);
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+        .appt-availability-chip.dim {
+            border-color: var(--border);
+            color: var(--muted);
+        }
+        .appt-prompt {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+        .appt-slot-row {
+            display: grid;
+            grid-template-columns: 28px 1fr auto;
+            gap: 10px;
+            align-items: center;
+        }
+        .appt-slot-num {
+            width: 28px; height: 28px;
+            background: var(--orange-tint);
+            color: var(--orange-dim);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.8rem; font-weight: 700;
+        }
+        .appt-slot-input {
+            padding: 9px 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--bg);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            color: var(--ink);
+            outline: none;
+            min-height: 40px;
+        }
+        .appt-slot-input:focus {
+            border-color: var(--orange);
+            background: #fff;
+        }
+        .appt-slot-input.is-preferred {
+            border-color: var(--orange);
+            background: #FFF8F2;
+        }
+        .appt-slot-remove {
+            background: transparent;
+            border: none;
+            color: var(--muted);
+            padding: 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            min-width: 36px;
+            min-height: 36px;
+            display: inline-flex; align-items: center; justify-content: center;
+        }
+        .appt-slot-remove:hover { background: var(--bg); color: #B23B0E; }
+        .appt-slot-remove[hidden] { display: none; }
+        .appt-add-slot {
+            align-self: flex-start;
+            background: transparent;
+            border: 1px dashed var(--border);
+            color: var(--orange-dim);
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-body);
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .appt-add-slot:hover {
+            border-color: var(--orange);
+            background: var(--orange-tint);
+        }
+        .appt-add-slot[hidden] { display: none; }
+        .appt-notes {
+            width: 100%;
+            min-height: 64px;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--bg);
+            font-family: var(--font-body);
+            font-size: 0.88rem;
+            color: var(--ink);
+            resize: vertical;
+            outline: none;
+        }
+        .appt-notes:focus { border-color: var(--orange); background: #fff; }
+        .appt-modal-footer {
+            padding: 14px 24px;
+            border-top: 1px solid var(--border-soft);
+            display: flex; justify-content: flex-end; gap: 10px;
+        }
+
+        /* ── SHARED DOCUMENTS ── */
+        .docs-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .docs-dropzone {
+            border: 2px dashed var(--border);
+            background: var(--bg);
+            border-radius: var(--radius);
+            padding: 22px 18px;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.18s, background 0.18s;
+        }
+
+        .docs-dropzone:hover,
+        .docs-dropzone.is-drag {
+            border-color: var(--orange);
+            background: var(--orange-tint);
+        }
+
+        .docs-dropzone-title {
+            font-weight: 600;
+            color: var(--ink);
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+        }
+
+        .docs-dropzone-sub {
+            color: var(--muted);
+            font-size: 0.8rem;
+        }
+
+        .docs-category-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            font-size: 0.82rem;
+            color: var(--muted);
+        }
+
+        .docs-category-row select {
+            padding: 7px 10px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: #fff;
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            color: var(--ink);
+        }
+
+        .docs-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .docs-row {
+            display: grid;
+            grid-template-columns: 36px 1fr auto auto;
+            gap: 12px;
+            align-items: center;
+            padding: 12px 14px;
+            background: #fff;
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-sm);
+        }
+
+        .docs-row-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--orange-tint);
+            color: var(--orange);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.72rem;
+            letter-spacing: 0.05em;
+        }
+
+        .docs-row-meta {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .docs-row-name {
+            font-weight: 600;
+            color: var(--ink);
+            font-size: 0.9rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .docs-row-sub {
+            color: var(--muted);
+            font-size: 0.75rem;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .docs-category-chip {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 8px;
+            background: var(--orange-tint);
+            color: var(--orange-dim);
+            border-radius: 999px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        .docs-row-action {
+            display: flex;
+            gap: 4px;
+        }
+
+        .docs-icon-btn {
+            background: transparent;
+            border: none;
+            color: var(--ink-80);
+            padding: 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.15s, color 0.15s;
+            min-width: 36px;
+            min-height: 36px;
+        }
+
+        .docs-icon-btn:hover {
+            background: var(--orange-tint);
+            color: var(--orange);
+        }
+
+        .docs-icon-btn.is-danger:hover {
+            background: #FBE6DD;
+            color: #B23B0E;
+        }
+
+        .docs-progress {
+            height: 4px;
+            background: var(--border);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .docs-progress-fill {
+            height: 100%;
+            background: var(--orange);
+            width: 0%;
+            transition: width 0.18s linear;
+        }
+
+        .docs-empty {
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.85rem;
+            padding: 18px 8px;
         }
 
         /* ── EMPTY / PLACEHOLDER ── */
@@ -1445,7 +1934,7 @@
             <div id="jobModal"
                 style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 10000; align-items: center; justify-content: center;">
                 <div class="card"
-                    style="width: 100%; max-width: 540px; position: relative; margin: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.2);">
+                    style="width: 100%; max-width: 580px; max-height: calc(100vh - 40px); overflow: auto; position: relative; margin: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.2);">
                     <button class="btn btn-ghost btn-sm"
                         style="position: absolute; top: 12px; right: 12px; padding: 6px;" onclick="closeJobModal()">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -1480,6 +1969,38 @@
                                 style="font-size: 1.5rem; font-weight: 700; color: var(--green); background: #fff; padding: 16px; border-radius: 8px; border: 1px solid var(--border-soft);">
                                 $0.00</div>
                         </div>
+
+                        <div>
+                            <div
+                                style="font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between;">
+                                <span>Shared Documents</span>
+                                <span style="text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--muted); font-size: 0.7rem;">Visible to the homeowner</span>
+                            </div>
+                            <div class="docs-panel" id="modal-docs-panel">
+                                <div class="docs-category-row">
+                                    <label for="modal-docs-category">Category</label>
+                                    <select id="modal-docs-category">
+                                        <option value="Receipt">Receipt</option>
+                                        <option value="Invoice">Invoice</option>
+                                        <option value="Permit">Permit</option>
+                                        <option value="Photo">Photo</option>
+                                        <option value="Other" selected>Other</option>
+                                    </select>
+                                </div>
+                                <div class="docs-dropzone" id="modal-docs-dropzone" tabindex="0" role="button" aria-label="Upload a document">
+                                    <input type="file" id="modal-docs-file" accept="application/pdf,image/*" hidden>
+                                    <div class="docs-dropzone-title">Drop a file, or tap to choose</div>
+                                    <div class="docs-dropzone-sub">PDFs or images, up to 15 MB</div>
+                                </div>
+                                <div id="modal-docs-progress" hidden>
+                                    <div class="docs-row-sub" id="modal-docs-progress-label" style="margin-bottom: 4px;">Uploading…</div>
+                                    <div class="docs-progress"><div class="docs-progress-fill" id="modal-docs-progress-fill"></div></div>
+                                </div>
+                                <div class="docs-list" id="modal-docs-list">
+                                    <div class="docs-empty">Drop receipts, invoices, or permits here. They'll stay accessible to you and the homeowner for the life of the job.</div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
                     <div
@@ -1511,6 +2032,35 @@
                             <div class="placeholder-title">Loading leads…</div>
                             <div class="placeholder-sub">Fetching available jobs in your area.</div>
                         </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══ PROPOSE MEETING MODAL ══ -->
+            <div id="apptModal" class="appt-modal-backdrop" onclick="if(event.target===this)closeProposeApptModal()">
+                <div class="appt-modal" role="dialog" aria-labelledby="appt-modal-title">
+                    <div class="appt-modal-header">
+                        <div class="appt-modal-title" id="appt-modal-title">Propose a meeting</div>
+                        <button class="appt-modal-close" onclick="closeProposeApptModal()" aria-label="Close">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                        </button>
+                    </div>
+                    <div class="appt-modal-body">
+                        <div class="appt-availability" id="appt-availability-block">
+                            <div class="appt-availability-label">Homeowner is available</div>
+                            <div class="appt-availability-row" id="appt-availability-chips"></div>
+                        </div>
+                        <div class="appt-prompt">Offer up to 3 times. The homeowner picks the one that works.</div>
+                        <div id="appt-slots-wrap" style="display:flex;flex-direction:column;gap:10px;"></div>
+                        <button type="button" class="appt-add-slot" id="appt-add-slot-btn" onclick="addProposeSlot()">+ Add another time</button>
+                        <div>
+                            <label for="appt-notes" style="display:block;font-size:0.78rem;font-weight:600;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.06em;">Notes (optional)</label>
+                            <textarea id="appt-notes" class="appt-notes" placeholder="What should they expect? Any access notes?" maxlength="500"></textarea>
+                        </div>
+                    </div>
+                    <div class="appt-modal-footer">
+                        <button class="btn btn-ghost" onclick="closeProposeApptModal()">Cancel</button>
+                        <button class="btn btn-primary" id="appt-submit-btn" onclick="submitProposeAppt()">Send proposal</button>
                     </div>
                 </div>
             </div>
@@ -1909,11 +2459,200 @@
             }
 
             document.getElementById('jobModal').style.display = 'flex';
+            loadJobDocuments(jobId);
         }
 
         function closeJobModal() {
             document.getElementById('jobModal').style.display = 'none';
+            window._activeModalJobId = null;
         }
+
+        /* ══ SHARED DOCUMENTS ══ */
+        const DOC_EXT_LABELS = {
+            'application/pdf': 'PDF',
+            'image/jpeg': 'JPG', 'image/jpg': 'JPG',
+            'image/png': 'PNG', 'image/webp': 'WEBP',
+            'image/heic': 'HEIC', 'image/gif': 'GIF'
+        };
+
+        function formatBytes(n) {
+            if (!n) return '0 B';
+            if (n < 1024) return n + ' B';
+            if (n < 1024 * 1024) return (n / 1024).toFixed(0) + ' KB';
+            return (n / (1024 * 1024)).toFixed(1) + ' MB';
+        }
+
+        function docCreatedMs(doc) {
+            if (!doc || !doc.createdAt) return 0;
+            if (doc.createdAt._seconds) return doc.createdAt._seconds * 1000;
+            if (typeof doc.createdAt.toMillis === 'function') return doc.createdAt.toMillis();
+            const t = new Date(doc.createdAt).getTime();
+            return isNaN(t) ? 0 : t;
+        }
+
+        async function loadJobDocuments(jobId) {
+            const listEl = document.getElementById('modal-docs-list');
+            if (!listEl) return;
+            listEl.innerHTML = `<div class="docs-empty">Loading documents…</div>`;
+            try {
+                const res = await authFetch(`/api/jobs/${jobId}/documents`);
+                if (!res || !res.ok) {
+                    const data = res ? await res.json().catch(() => ({})) : {};
+                    if (res && res.status === 503) {
+                        listEl.innerHTML = `<div class="docs-empty">Document storage isn't configured on this server yet.</div>`;
+                    } else {
+                        listEl.innerHTML = `<div class="docs-empty">${escHtml(data.error || 'Could not load documents.')}</div>`;
+                    }
+                    return;
+                }
+                const docs = await res.json();
+                renderJobDocuments(jobId, docs);
+            } catch {
+                listEl.innerHTML = `<div class="docs-empty">Could not load documents.</div>`;
+            }
+        }
+
+        function renderJobDocuments(jobId, docs) {
+            const listEl = document.getElementById('modal-docs-list');
+            if (!listEl) return;
+            if (!docs.length) {
+                listEl.innerHTML = `<div class="docs-empty">Drop receipts, invoices, or permits here. They'll stay accessible to you and the homeowner for the life of the job.</div>`;
+                return;
+            }
+            const now = Date.now();
+            listEl.innerHTML = docs.map(d => {
+                const created = docCreatedMs(d);
+                const ageMs = created ? now - created : Number.MAX_SAFE_INTEGER;
+                const canDelete = ageMs < 24 * 60 * 60 * 1000 && d.uploader_id === userId;
+                const label = DOC_EXT_LABELS[(d.mime || '').toLowerCase()] || 'DOC';
+                const when = created ? new Date(created).toLocaleDateString([], { month: 'short', day: 'numeric' }) : '';
+                const sizeStr = formatBytes(d.size || 0);
+                const safeName = escHtml(d.original_name || 'document');
+                const downloadHref = d.download_url ? `href="${escHtml(d.download_url)}" download="${safeName}" target="_blank" rel="noopener"` : 'href="#" onclick="return false;"';
+                return `
+                    <div class="docs-row">
+                        <div class="docs-row-icon">${escHtml(label)}</div>
+                        <div class="docs-row-meta">
+                            <span class="docs-row-name">${safeName}</span>
+                            <span class="docs-row-sub">
+                                <span class="docs-category-chip">${escHtml(d.category || 'Other')}</span>
+                                <span>${escHtml(d.uploader_name || 'Contractor')}</span>
+                                <span>· ${escHtml(when)}</span>
+                                <span>· ${escHtml(sizeStr)}</span>
+                            </span>
+                        </div>
+                        <div class="docs-row-action">
+                            <a class="docs-icon-btn" ${downloadHref} aria-label="Download ${safeName}">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            </a>
+                        </div>
+                        <div class="docs-row-action">
+                            ${canDelete ? `<button class="docs-icon-btn is-danger" onclick="deleteJobDocument('${escHtml(jobId)}','${escHtml(d.id)}')" aria-label="Delete ${safeName}">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+                            </button>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function uploadJobDocument(jobId, file) {
+            const category = document.getElementById('modal-docs-category')?.value || 'Other';
+            const progressWrap = document.getElementById('modal-docs-progress');
+            const progressFill = document.getElementById('modal-docs-progress-fill');
+            const progressLabel = document.getElementById('modal-docs-progress-label');
+            const dropzone = document.getElementById('modal-docs-dropzone');
+
+            if (file.size > 15 * 1024 * 1024) {
+                toast('File is too large. Max 15 MB.', 'error');
+                return;
+            }
+
+            progressWrap.hidden = false;
+            progressFill.style.width = '0%';
+            progressLabel.textContent = `Uploading ${file.name}…`;
+            dropzone.style.pointerEvents = 'none';
+            dropzone.style.opacity = '0.6';
+
+            const fd = new FormData();
+            fd.append('category', category);
+            fd.append('document', file, file.name);
+
+            const xhr = new XMLHttpRequest();
+            xhr.open('POST', `/api/jobs/${jobId}/documents`);
+            xhr.setRequestHeader('Authorization', `Bearer ${localStorage.getItem('urbanfix_token') || ''}`);
+            xhr.upload.onprogress = (ev) => {
+                if (!ev.lengthComputable) return;
+                progressFill.style.width = Math.round((ev.loaded / ev.total) * 100) + '%';
+            };
+            xhr.onerror = () => {
+                progressWrap.hidden = true;
+                dropzone.style.pointerEvents = '';
+                dropzone.style.opacity = '';
+                toast('Upload failed.', 'error');
+            };
+            xhr.onload = () => {
+                progressWrap.hidden = true;
+                dropzone.style.pointerEvents = '';
+                dropzone.style.opacity = '';
+                let data = {};
+                try { data = JSON.parse(xhr.responseText || '{}'); } catch {}
+                if (xhr.status >= 200 && xhr.status < 300) {
+                    toast('Document uploaded.', 'success');
+                    loadJobDocuments(jobId);
+                } else {
+                    toast(data.error || 'Upload failed.', 'error');
+                }
+            };
+            xhr.send(fd);
+        }
+
+        async function deleteJobDocument(jobId, docId) {
+            if (!confirm('Delete this document? Only the uploader can delete within 24 hours of upload.')) return;
+            try {
+                const res = await authFetch(`/api/jobs/${jobId}/documents/${docId}`, { method: 'DELETE' });
+                if (res && res.ok) {
+                    toast('Document deleted.', 'success');
+                    loadJobDocuments(jobId);
+                } else {
+                    const data = res ? await res.json().catch(() => ({})) : {};
+                    toast(data.error || 'Could not delete document.', 'error');
+                }
+            } catch {
+                toast('Server error.', 'error');
+            }
+        }
+
+        function wireJobDocsDropzone() {
+            const dz = document.getElementById('modal-docs-dropzone');
+            const input = document.getElementById('modal-docs-file');
+            if (!dz || !input || dz._wired) return;
+            dz._wired = true;
+            dz.addEventListener('click', () => input.click());
+            dz.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); }
+            });
+            input.addEventListener('change', () => {
+                const file = input.files && input.files[0];
+                if (!file || !window._activeModalJobId) return;
+                uploadJobDocument(window._activeModalJobId, file);
+                input.value = '';
+            });
+            ['dragenter','dragover'].forEach(evt => dz.addEventListener(evt, (e) => {
+                e.preventDefault(); e.stopPropagation();
+                dz.classList.add('is-drag');
+            }));
+            ['dragleave','drop'].forEach(evt => dz.addEventListener(evt, (e) => {
+                e.preventDefault(); e.stopPropagation();
+                dz.classList.remove('is-drag');
+            }));
+            dz.addEventListener('drop', (e) => {
+                const file = e.dataTransfer?.files?.[0];
+                if (!file || !window._activeModalJobId) return;
+                uploadJobDocument(window._activeModalJobId, file);
+            });
+        }
+        document.addEventListener('DOMContentLoaded', wireJobDocsDropzone);
 
         function updateJobStage(jobId, newStage) {
             toast(`Status updated to ${newStage}`, 'success');
@@ -2157,6 +2896,119 @@
             }
         }
 
+        const URGENCY_BUCKETS = [
+            { key: 'Emergency (today)', label: 'Emergency',       helper: 'Needs help today',     tone: 'emergency' },
+            { key: 'This week',         label: 'This week',       helper: 'Wants someone soon',   tone: 'soon' },
+            { key: 'Within a month',    label: 'Within a month',  helper: 'Planning ahead',       tone: 'standard' },
+            { key: 'Just planning',     label: 'Just planning',   helper: 'Researching options',  tone: 'cool' },
+        ];
+        const DOW_SHORT = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+        function leadAvailabilitySummary(lead) {
+            const a = lead && lead.availability;
+            if (!a) return '';
+            if (a.flexible) return 'Flexible — any time works';
+            const days = Array.isArray(a.days) ? a.days : [];
+            const times = Array.isArray(a.times) ? a.times : [];
+            const dayLabels = days.slice(0, 4).map(k => {
+                const d = new Date(k + 'T00:00:00');
+                if (isNaN(d.getTime())) return null;
+                return DOW_SHORT[d.getDay()] + ' ' + d.getDate();
+            }).filter(Boolean);
+            if (days.length > 4) dayLabels.push('+' + (days.length - 4));
+            const parts = [];
+            if (dayLabels.length) parts.push(dayLabels.join(', '));
+            if (times.length) parts.push(times.join(' / '));
+            return parts.join(' · ');
+        }
+
+        function bucketLeads(leads) {
+            const buckets = new Map(URGENCY_BUCKETS.map(b => [b.key, []]));
+            const unspecified = [];
+            for (const lead of leads) {
+                if (buckets.has(lead.urgency)) buckets.get(lead.urgency).push(lead);
+                else unspecified.push(lead);
+            }
+            for (const arr of buckets.values()) {
+                arr.sort((a, b) => (b.createdAt?._seconds || 0) - (a.createdAt?._seconds || 0));
+            }
+            return { buckets, unspecified };
+        }
+
+        function buildLeadCard(lead, tone) {
+            const card = document.createElement('div');
+            card.className = 'lead-card' + (tone === 'emergency' ? ' lead-card--emergency' : '');
+            const budget = lead.budget_range ? escHtml(lead.budget_range) : 'TBD';
+            const zip = lead.zip_code ? escHtml(lead.zip_code) : 'Unknown';
+            const desc = lead.description || 'No description provided.';
+            const availability = leadAvailabilitySummary(lead);
+            const availabilityRow = availability
+                ? `<div class="lead-availability"><span class="lead-availability-label">Available</span><span>${escHtml(availability)}</span></div>`
+                : '';
+            card.innerHTML = `
+                <div class="lead-body">
+                    <div class="lead-service">${escHtml(lead.service)}</div>
+                    <div class="lead-title">${escHtml(lead.job_title || lead.service)}</div>
+                    <div class="lead-meta">
+                        <span>📍 ${zip}</span>
+                        <span>💰 ${budget}</span>
+                    </div>
+                    <div class="lead-desc">${escHtml(desc)}</div>
+                    ${availabilityRow}
+                    <div class="lead-photo-slot"></div>
+                </div>
+                <div class="lead-action">
+                    <button class="btn btn-primary btn-sm" data-quote-lead-id="${escHtml(lead.id)}">Send Quote</button>
+                </div>
+            `;
+            if (lead.photo_url) {
+                const img = document.createElement('img');
+                img.src = lead.photo_url;
+                img.alt = 'Problem photo';
+                img.style.maxWidth = '100%';
+                img.style.maxHeight = '200px';
+                img.style.marginTop = '10px';
+                img.style.borderRadius = '8px';
+                img.style.border = '1px solid var(--border)';
+                card.querySelector('.lead-photo-slot').appendChild(img);
+            }
+            card.addEventListener('click', () => openLeadModal(lead.id));
+            card.querySelector('[data-quote-lead-id]').addEventListener('click', (event) => {
+                event.stopPropagation();
+                startQuoteForLead(lead.id);
+            });
+            return card;
+        }
+
+        function buildUrgencySection(bucket, leads) {
+            const wrap = document.createElement('section');
+            wrap.className = 'urgency-section';
+            const isEmpty = leads.length === 0;
+            const isEmergencyActive = bucket.tone === 'emergency' && !isEmpty;
+
+            let headerClass = 'urgency-header';
+            if (isEmpty) headerClass += ' urgency-header--empty';
+            else if (isEmergencyActive) headerClass += ' urgency-header--emergency-active';
+            else headerClass += ' urgency-header--' + bucket.tone + '-active';
+
+            const header = document.createElement('div');
+            header.className = headerClass;
+            header.innerHTML = `
+                <span class="urgency-title">${escHtml(bucket.label)}</span>
+                <span class="urgency-helper">${isEmpty ? 'No leads in this bucket' : escHtml(bucket.helper)}</span>
+                <span class="urgency-count">${leads.length}</span>
+            `;
+            wrap.appendChild(header);
+
+            if (!isEmpty) {
+                const body = document.createElement('div');
+                body.className = 'urgency-section-body';
+                leads.forEach(lead => body.appendChild(buildLeadCard(lead, bucket.tone)));
+                wrap.appendChild(body);
+            }
+            return wrap;
+        }
+
         async function loadLeads() {
             const container = document.getElementById('leads-list-container');
             try {
@@ -2176,57 +3028,27 @@
                 }
                 document.getElementById('ov-leads').textContent = leads.length;
 
+                container.innerHTML = '';
+
                 if (leads.length === 0) {
                     container.innerHTML = `<div class="card"><div class="placeholder">
                         <div class="placeholder-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></div>
-                        <div class="placeholder-title">No new leads</div>
-                        <div class="placeholder-sub">You're all caught up. New leads in your area will appear here automatically.</div>
+                        <div class="placeholder-title">You're caught up</div>
+                        <div class="placeholder-sub">New jobs in your area show up here the moment they come in.</div>
                     </div></div>`;
                     return;
                 }
 
-                container.innerHTML = '';
-                leads.forEach(lead => {
-                    const card = document.createElement('div');
-                    card.className = 'lead-card';
-                    const urgency = lead.urgency ? (typeof lead.urgency === 'string' ? escHtml(lead.urgency) : 'Flexible') : 'Flexible';
-                    const budget = lead.budget_range ? escHtml(lead.budget_range) : 'TBD';
-                    const zip = lead.zip_code ? escHtml(lead.zip_code) : 'Unknown';
-                    const desc = lead.description || 'No description provided.';
-                    card.innerHTML = `
-                        <div class="lead-body">
-                            <div class="lead-service">${escHtml(lead.service)}</div>
-                            <div class="lead-title">${escHtml(lead.job_title || lead.service)}</div>
-                            <div class="lead-meta">
-                                <span>📍 ${zip}</span>
-                                <span>⏱ ${urgency}</span>
-                                <span>💰 ${budget}</span>
-                            </div>
-                            <div class="lead-desc">${escHtml(desc)}</div>
-                            <div class="lead-photo-slot"></div>
-                        </div>
-                        <div class="lead-action">
-                            <button class="btn btn-primary btn-sm" data-quote-lead-id="${escHtml(lead.id)}">Send Quote</button>
-                        </div>
-                    `;
-                    if (lead.photo_url) {
-                        const img = document.createElement('img');
-                        img.src = lead.photo_url;
-                        img.alt = 'Problem photo';
-                        img.style.maxWidth = '100%';
-                        img.style.maxHeight = '200px';
-                        img.style.marginTop = '10px';
-                        img.style.borderRadius = '8px';
-                        img.style.border = '1px solid var(--border)';
-                        card.querySelector('.lead-photo-slot').appendChild(img);
-                    }
-                    card.addEventListener('click', () => openLeadModal(lead.id));
-                    card.querySelector('[data-quote-lead-id]').addEventListener('click', (event) => {
-                        event.stopPropagation();
-                        startQuoteForLead(lead.id);
-                    });
-                    container.appendChild(card);
+                const { buckets, unspecified } = bucketLeads(leads);
+                URGENCY_BUCKETS.forEach(bucket => {
+                    container.appendChild(buildUrgencySection(bucket, buckets.get(bucket.key)));
                 });
+                if (unspecified.length) {
+                    container.appendChild(buildUrgencySection(
+                        { key: 'Unspecified', label: 'Unspecified', helper: 'Urgency not set', tone: 'cool' },
+                        unspecified
+                    ));
+                }
             } catch {
                 toast('Failed to load leads.', 'error');
                 container.innerHTML = `<div class="card"><div class="placeholder"><div class="placeholder-title">Could not load leads</div><div class="placeholder-sub">Check your connection and try again.</div></div></div>`;
@@ -2248,6 +3070,7 @@
                 ['Phone', lead.phone],
                 ['ZIP Code', lead.zip_code],
                 ['Urgency', lead.urgency],
+                ['Availability', leadAvailabilitySummary(lead)],
                 ['Budget', lead.budget_range],
                 ['Property Type', lead.property_type],
                 ['Home Size', lead.home_size],
@@ -2598,24 +3421,65 @@
             });
         }
 
+        function apptSlots(appt) {
+            if (Array.isArray(appt.proposed_slots) && appt.proposed_slots.length) return appt.proposed_slots;
+            return appt.scheduled_at ? [{ scheduled_at: appt.scheduled_at, duration_minutes: appt.duration_minutes }] : [];
+        }
+
         function renderApptBanner(appt) {
             if (!appt) return '';
-            const when = fmtApptDateLong(appt.scheduled_at);
             const proposedByMe = String(appt.proposed_by) === String(userId);
+            const slots = apptSlots(appt);
+            const isMulti = slots.length > 1;
+
             if (appt.status === 'proposed') {
                 if (proposedByMe) {
+                    if (isMulti) {
+                        const slotList = slots.map(s => `
+                            <div class="thread-appt-slot">
+                                <span class="thread-appt-slot-when">${escHtml(fmtApptDateLong(s.scheduled_at))}</span>
+                            </div>`).join('');
+                        return `<div class="thread-appt-banner multi">
+                            <div style="display:flex;width:100%;align-items:flex-start;gap:16px;">
+                                <div class="thread-appt-info">
+                                    <div class="thread-appt-label">Awaiting customer pick · ${slots.length} times offered</div>
+                                    <div class="thread-appt-when" style="font-size:0.85rem;color:var(--muted);font-weight:500;font-family:var(--font-body);">They'll choose one of these.</div>
+                                </div>
+                                <button class="btn-ghost-sm" onclick="cancelAppointment('${appt.id}')">Withdraw</button>
+                            </div>
+                            <div class="thread-appt-slots">${slotList}</div>
+                        </div>`;
+                    }
                     return `<div class="thread-appt-banner pending">
                         <div class="thread-appt-info">
                             <div class="thread-appt-label">Awaiting customer confirmation</div>
-                            <div class="thread-appt-when">${escHtml(when)}</div>
+                            <div class="thread-appt-when">${escHtml(fmtApptDateLong(slots[0].scheduled_at))}</div>
                         </div>
                         <button class="btn-ghost-sm" onclick="cancelAppointment('${appt.id}')">Withdraw</button>
+                    </div>`;
+                }
+                // I am the receiver (rare for contractor on multi-slot, but possible)
+                if (isMulti) {
+                    const slotList = slots.map((s, i) => `
+                        <div class="thread-appt-slot">
+                            <span class="thread-appt-slot-when">${escHtml(fmtApptDateLong(s.scheduled_at))}</span>
+                            <button class="btn-orange-sm" onclick="confirmAppointment('${appt.id}', ${i})">Pick this time</button>
+                        </div>`).join('');
+                    return `<div class="thread-appt-banner multi">
+                        <div style="display:flex;width:100%;align-items:flex-start;gap:16px;">
+                            <div class="thread-appt-info">
+                                <div class="thread-appt-label">Customer offered ${slots.length} times</div>
+                                <div class="thread-appt-when" style="font-size:0.85rem;color:var(--muted);font-weight:500;font-family:var(--font-body);">Pick the one that works.</div>
+                            </div>
+                            <button class="btn-ghost-sm" onclick="declineAppointment('${appt.id}')">None work</button>
+                        </div>
+                        <div class="thread-appt-slots">${slotList}</div>
                     </div>`;
                 }
                 return `<div class="thread-appt-banner pending">
                     <div class="thread-appt-info">
                         <div class="thread-appt-label">Customer requested a site visit</div>
-                        <div class="thread-appt-when">${escHtml(when)}</div>
+                        <div class="thread-appt-when">${escHtml(fmtApptDateLong(slots[0].scheduled_at))}</div>
                     </div>
                     <div class="thread-appt-actions">
                         <button class="btn-ghost-sm" onclick="declineAppointment('${appt.id}')">Decline</button>
@@ -2624,10 +3488,30 @@
                 </div>`;
             }
             if (appt.status === 'confirmed') {
+                const chosenIdx = typeof appt.confirmed_slot_index === 'number' ? appt.confirmed_slot_index : 0;
+                if (isMulti) {
+                    const slotList = slots.map((s, i) => {
+                        const chosen = i === chosenIdx;
+                        return `<div class="thread-appt-slot ${chosen ? 'chosen' : 'dim'}">
+                            <span class="thread-appt-slot-when">${escHtml(fmtApptDateLong(s.scheduled_at))}</span>
+                            ${chosen ? '<svg class="thread-appt-slot-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+                        </div>`;
+                    }).join('');
+                    return `<div class="thread-appt-banner multi">
+                        <div style="display:flex;width:100%;align-items:flex-start;gap:16px;">
+                            <div class="thread-appt-info">
+                                <div class="thread-appt-label" style="color:#166534;">Meeting confirmed</div>
+                                <div class="thread-appt-when" style="font-size:0.85rem;color:var(--muted);font-weight:500;font-family:var(--font-body);">They picked the option below.</div>
+                            </div>
+                            <button class="btn-ghost-sm" onclick="cancelAppointment('${appt.id}')">Cancel</button>
+                        </div>
+                        <div class="thread-appt-slots">${slotList}</div>
+                    </div>`;
+                }
                 return `<div class="thread-appt-banner confirmed">
                     <div class="thread-appt-info">
                         <div class="thread-appt-label">Site visit confirmed</div>
-                        <div class="thread-appt-when">${escHtml(when)}</div>
+                        <div class="thread-appt-when">${escHtml(fmtApptDateLong(appt.scheduled_at))}</div>
                     </div>
                     <button class="btn-ghost-sm" onclick="cancelAppointment('${appt.id}')">Cancel</button>
                 </div>`;
@@ -2664,12 +3548,22 @@
                         <div class="msg-thread-name">${escHtml(cname)}</div>
                         <div class="msg-thread-sub">${escHtml(project)}</div>
                     </div>
+                    <div class="thread-header-actions">
+                        <button class="btn-thread-action" onclick="openProposeApptModal('${escHtml(leadId)}')">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            Schedule meeting
+                        </button>
+                    </div>
                 </div>
                 ${banner}
                 <div class="msg-list" id="msg-list-${leadId}">${bubbles}</div>
-                <div class="msg-compose">
-                    <input type="text" id="msg-input" placeholder="Type a message…" onkeydown="if(event.key==='Enter') sendMsg('${leadId}')">
+                <div class="msg-compose" id="msg-compose">
+                    <input type="text" id="msg-input" placeholder="Type a message…" oninput="hideMsgNotice()" onkeydown="if(event.key==='Enter') sendMsg('${leadId}')">
                     <button class="btn-send" onclick="sendMsg('${leadId}')">Send</button>
+                </div>
+                <div class="msg-notice" id="msg-notice" hidden>
+                    <svg class="msg-notice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    <span id="msg-notice-text"></span>
                 </div>`;
             const list = document.getElementById(`msg-list-${leadId}`);
             if (list) list.scrollTop = list.scrollHeight;
@@ -2677,10 +3571,45 @@
             if (inp) inp.focus();
         }
 
+        // Mirror of backend containsPhoneNumber(). Catches 7+ digit runs joined
+        // by common phone separators; leaves ZIPs, prices, and house numbers alone.
+        function containsPhoneNumber(text) {
+            const candidates = String(text || '').match(/[+\d][\d\s.()-]{6,}/g) || [];
+            for (const c of candidates) {
+                const digitCount = (c.match(/\d/g) || []).length;
+                if (digitCount >= 7) return true;
+            }
+            return false;
+        }
+
+        const PHONE_BLOCK_COPY = "Keep contact details on-platform until you've met. Sharing phone numbers here puts both sides at risk if something goes wrong.";
+
+        function showMsgNotice(text) {
+            const el = document.getElementById('msg-notice');
+            const txt = document.getElementById('msg-notice-text');
+            const compose = document.getElementById('msg-compose');
+            if (!el || !txt) return;
+            txt.textContent = text;
+            el.hidden = false;
+            if (compose) compose.classList.add('is-blocked');
+        }
+
+        function hideMsgNotice() {
+            const el = document.getElementById('msg-notice');
+            const compose = document.getElementById('msg-compose');
+            if (el) el.hidden = true;
+            if (compose) compose.classList.remove('is-blocked');
+        }
+
         async function sendMsg(leadId) {
             const input = document.getElementById('msg-input');
             const body = input.value.trim();
             if (!body) return;
+            if (containsPhoneNumber(body)) {
+                showMsgNotice(PHONE_BLOCK_COPY);
+                input.focus();
+                return;
+            }
             try {
                 const res = await authFetch('/api/messages', {
                     method: 'POST',
@@ -2689,8 +3618,17 @@
                 });
                 if (res && res.ok) {
                     input.value = '';
+                    hideMsgNotice();
                     loadMsgThread(leadId);
                     loadConversations();
+                } else if (res && res.status === 422) {
+                    const data = await res.json().catch(() => ({}));
+                    if (data.error === 'PHONE_BLOCKED') {
+                        showMsgNotice(data.message || PHONE_BLOCK_COPY);
+                        input.focus();
+                        return;
+                    }
+                    toast(data.message || data.error || 'Message not allowed.', 'error');
                 } else {
                     const data = res ? await res.json().catch(() => ({})) : {};
                     toast(data.error || 'Failed to send message.', 'error');
@@ -2755,12 +3693,14 @@
             </div>`;
         }
 
-        async function confirmAppointment(apptId) {
+        async function confirmAppointment(apptId, slotIndex) {
+            const body = { status: 'confirmed' };
+            if (typeof slotIndex === 'number') body.slot_index = slotIndex;
             try {
                 const res = await authFetch(`/api/appointments/${apptId}`, {
                     method: 'PATCH',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ status: 'confirmed' })
+                    body: JSON.stringify(body)
                 });
                 if (res && res.ok) {
                     toast('Site visit confirmed.', 'success');
@@ -2772,6 +3712,192 @@
                     toast(data.error || 'Could not confirm.', 'error');
                 }
             } catch { toast('Server error.', 'error'); }
+        }
+
+        /* ══ PROPOSE MEETING (contractor → homeowner, 1-3 slots) ══ */
+        const PROPOSE_TIME_DEFAULTS = { Morning: '09:00', Afternoon: '13:00', Evening: '18:00' };
+        const PROPOSE_MAX_SLOTS = 3;
+        let proposeApptState = { leadId: null, slots: [], availability: null };
+
+        function openProposeApptModal(leadId) {
+            const conv = (msgConversations || []).find(c => c.lead_id === leadId);
+            const availability = conv?.availability || null;
+            proposeApptState = { leadId, slots: [], availability };
+
+            // Seed initial slot from earliest preferred day + time band, or tomorrow 9am.
+            const seed = inferSeedSlot(availability);
+            proposeApptState.slots.push(seed);
+            proposeApptState.slots.push(seed.replace(/T\d{2}/, (m) => {
+                // Offer a second slot one day later at the same time as a sensible default.
+                return m;
+            }));
+            // Second slot: same time, next day (or next preferred day)
+            const second = inferSecondSlot(availability, seed);
+            proposeApptState.slots[1] = second;
+
+            renderAvailabilityChips();
+            renderProposeSlots();
+            document.getElementById('appt-notes').value = '';
+            document.getElementById('apptModal').classList.add('is-open');
+        }
+
+        function closeProposeApptModal() {
+            document.getElementById('apptModal').classList.remove('is-open');
+        }
+
+        function inferSeedSlot(availability) {
+            const days = (availability && Array.isArray(availability.days) && availability.days.length) ? availability.days : null;
+            const times = (availability && Array.isArray(availability.times) && availability.times.length) ? availability.times : null;
+            let date;
+            if (days) {
+                const futureDays = days.map(k => new Date(k + 'T00:00:00')).filter(d => !isNaN(d.getTime()) && d.getTime() >= Date.now() - 24*3600*1000);
+                date = futureDays.length ? futureDays[0] : new Date(Date.now() + 24*3600*1000);
+            } else {
+                date = new Date(Date.now() + 24*3600*1000);
+            }
+            const time = (times && PROPOSE_TIME_DEFAULTS[times[0]]) || '09:00';
+            const iso = date.toISOString().slice(0,10);
+            return `${iso}T${time}`;
+        }
+
+        function inferSecondSlot(availability, firstIso) {
+            const days = (availability && Array.isArray(availability.days) && availability.days.length) ? availability.days : null;
+            const times = (availability && Array.isArray(availability.times) && availability.times.length) ? availability.times : null;
+            const firstDate = firstIso.slice(0,10);
+            if (days) {
+                const futureDays = days.map(k => new Date(k + 'T00:00:00')).filter(d => !isNaN(d.getTime()));
+                const sorted = futureDays.map(d => d.toISOString().slice(0,10)).filter(s => s !== firstDate);
+                if (sorted.length) {
+                    const time = (times && PROPOSE_TIME_DEFAULTS[times[0]]) || '09:00';
+                    return `${sorted[0]}T${time}`;
+                }
+            }
+            // Fallback: next day, same time as first
+            const d = new Date(firstIso);
+            d.setDate(d.getDate() + 1);
+            const time = firstIso.slice(11);
+            return `${d.toISOString().slice(0,10)}T${time}`;
+        }
+
+        function renderAvailabilityChips() {
+            const block = document.getElementById('appt-availability-block');
+            const row = document.getElementById('appt-availability-chips');
+            const a = proposeApptState.availability;
+            if (!a || (a.flexible !== true && !(a.days?.length) && !(a.times?.length))) {
+                block.style.display = 'none';
+                return;
+            }
+            block.style.display = '';
+            const chips = [];
+            if (a.flexible) {
+                chips.push(`<span class="appt-availability-chip">Flexible — any time works</span>`);
+            } else {
+                (a.days || []).forEach(k => {
+                    const d = new Date(k + 'T00:00:00');
+                    if (isNaN(d.getTime())) return;
+                    chips.push(`<span class="appt-availability-chip">${DOW_SHORT[d.getDay()]} ${d.getDate()}</span>`);
+                });
+                (a.times || []).forEach(t => {
+                    chips.push(`<span class="appt-availability-chip">${escHtml(t)}</span>`);
+                });
+            }
+            row.innerHTML = chips.join('');
+        }
+
+        function slotIsoIsPreferred(iso) {
+            const a = proposeApptState.availability;
+            if (!a || a.flexible) return !!(a && a.flexible);
+            const dayPart = iso.slice(0,10);
+            const days = a.days || [];
+            return days.includes(dayPart);
+        }
+
+        function renderProposeSlots() {
+            const wrap = document.getElementById('appt-slots-wrap');
+            const slots = proposeApptState.slots;
+            const showRemove = slots.length > 1;
+            wrap.innerHTML = slots.map((iso, i) => {
+                const preferred = slotIsoIsPreferred(iso);
+                return `
+                    <div class="appt-slot-row">
+                        <span class="appt-slot-num">${i + 1}</span>
+                        <input type="datetime-local"
+                               class="appt-slot-input${preferred ? ' is-preferred' : ''}"
+                               data-slot-index="${i}"
+                               value="${escHtml(iso)}"
+                               onchange="updateProposeSlot(${i}, this.value)">
+                        <button type="button" class="appt-slot-remove" ${showRemove ? '' : 'hidden'} aria-label="Remove this time" onclick="removeProposeSlot(${i})">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+            const addBtn = document.getElementById('appt-add-slot-btn');
+            if (addBtn) addBtn.hidden = slots.length >= PROPOSE_MAX_SLOTS;
+        }
+
+        // Update state and toggle the preferred highlight without re-rendering
+        // the input (which would interrupt typing in the date picker).
+        function updateProposeSlot(i, value) {
+            proposeApptState.slots[i] = value;
+            const input = document.querySelector(`#appt-slots-wrap .appt-slot-input[data-slot-index="${i}"]`);
+            if (!input) return;
+            input.classList.toggle('is-preferred', slotIsoIsPreferred(value));
+        }
+
+        function addProposeSlot() {
+            if (proposeApptState.slots.length >= PROPOSE_MAX_SLOTS) return;
+            const last = proposeApptState.slots[proposeApptState.slots.length - 1] || inferSeedSlot(proposeApptState.availability);
+            const next = inferSecondSlot(proposeApptState.availability, last);
+            proposeApptState.slots.push(next);
+            renderProposeSlots();
+        }
+
+        function removeProposeSlot(i) {
+            if (proposeApptState.slots.length <= 1) return;
+            proposeApptState.slots.splice(i, 1);
+            renderProposeSlots();
+        }
+
+        async function submitProposeAppt() {
+            const slots = proposeApptState.slots.filter(Boolean);
+            if (!slots.length) { toast('Pick at least one time.', 'error'); return; }
+            const seen = new Set();
+            const proposed = [];
+            for (const iso of slots) {
+                const when = new Date(iso);
+                if (isNaN(when.getTime())) { toast('One of the times is invalid.', 'error'); return; }
+                if (when.getTime() < Date.now()) { toast('All proposed times must be in the future.', 'error'); return; }
+                const key = when.toISOString();
+                if (seen.has(key)) { toast('Two slots have the same time. Pick distinct times.', 'error'); return; }
+                seen.add(key);
+                proposed.push({ scheduled_at: when.toISOString(), duration_minutes: 60 });
+            }
+            const notes = document.getElementById('appt-notes').value.trim();
+            const btn = document.getElementById('appt-submit-btn');
+            btn.disabled = true;
+            try {
+                const res = await authFetch('/api/appointments', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        lead_id: proposeApptState.leadId,
+                        proposed_slots: proposed,
+                        type: 'site_visit',
+                        notes: notes || undefined
+                    })
+                });
+                if (res && res.ok) {
+                    toast(proposed.length === 1 ? 'Meeting time proposed.' : `${proposed.length} times sent to customer.`, 'success');
+                    closeProposeApptModal();
+                    if (activeMsgLeadId) loadMsgThread(activeMsgLeadId);
+                    loadPendingAppts();
+                } else {
+                    const data = res ? await res.json().catch(() => ({})) : {};
+                    toast(data.error || 'Could not send proposal.', 'error');
+                }
+            } catch { toast('Server error.', 'error'); }
+            finally { btn.disabled = false; }
         }
 
         async function declineAppointment(apptId) {
@@ -3120,15 +4246,36 @@
                 white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
             }
 
+            /* Thread header actions */
+            .msg-thread-header { justify-content: flex-start; }
+            .thread-header-actions { display: flex; gap: 8px; }
+            .btn-thread-action {
+                display: inline-flex; align-items: center; gap: 6px;
+                padding: 8px 14px;
+                background: var(--orange-tint); color: var(--orange-dim);
+                border: 1px solid transparent;
+                border-radius: 8px;
+                font-family: var(--font-body);
+                font-size: 0.82rem; font-weight: 600;
+                cursor: pointer;
+                transition: background 0.15s, color 0.15s, border-color 0.15s;
+                min-height: 36px;
+            }
+            .btn-thread-action:hover {
+                background: var(--orange); color: #fff;
+            }
+            .btn-thread-action svg { width: 15px; height: 15px; }
+
             /* Appointment banner above thread */
             .thread-appt-banner {
-                display: flex; align-items: center; gap: 16px;
+                display: flex; align-items: flex-start; gap: 16px;
                 padding: 14px 22px;
                 border-bottom: 1px solid var(--border-soft);
                 background: var(--cream);
             }
             .thread-appt-banner.confirmed { background: #F4F8F2; }
             .thread-appt-banner.pending  { background: #FAF6EE; }
+            .thread-appt-banner.multi  { background: var(--orange-tint); flex-direction: column; }
             .thread-appt-info { flex: 1; min-width: 0; }
             .thread-appt-label {
                 font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;
@@ -3140,7 +4287,28 @@
                 font-family: var(--font-head); font-weight: 600; font-size: 1rem;
                 color: var(--ink);
             }
-            .thread-appt-actions { display: flex; gap: 8px; }
+            .thread-appt-when.dim { color: var(--muted); text-decoration: line-through; font-weight: 500; }
+            .thread-appt-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+            .thread-appt-slots {
+                display: flex; flex-direction: column; gap: 8px;
+                width: 100%; margin-top: 8px;
+            }
+            .thread-appt-slot {
+                display: flex; align-items: center; gap: 12px;
+                padding: 10px 14px;
+                background: #fff; border: 1px solid var(--border-soft);
+                border-radius: 8px;
+            }
+            .thread-appt-slot.chosen { border-color: var(--orange); background: #FFF8F2; }
+            .thread-appt-slot-when {
+                flex: 1;
+                font-family: var(--font-head); font-weight: 600; font-size: 0.95rem;
+                color: var(--ink);
+            }
+            .thread-appt-slot.dim .thread-appt-slot-when { color: var(--muted); text-decoration: line-through; font-weight: 500; }
+            .thread-appt-slot-check {
+                width: 18px; height: 18px; color: var(--orange);
+            }
 
             .msg-list {
                 flex: 1;
@@ -3172,8 +4340,27 @@
             .msg-compose { display: flex; gap: 10px; padding: 14px 18px; border-top: 1px solid var(--border-soft); background: #fff; }
             .msg-compose input { flex: 1; padding: 11px 14px; border: 1px solid var(--border); border-radius: 8px; font-family: var(--font-body); font-size: 0.875rem; background: var(--bg); outline: none; transition: background 0.18s, border-color 0.18s; }
             .msg-compose input:focus { border-color: var(--orange); background: #fff; }
+            .msg-compose.is-blocked input { border-color: var(--orange); background: #FFF8F2; }
             .btn-send { padding: 11px 20px; background: var(--orange); color: #fff; border: none; border-radius: 8px; font-family: var(--font-body); font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background 0.18s; }
             .btn-send:hover { background: var(--orange-dim); }
+            .msg-notice {
+                padding: 10px 18px 14px 18px;
+                background: #fff;
+                border-top: 1px solid var(--border-soft);
+                color: #B23B0E;
+                font-size: 0.82rem;
+                line-height: 1.45;
+                display: flex;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            .msg-notice[hidden] { display: none; }
+            .msg-notice-icon {
+                flex-shrink: 0;
+                width: 16px;
+                height: 16px;
+                margin-top: 2px;
+            }
 
             /* Pending appointment banner on Active Jobs */
             .pending-appts {

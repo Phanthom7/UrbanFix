@@ -5,3 +5,5 @@ backend/firebase-service-account.json
 
 .env
 .env.local
+
+.claude/

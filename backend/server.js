@@ -353,6 +353,19 @@ app.get('/api/homeowner/leads/:userId', requireAuth, async (req, res) => {
 
         const leads = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         leads.sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+
+        // Attach job_id for any lead that already has a linked job, so the
+        // homeowner can fetch shared documents per-job without a second roundtrip.
+        const matchedLeadIds = leads.filter(l => l.status && l.status !== 'New' && l.status !== 'Open').map(l => l.id);
+        if (matchedLeadIds.length) {
+            const jobsByLead = new Map();
+            await Promise.all(matchedLeadIds.map(async (leadId) => {
+                const js = await db.collection('jobs').where('lead_id', '==', leadId).limit(1).get();
+                if (!js.empty) jobsByLead.set(leadId, js.docs[0].id);
+            }));
+            leads.forEach(l => { if (jobsByLead.has(l.id)) l.job_id = jobsByLead.get(l.id); });
+        }
+
         res.json(leads);
     } catch (err) {
         console.error(err);
@@ -397,11 +410,31 @@ app.get('/api/messages/:leadId', requireAuth, async (req, res) => {
     }
 });
 
+// ── MESSAGES: PHONE-NUMBER FILTER ─────────────────────────────────────────────
+// Matches any run starting with + or digit, made up of digits plus common
+// phone separators (-, ., space, parens). If the run contains 7+ digits, it
+// looks enough like a phone number to block. Tuned to ignore ZIPs (5),
+// house numbers (3-4), years (4), and quote amounts.
+function containsPhoneNumber(text) {
+    const candidates = String(text || '').match(/[+\d][\d\s.()-]{6,}/g) || [];
+    for (const c of candidates) {
+        const digitCount = (c.match(/\d/g) || []).length;
+        if (digitCount >= 7) return true;
+    }
+    return false;
+}
+
 // ── MESSAGES: SEND ────────────────────────────────────────────────────────────
 app.post('/api/messages', requireAuth, async (req, res) => {
     const { lead_id, body } = req.body;
     if (!lead_id || !body || !String(body).trim()) {
         return res.status(400).json({ error: 'lead_id and body are required.' });
+    }
+    if (containsPhoneNumber(body)) {
+        return res.status(422).json({
+            error: 'PHONE_BLOCKED',
+            message: "Keep contact details on-platform until you've met. Sharing phone numbers here puts both sides at risk if something goes wrong."
+        });
     }
     try {
         const { counterpartId } = await resolveLeadParties(lead_id, req.user.userId);
@@ -755,6 +788,7 @@ app.get('/api/contractor/conversations', requireAuth, async (req, res) => {
                     project_title: lead.job_title || lead.service || 'Project',
                     service: lead.service || null,
                     status: lead.status || 'New',
+                    availability: lead.availability || null,
                     is_active_job: ['Matched', 'Scheduled', 'In Progress', 'Complete', 'Completed'].includes(lead.status),
                     last_message: last ? {
                         body: last.is_system ? null : last.body,
@@ -996,18 +1030,44 @@ function formatApptForMessage(scheduledAt) {
     });
 }
 
-// Create an appointment (homeowner proposes, contractor proposes counter)
+// Create an appointment. Accepts either a single `scheduled_at` (legacy /
+// homeowner-side counter-proposals) or a `proposed_slots` array (1-3 candidate
+// times) when the contractor offers multiple options for the homeowner to pick.
 app.post('/api/appointments', requireAuth, async (req, res) => {
-    const { lead_id, scheduled_at, duration_minutes, type, notes } = req.body;
-    if (!lead_id || !scheduled_at) {
-        return res.status(400).json({ error: 'lead_id and scheduled_at are required.' });
+    const { lead_id, scheduled_at, proposed_slots, duration_minutes, type, notes } = req.body;
+    if (!lead_id) {
+        return res.status(400).json({ error: 'lead_id is required.' });
     }
-    const when = new Date(scheduled_at);
-    if (Number.isNaN(when.getTime())) {
-        return res.status(400).json({ error: 'scheduled_at is not a valid date.' });
+
+    // Normalize input: either explicit slots array, or single scheduled_at.
+    let rawSlots = [];
+    if (Array.isArray(proposed_slots) && proposed_slots.length) {
+        rawSlots = proposed_slots;
+    } else if (scheduled_at) {
+        rawSlots = [{ scheduled_at, duration_minutes }];
+    } else {
+        return res.status(400).json({ error: 'scheduled_at or proposed_slots is required.' });
     }
-    if (when.getTime() < Date.now() - 5 * 60 * 1000) {
-        return res.status(400).json({ error: 'Pick a time in the future.' });
+    if (rawSlots.length > 3) {
+        return res.status(400).json({ error: 'Offer at most 3 candidate times.' });
+    }
+
+    const normalizedSlots = [];
+    for (const s of rawSlots) {
+        const when = new Date(s && s.scheduled_at);
+        if (Number.isNaN(when.getTime())) {
+            return res.status(400).json({ error: 'A proposed time is not a valid date.' });
+        }
+        if (when.getTime() < Date.now() - 5 * 60 * 1000) {
+            return res.status(400).json({ error: 'All proposed times must be in the future.' });
+        }
+        const dur = Number(s && s.duration_minutes) > 0
+            ? Number(s.duration_minutes)
+            : (Number(duration_minutes) > 0 ? Number(duration_minutes) : 60);
+        normalizedSlots.push({
+            scheduled_at: admin.firestore.Timestamp.fromDate(when),
+            duration_minutes: dur
+        });
     }
     const apptType = APPT_TYPES.includes(type) ? type : 'site_visit';
 
@@ -1017,7 +1077,6 @@ app.post('/api/appointments', requireAuth, async (req, res) => {
             return res.status(409).json({ error: 'This conversation is not yet matched to both parties.' });
         }
 
-        // Find linked job (if any) for this contractor + lead
         const jobSnap = await db.collection('jobs')
             .where('contractor_user_id', '==', contractorId)
             .where('lead_id', '==', lead_id)
@@ -1031,8 +1090,11 @@ app.post('/api/appointments', requireAuth, async (req, res) => {
             homeowner_user_id: homeownerId,
             proposed_by: req.user.userId,
             proposer_role: req.user.role,
-            scheduled_at: admin.firestore.Timestamp.fromDate(when),
-            duration_minutes: Number(duration_minutes) > 0 ? Number(duration_minutes) : 60,
+            // First slot mirrored for legacy single-slot readers.
+            scheduled_at: normalizedSlots[0].scheduled_at,
+            duration_minutes: normalizedSlots[0].duration_minutes,
+            proposed_slots: normalizedSlots,
+            confirmed_slot_index: null,
             type: apptType,
             status: 'proposed',
             notes: notes ? String(notes).trim().slice(0, 500) : null,
@@ -1043,8 +1105,12 @@ app.post('/api/appointments', requireAuth, async (req, res) => {
         const proposerName = req.user.role === 'contractor'
             ? (await getContractorName(req.user.userId)) || 'Contractor'
             : (lead.name || 'Customer');
-        await postSystemMessage(lead_id,
-            `${proposerName} proposed a ${apptType === 'site_visit' ? 'site visit' : 'work session'} for ${formatApptForMessage(when)}.`);
+        const visitLabel = apptType === 'site_visit' ? 'site visit' : 'work session';
+        const msgBody = normalizedSlots.length === 1
+            ? `${proposerName} proposed a ${visitLabel} for ${formatApptForMessage(normalizedSlots[0].scheduled_at.toDate())}.`
+            : `${proposerName} proposed ${normalizedSlots.length} candidate times — pick the one that works:\n` +
+              normalizedSlots.map(s => '• ' + formatApptForMessage(s.scheduled_at.toDate())).join('\n');
+        await postSystemMessage(lead_id, msgBody);
 
         res.status(201).json({ message: 'Appointment proposed', appointmentId: ref.id });
     } catch (err) {
@@ -1081,9 +1147,10 @@ app.get('/api/appointments', requireAuth, async (req, res) => {
     }
 });
 
-// Confirm / decline / cancel an appointment.
+// Confirm / decline / cancel an appointment. For multi-slot proposals, the
+// confirming party must include `slot_index` to lock in one of the offered times.
 app.patch('/api/appointments/:id', requireAuth, async (req, res) => {
-    const { status } = req.body;
+    const { status, slot_index } = req.body;
     if (!APPT_STATUSES.includes(status)) {
         return res.status(400).json({ error: 'Invalid status.' });
     }
@@ -1097,10 +1164,29 @@ app.patch('/api/appointments/:id', requireAuth, async (req, res) => {
         const isContractor = appt.contractor_user_id === me;
         if (!isHomeowner && !isContractor) return res.status(403).json({ error: 'Not authorized.' });
 
+        const update = {
+            status,
+            decidedAt: admin.firestore.FieldValue.serverTimestamp(),
+            updatedAt: admin.firestore.FieldValue.serverTimestamp()
+        };
+
         if (status === 'confirmed') {
-            // Only the receiving party can confirm (not the proposer).
             if (appt.proposed_by === me) return res.status(403).json({ error: 'The other party must confirm this appointment.' });
             if (appt.status !== 'proposed') return res.status(400).json({ error: 'Only proposed appointments can be confirmed.' });
+
+            const slots = Array.isArray(appt.proposed_slots) && appt.proposed_slots.length ? appt.proposed_slots : null;
+            let chosenIdx = 0;
+            if (slots && slots.length > 1) {
+                if (typeof slot_index !== 'number' || slot_index < 0 || slot_index >= slots.length) {
+                    return res.status(400).json({ error: 'Pick one of the proposed times to confirm.' });
+                }
+                chosenIdx = slot_index;
+            }
+            update.confirmed_slot_index = chosenIdx;
+            if (slots && slots[chosenIdx]) {
+                update.scheduled_at = slots[chosenIdx].scheduled_at;
+                update.duration_minutes = slots[chosenIdx].duration_minutes;
+            }
         }
         if (status === 'declined') {
             if (appt.proposed_by === me) return res.status(403).json({ error: 'You can cancel a proposal you made; only the other party can decline it.' });
@@ -1110,15 +1196,12 @@ app.patch('/api/appointments/:id', requireAuth, async (req, res) => {
             return res.status(400).json({ error: 'Already finalized.' });
         }
 
-        await ref.update({
-            status,
-            decidedAt: admin.firestore.FieldValue.serverTimestamp(),
-            updatedAt: admin.firestore.FieldValue.serverTimestamp()
-        });
+        await ref.update(update);
 
         // Mirror confirmed site visits onto the job: stage = Scheduled, due_date = scheduled_at.
         if (status === 'confirmed' && appt.job_id) {
-            const when = appt.scheduled_at?.toDate?.() || null;
+            const confirmedTs = update.scheduled_at || appt.scheduled_at;
+            const when = confirmedTs?.toDate?.() || null;
             const jobUpdate = { stage: 'Scheduled', updatedAt: admin.firestore.FieldValue.serverTimestamp() };
             if (when) jobUpdate.due_date = admin.firestore.Timestamp.fromDate(when);
             await db.collection('jobs').doc(appt.job_id).update(jobUpdate);
@@ -1130,13 +1213,15 @@ app.patch('/api/appointments/:id', requireAuth, async (req, res) => {
             }
         }
 
-        const when = appt.scheduled_at?.toDate?.() || null;
+        const confirmedTs = update.scheduled_at || appt.scheduled_at;
+        const when = confirmedTs?.toDate?.() || null;
         const whenStr = when ? formatApptForMessage(when) : '(time TBD)';
         const verb = status === 'confirmed' ? 'confirmed' : status === 'declined' ? 'declined' : 'cancelled';
         await postSystemMessage(appt.lead_id, `Visit ${verb} for ${whenStr}.`);
 
         res.json({ message: 'Appointment updated' });
     } catch (err) {
+        if (err.status) return res.status(err.status).json({ error: err.message });
         console.error('update appointment error:', err);
         res.status(500).json({ error: 'Failed to update appointment.' });
     }
@@ -1260,6 +1345,213 @@ app.post('/api/upload-photo', requireAuth, (req, res) => {
     });
 
     req.pipe(busboy);
+});
+
+// ── SHARED DOCUMENTS (per job) ────────────────────────────────────────────────
+const ALLOWED_DOC_MIMES = new Set([
+    'application/pdf',
+    'image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'image/heic', 'image/gif'
+]);
+const MAX_DOC_BYTES = 15 * 1024 * 1024;
+const DOC_CATEGORIES = ['Receipt', 'Invoice', 'Permit', 'Photo', 'Other'];
+
+async function getJobForParticipant(jobId, userId) {
+    const jobDoc = await db.collection('jobs').doc(jobId).get();
+    if (!jobDoc.exists) throw { status: 404, message: 'Job not found.' };
+    const job = jobDoc.data();
+    let role = null;
+    if (job.contractor_user_id === userId) role = 'contractor';
+    else if (job.homeowner_user_id === userId) role = 'homeowner';
+    else if (job.lead_id) {
+        const leadDoc = await db.collection('leads').doc(job.lead_id).get();
+        if (leadDoc.exists && leadDoc.data().userId === userId) role = 'homeowner';
+    }
+    if (!role) throw { status: 403, message: 'Not authorized for this job.' };
+    return { job, jobId, role };
+}
+
+async function attachSignedUrls(docs, ttlMs = 60 * 60 * 1000) {
+    const expires = Date.now() + ttlMs;
+    await Promise.all(docs.map(async (d) => {
+        if (!d.storage_path) { d.download_url = null; return; }
+        try {
+            const [url] = await bucket.file(d.storage_path).getSignedUrl({ action: 'read', expires });
+            d.download_url = url;
+        } catch {
+            d.download_url = null;
+        }
+    }));
+}
+
+app.get('/api/jobs/:jobId/documents', requireAuth, async (req, res) => {
+    if (!bucket) return res.status(503).json({ error: 'Document storage is not configured yet.' });
+    try {
+        const { jobId } = await getJobForParticipant(req.params.jobId, req.user.userId);
+        const snap = await db.collection('job_documents').where('job_id', '==', jobId).get();
+        const docs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        docs.sort((a, b) => {
+            const am = a.createdAt?.toMillis?.() || (a.createdAt?._seconds || 0) * 1000;
+            const bm = b.createdAt?.toMillis?.() || (b.createdAt?._seconds || 0) * 1000;
+            return bm - am;
+        });
+        await attachSignedUrls(docs);
+        res.json(docs);
+    } catch (err) {
+        if (err.status) return res.status(err.status).json({ error: err.message });
+        console.error('docs list error', err);
+        res.status(500).json({ error: 'Failed to list documents.' });
+    }
+});
+
+app.post('/api/jobs/:jobId/documents', requireAuth, async (req, res) => {
+    if (!bucket) return res.status(503).json({ error: 'Document storage is not configured yet.' });
+
+    let participant;
+    try {
+        participant = await getJobForParticipant(req.params.jobId, req.user.userId);
+    } catch (err) {
+        if (err.status) return res.status(err.status).json({ error: err.message });
+        return res.status(500).json({ error: 'Authorization failed.' });
+    }
+    if (participant.role !== 'contractor') {
+        return res.status(403).json({ error: 'Only the contractor can upload documents for this job.' });
+    }
+
+    let busboy;
+    try {
+        busboy = Busboy({ headers: req.headers, limits: { fileSize: MAX_DOC_BYTES, files: 1 } });
+    } catch (err) {
+        return res.status(400).json({ error: 'Invalid upload request.' });
+    }
+
+    let responded = false;
+    const sendError = (status, message) => {
+        if (responded) return;
+        responded = true;
+        res.status(status).json({ error: message });
+    };
+
+    let fileHandled = false;
+    let category = 'Other';
+    let originalName = null;
+
+    busboy.on('field', (name, val) => {
+        if (name === 'category' && DOC_CATEGORIES.includes(val)) category = val;
+    });
+
+    busboy.on('file', (fieldname, file, info) => {
+        if (fieldname !== 'document') { file.resume(); return; }
+        if (fileHandled) { file.resume(); return; }
+        fileHandled = true;
+
+        const mimetype = ((info && info.mimeType) || '').toLowerCase();
+        originalName = (info && info.filename) || 'document';
+
+        if (!ALLOWED_DOC_MIMES.has(mimetype)) {
+            file.resume();
+            return sendError(400, 'File type not supported. Use PDF or image (JPG, PNG, WEBP, HEIC, GIF).');
+        }
+
+        const safeName = originalName.replace(/[^a-zA-Z0-9._-]/g, '_').slice(-60);
+        const storagePath = `job-documents/${participant.jobId}/${Date.now()}-${Math.random().toString(36).slice(2)}-${safeName}`;
+        const remoteFile = bucket.file(storagePath);
+        const writeStream = remoteFile.createWriteStream({ metadata: { contentType: mimetype } });
+
+        let oversize = false;
+        let size = 0;
+        file.on('limit', () => {
+            oversize = true;
+            writeStream.destroy();
+            sendError(400, 'File is too large. Max 15MB.');
+        });
+        file.on('data', (chunk) => { size += chunk.length; });
+        file.on('error', (err) => writeStream.destroy(err));
+
+        writeStream.on('error', (err) => {
+            if (oversize) return;
+            console.error('Doc upload write error:', err);
+            sendError(500, 'Failed to upload document.');
+        });
+
+        writeStream.on('finish', async () => {
+            if (oversize || responded) return;
+            try {
+                const uploaderName = (await getContractorName(req.user.userId)) || 'Contractor';
+                const docRef = await db.collection('job_documents').add({
+                    job_id: participant.jobId,
+                    lead_id: participant.job.lead_id || null,
+                    uploader_id: req.user.userId,
+                    uploader_role: participant.role,
+                    uploader_name: uploaderName,
+                    original_name: originalName,
+                    mime: mimetype,
+                    size,
+                    storage_path: storagePath,
+                    category,
+                    createdAt: admin.firestore.FieldValue.serverTimestamp()
+                });
+                const [downloadUrl] = await remoteFile.getSignedUrl({
+                    action: 'read',
+                    expires: Date.now() + 60 * 60 * 1000
+                });
+                responded = true;
+                res.status(201).json({
+                    id: docRef.id,
+                    job_id: participant.jobId,
+                    uploader_id: req.user.userId,
+                    uploader_name: uploaderName,
+                    uploader_role: participant.role,
+                    original_name: originalName,
+                    category,
+                    size,
+                    mime: mimetype,
+                    download_url: downloadUrl
+                });
+            } catch (err) {
+                console.error('Doc finalize error:', err);
+                sendError(500, 'Failed to finalize document.');
+            }
+        });
+
+        file.pipe(writeStream);
+    });
+
+    busboy.on('error', (err) => {
+        console.error('Busboy doc error:', err);
+        sendError(500, 'Upload failed.');
+    });
+
+    busboy.on('finish', () => {
+        if (!fileHandled) sendError(400, 'No document provided.');
+    });
+
+    req.pipe(busboy);
+});
+
+app.delete('/api/jobs/:jobId/documents/:docId', requireAuth, async (req, res) => {
+    if (!bucket) return res.status(503).json({ error: 'Document storage is not configured yet.' });
+    try {
+        const { jobId } = await getJobForParticipant(req.params.jobId, req.user.userId);
+        const docRef = db.collection('job_documents').doc(req.params.docId);
+        const docDoc = await docRef.get();
+        if (!docDoc.exists) return res.status(404).json({ error: 'Document not found.' });
+        const docData = docDoc.data();
+        if (docData.job_id !== jobId) return res.status(404).json({ error: 'Document not found.' });
+        if (docData.uploader_id !== req.user.userId) {
+            return res.status(403).json({ error: 'Only the uploader can delete this document.' });
+        }
+        const createdMs = docData.createdAt?.toMillis?.() || 0;
+        if (createdMs && (Date.now() - createdMs > 24 * 60 * 60 * 1000)) {
+            return res.status(403).json({ error: 'Document is older than 24 hours and can no longer be deleted.' });
+        }
+        try { await bucket.file(docData.storage_path).delete(); } catch { /* ignore */ }
+        await docRef.delete();
+        res.json({ message: 'Document deleted.' });
+    } catch (err) {
+        if (err.status) return res.status(err.status).json({ error: err.message });
+        console.error('docs delete error', err);
+        res.status(500).json({ error: 'Failed to delete document.' });
+    }
 });
 
 // ── FRONTEND ROUTES ──────────────────────────────────────────────────────────

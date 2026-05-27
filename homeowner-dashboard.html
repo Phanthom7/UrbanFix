@@ -113,6 +113,121 @@
             margin-top: 16px;
         }
 
+        /* ── Shared documents (read-only) ── */
+        .docs-disclosure {
+            margin-top: 16px;
+            border-top: 1px solid var(--border);
+            padding-top: 14px;
+        }
+        .docs-toggle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: transparent;
+            border: none;
+            padding: 6px 0;
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--ink);
+            cursor: pointer;
+            width: 100%;
+            text-align: left;
+        }
+        .docs-toggle .docs-caret {
+            transition: transform 0.18s;
+            color: var(--muted);
+        }
+        .docs-toggle[aria-expanded="true"] .docs-caret { transform: rotate(90deg); }
+        .docs-toggle-count {
+            margin-left: auto;
+            font-weight: 500;
+            color: var(--muted);
+            font-size: 0.78rem;
+        }
+        .docs-body {
+            margin-top: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .docs-body[hidden] { display: none; }
+        .docs-row {
+            display: grid;
+            grid-template-columns: 36px 1fr auto;
+            gap: 12px;
+            align-items: center;
+            padding: 10px 12px;
+            background: #FAF7F1;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+        .docs-row-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--orange-light);
+            color: var(--orange);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.72rem;
+            letter-spacing: 0.05em;
+        }
+        .docs-row-meta { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+        .docs-row-name {
+            font-weight: 600;
+            color: var(--ink);
+            font-size: 0.88rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .docs-row-sub {
+            color: var(--muted);
+            font-size: 0.74rem;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .docs-category-chip {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 8px;
+            background: var(--orange-light);
+            color: #A34821;
+            border-radius: 999px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+        .docs-download {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--ink);
+            text-decoration: none;
+            min-width: 36px;
+            min-height: 36px;
+            transition: background 0.15s, border-color 0.15s, color 0.15s;
+        }
+        .docs-download:hover {
+            background: var(--orange-light);
+            border-color: var(--orange);
+            color: var(--orange);
+        }
+        .docs-empty {
+            color: var(--muted);
+            font-size: 0.82rem;
+            padding: 8px 0;
+        }
+
         .quote-card {
             background: #fff; border: 1px solid var(--border);
             border-radius: 12px; padding: 22px 24px; margin-bottom: 14px;
@@ -186,12 +301,76 @@
             background: #FAFAF7; outline: none;
         }
         .msg-compose input:focus { border-color: var(--orange); background: #fff; }
+        .msg-compose.is-blocked input { border-color: var(--orange); background: #FFF8F2; }
+
+        /* Thread appointment banner (in messages) */
+        .thread-appt-banner {
+            display: flex; flex-direction: column; gap: 10px;
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            background: var(--orange-light);
+        }
+        .thread-appt-banner.confirmed { background: #ECF6EC; }
+        .thread-appt-row { display: flex; align-items: flex-start; gap: 12px; }
+        .thread-appt-label {
+            font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+            text-transform: uppercase; color: #92400E;
+            margin-bottom: 2px;
+        }
+        .thread-appt-banner.confirmed .thread-appt-label { color: #166534; }
+        .thread-appt-info { flex: 1; min-width: 0; }
+        .thread-appt-sub { font-size: 0.78rem; color: var(--muted); }
+        .thread-appt-slots {
+            display: flex; flex-direction: column; gap: 6px;
+        }
+        .thread-appt-slot {
+            display: flex; align-items: center; gap: 10px;
+            padding: 10px 12px;
+            background: #fff; border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+        .thread-appt-slot.chosen { border-color: var(--orange); background: #FFF8F2; }
+        .thread-appt-slot.dim { opacity: 0.55; }
+        .thread-appt-slot.dim .thread-appt-slot-when { text-decoration: line-through; color: var(--muted); }
+        .thread-appt-slot-when { flex: 1; font-weight: 600; font-size: 0.92rem; color: var(--ink); }
+        .thread-appt-pick {
+            background: var(--orange); color: #fff;
+            border: none; border-radius: 6px;
+            padding: 7px 12px; font-size: 0.78rem; font-weight: 600;
+            cursor: pointer; transition: background 0.15s;
+            min-height: 32px;
+        }
+        .thread-appt-pick:hover { background: #A34821; }
+        .thread-appt-decline {
+            background: transparent; color: var(--muted);
+            border: 1px solid var(--border); border-radius: 6px;
+            padding: 6px 12px; font-size: 0.78rem; font-weight: 600;
+            cursor: pointer;
+        }
+        .thread-appt-decline:hover { color: #B91C1C; border-color: #B91C1C; }
         .btn-send {
             padding: 10px 18px; background: var(--orange); color: #fff;
             border: none; border-radius: 8px; font-family: var(--font-body);
             font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background 0.18s;
         }
         .btn-send:hover { background: #A34821; }
+        .msg-notice {
+            padding: 10px 16px 14px 16px;
+            color: #B23B0E;
+            font-size: 0.8rem;
+            line-height: 1.45;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            border-top: 1px solid var(--border);
+        }
+        .msg-notice[hidden] { display: none; }
+        .msg-notice svg {
+            flex-shrink: 0;
+            width: 16px;
+            height: 16px;
+            margin-top: 2px;
+        }
 
         /* lead selector in messages tab */
         .lead-selector { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
@@ -901,7 +1080,95 @@
                     <button class="btn-secondary" onclick="openMessages('${l.id}', '${escHtml(l.job_title||l.service)}')">Message Contractor</button>
                     ${l.status === 'Quoted' ? `<button class="btn-cta" onclick="switchTab('quotes')">Review Quote</button>` : ''}
                 </div>
+                ${l.job_id ? `
+                <div class="docs-disclosure">
+                    <button class="docs-toggle" type="button" aria-expanded="false" onclick="toggleLeadDocs(event, '${escHtml(l.job_id)}')">
+                        <svg class="docs-caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+                        <span>Shared documents</span>
+                        <span class="docs-toggle-count" data-docs-count></span>
+                    </button>
+                    <div class="docs-body" data-docs-body hidden></div>
+                </div>` : ''}
             </div>`).join('');
+    }
+
+    // ── Shared documents (read-only on homeowner side) ──
+    const HO_DOC_EXT_LABELS = {
+        'application/pdf':'PDF','image/jpeg':'JPG','image/jpg':'JPG',
+        'image/png':'PNG','image/webp':'WEBP','image/heic':'HEIC','image/gif':'GIF'
+    };
+    function hoDocCreatedMs(doc) {
+        if (!doc || !doc.createdAt) return 0;
+        if (doc.createdAt._seconds) return doc.createdAt._seconds * 1000;
+        if (typeof doc.createdAt.toMillis === 'function') return doc.createdAt.toMillis();
+        const t = new Date(doc.createdAt).getTime();
+        return isNaN(t) ? 0 : t;
+    }
+    function hoFormatBytes(n) {
+        if (!n) return '0 B';
+        if (n < 1024) return n + ' B';
+        if (n < 1024 * 1024) return (n / 1024).toFixed(0) + ' KB';
+        return (n / (1024 * 1024)).toFixed(1) + ' MB';
+    }
+    async function toggleLeadDocs(ev, jobId) {
+        const btn = ev.currentTarget;
+        const card = btn.closest('.lead-card');
+        const body = card.querySelector('[data-docs-body]');
+        const countEl = card.querySelector('[data-docs-count]');
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        if (expanded) {
+            btn.setAttribute('aria-expanded', 'false');
+            body.hidden = true;
+            return;
+        }
+        btn.setAttribute('aria-expanded', 'true');
+        body.hidden = false;
+        body.innerHTML = `<div class="docs-empty">Loading documents…</div>`;
+        try {
+            const res = await fetch(`/api/jobs/${jobId}/documents`, {
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            if (!res.ok) {
+                const data = await res.json().catch(() => ({}));
+                body.innerHTML = `<div class="docs-empty">${escHtml(data.error || 'Could not load documents.')}</div>`;
+                return;
+            }
+            const docs = await res.json();
+            if (countEl) countEl.textContent = docs.length ? docs.length + (docs.length === 1 ? ' file' : ' files') : '';
+            if (!docs.length) {
+                body.innerHTML = `<div class="docs-empty">No documents yet. Your contractor can share receipts and permits here once work begins.</div>`;
+                return;
+            }
+            body.innerHTML = docs.map(d => {
+                const label = HO_DOC_EXT_LABELS[(d.mime || '').toLowerCase()] || 'DOC';
+                const created = hoDocCreatedMs(d);
+                const when = created ? new Date(created).toLocaleDateString([], { month: 'short', day: 'numeric' }) : '';
+                const sizeStr = hoFormatBytes(d.size || 0);
+                const safeName = escHtml(d.original_name || 'document');
+                const dlAttrs = d.download_url
+                    ? `href="${escHtml(d.download_url)}" download="${safeName}" target="_blank" rel="noopener"`
+                    : `href="#" onclick="event.preventDefault();"`;
+                return `
+                    <div class="docs-row">
+                        <div class="docs-row-icon">${escHtml(label)}</div>
+                        <div class="docs-row-meta">
+                            <span class="docs-row-name">${safeName}</span>
+                            <span class="docs-row-sub">
+                                <span class="docs-category-chip">${escHtml(d.category || 'Other')}</span>
+                                <span>${escHtml(d.uploader_name || 'Contractor')}</span>
+                                <span>· ${escHtml(when)}</span>
+                                <span>· ${escHtml(sizeStr)}</span>
+                            </span>
+                        </div>
+                        <a class="docs-download" ${dlAttrs} aria-label="Download ${safeName}">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        </a>
+                    </div>
+                `;
+            }).join('');
+        } catch {
+            body.innerHTML = `<div class="docs-empty">Could not load documents.</div>`;
+        }
     }
 
     // ── Messages ──────────────────────────────────────────────────────────────
@@ -926,20 +1193,164 @@
         const wrap = document.getElementById('msg-panel-wrap');
         wrap.innerHTML = `<div class="msg-select-hint">Loading messages…</div>`;
         try {
-            const res  = await fetch(`/api/messages/${leadId}`, {
-                headers: { 'Authorization': `Bearer ${token}` }
-            });
-            const msgs = await res.json();
-            renderMessages(msgs, leadId, title);
+            const [msgsRes, apptsRes] = await Promise.all([
+                fetch(`/api/messages/${leadId}`, { headers: { 'Authorization': `Bearer ${token}` } }),
+                fetch(`/api/appointments?lead_id=${encodeURIComponent(leadId)}`, { headers: { 'Authorization': `Bearer ${token}` } })
+            ]);
+            const msgs  = await msgsRes.json();
+            const appts = apptsRes.ok ? await apptsRes.json() : [];
+            renderMessages(msgs, leadId, title, appts);
         } catch(e) {
             wrap.innerHTML = `<div class="msg-select-hint">Failed to load messages.</div>`;
         }
     }
 
-    function renderMessages(msgs, leadId, title) {
+    function activeThreadAppt(appts) {
+        const sorted = [...(appts || [])].sort((a, b) =>
+            (b.updatedAt?._seconds || 0) - (a.updatedAt?._seconds || 0));
+        return sorted.find(a => a.status === 'proposed' || a.status === 'confirmed') || null;
+    }
+
+    function fmtThreadApptWhen(ts) {
+        const d = parseDate(ts);
+        if (!d) return '';
+        return d.toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+    }
+
+    function renderThreadApptBanner(appt) {
+        if (!appt) return '';
+        const proposedByMe = String(appt.proposed_by) === String(userId);
+        const slots = Array.isArray(appt.proposed_slots) && appt.proposed_slots.length
+            ? appt.proposed_slots
+            : (appt.scheduled_at ? [{ scheduled_at: appt.scheduled_at, duration_minutes: appt.duration_minutes }] : []);
+        if (!slots.length) return '';
+        const isMulti = slots.length > 1;
+
+        if (appt.status === 'confirmed') {
+            const chosenIdx = typeof appt.confirmed_slot_index === 'number' ? appt.confirmed_slot_index : 0;
+            if (isMulti) {
+                const rows = slots.map((s, i) => {
+                    const chosen = i === chosenIdx;
+                    return `<div class="thread-appt-slot ${chosen ? 'chosen' : 'dim'}">
+                        <span class="thread-appt-slot-when">${escHtml(fmtThreadApptWhen(s.scheduled_at))}</span>
+                        ${chosen ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C85A2A" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+                    </div>`;
+                }).join('');
+                return `<div class="thread-appt-banner confirmed">
+                    <div class="thread-appt-row">
+                        <div class="thread-appt-info">
+                            <div class="thread-appt-label">Meeting confirmed</div>
+                            <div class="thread-appt-sub">You're set for the time below.</div>
+                        </div>
+                        <button class="thread-appt-decline" onclick="cancelAppointment('${appt.id}')">Cancel</button>
+                    </div>
+                    <div class="thread-appt-slots">${rows}</div>
+                </div>`;
+            }
+            return `<div class="thread-appt-banner confirmed">
+                <div class="thread-appt-row">
+                    <div class="thread-appt-info">
+                        <div class="thread-appt-label">Meeting confirmed</div>
+                        <div class="thread-appt-sub" style="font-weight:600;font-size:0.95rem;color:var(--ink);">${escHtml(fmtThreadApptWhen(appt.scheduled_at))}</div>
+                    </div>
+                    <button class="thread-appt-decline" onclick="cancelAppointment('${appt.id}')">Cancel</button>
+                </div>
+            </div>`;
+        }
+
+        // proposed
+        if (proposedByMe) {
+            const when = fmtThreadApptWhen(slots[0].scheduled_at);
+            return `<div class="thread-appt-banner">
+                <div class="thread-appt-row">
+                    <div class="thread-appt-info">
+                        <div class="thread-appt-label">Awaiting contractor confirmation</div>
+                        <div class="thread-appt-sub" style="font-weight:600;font-size:0.95rem;color:var(--ink);">${escHtml(when)}</div>
+                    </div>
+                    <button class="thread-appt-decline" onclick="cancelAppointment('${appt.id}')">Withdraw</button>
+                </div>
+            </div>`;
+        }
+
+        // contractor proposed → homeowner picks
+        const contractorName = (userLeads.find(l => l.id === appt.lead_id)?.contractor_name) || 'Your contractor';
+        if (isMulti) {
+            const rows = slots.map((s, i) => `
+                <div class="thread-appt-slot">
+                    <span class="thread-appt-slot-when">${escHtml(fmtThreadApptWhen(s.scheduled_at))}</span>
+                    <button class="thread-appt-pick" onclick="pickMeetingSlot('${appt.id}', ${i})">Pick this time</button>
+                </div>`).join('');
+            return `<div class="thread-appt-banner">
+                <div class="thread-appt-row">
+                    <div class="thread-appt-info">
+                        <div class="thread-appt-label">${escHtml(contractorName)} proposed ${slots.length} times</div>
+                        <div class="thread-appt-sub">Pick the one that works for you.</div>
+                    </div>
+                    <button class="thread-appt-decline" onclick="declineMeetingProposal('${appt.id}')">None of these</button>
+                </div>
+                <div class="thread-appt-slots">${rows}</div>
+            </div>`;
+        }
+        return `<div class="thread-appt-banner">
+            <div class="thread-appt-row">
+                <div class="thread-appt-info">
+                    <div class="thread-appt-label">${escHtml(contractorName)} proposed a meeting</div>
+                    <div class="thread-appt-sub" style="font-weight:600;font-size:0.95rem;color:var(--ink);">${escHtml(fmtThreadApptWhen(slots[0].scheduled_at))}</div>
+                </div>
+                <button class="thread-appt-decline" onclick="declineMeetingProposal('${appt.id}')">Decline</button>
+                <button class="thread-appt-pick" onclick="pickMeetingSlot('${appt.id}', 0)">Confirm</button>
+            </div>
+        </div>`;
+    }
+
+    async function pickMeetingSlot(apptId, slotIndex) {
+        try {
+            const res = await fetch(`/api/appointments/${apptId}`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                body: JSON.stringify({ status: 'confirmed', slot_index: slotIndex })
+            });
+            if (res.ok) {
+                showToast('Meeting confirmed.', 'success');
+                await loadAppointmentsForUser();
+                if (activeLeadId) {
+                    const lead = userLeads.find(l => l.id === activeLeadId);
+                    loadMessages(activeLeadId, lead?.job_title || lead?.service);
+                }
+            } else {
+                const data = await res.json().catch(() => ({}));
+                showToast(data.error || 'Could not confirm.', 'error');
+            }
+        } catch { showToast('Server error.', 'error'); }
+    }
+
+    async function declineMeetingProposal(apptId) {
+        if (!confirm('Decline this proposal? Your contractor can suggest other times.')) return;
+        try {
+            const res = await fetch(`/api/appointments/${apptId}`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                body: JSON.stringify({ status: 'declined' })
+            });
+            if (res.ok) {
+                showToast('Declined. Your contractor can suggest other times.', 'success');
+                await loadAppointmentsForUser();
+                if (activeLeadId) {
+                    const lead = userLeads.find(l => l.id === activeLeadId);
+                    loadMessages(activeLeadId, lead?.job_title || lead?.service);
+                }
+            } else {
+                const data = await res.json().catch(() => ({}));
+                showToast(data.error || 'Could not decline.', 'error');
+            }
+        } catch { showToast('Server error.', 'error'); }
+    }
+
+    function renderMessages(msgs, leadId, title, appts) {
         const wrap = document.getElementById('msg-panel-wrap');
         const lead = userLeads.find(l => l.id === leadId);
         const contractorName = lead?.contractor_name || 'Your contractor';
+        const apptBanner = renderThreadApptBanner(activeThreadAppt(appts || []));
 
         const bubbles = msgs.length ? msgs.map(m => {
             if (m.is_system || m.sender_id === 'system') {
@@ -959,10 +1370,15 @@
                     <h3>${escHtml(title)}</h3>
                     <p>${lead?.contractor_name ? `Connected with ${escHtml(contractorName)}` : 'Awaiting contractor assignment'}</p>
                 </div>
+                ${apptBanner}
                 <div class="msg-list" id="msg-list-${leadId}">${bubbles}</div>
-                <div class="msg-compose">
-                    <input type="text" id="msg-input" placeholder="Type a message…" onkeydown="if(event.key==='Enter') sendMessage('${leadId}')">
+                <div class="msg-compose" id="msg-compose">
+                    <input type="text" id="msg-input" placeholder="Type a message…" oninput="hideMsgNotice()" onkeydown="if(event.key==='Enter') sendMessage('${leadId}')">
                     <button class="btn-send" onclick="sendMessage('${leadId}')">Send</button>
+                </div>
+                <div class="msg-notice" id="msg-notice" hidden>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    <span id="msg-notice-text"></span>
                 </div>
             </div>`;
         // scroll to bottom
@@ -970,10 +1386,46 @@
         if (list) list.scrollTop = list.scrollHeight;
     }
 
+    // Mirror of backend containsPhoneNumber(). Catches 7+ digit runs joined by
+    // common phone separators; leaves ZIPs, prices, and house numbers alone.
+    function containsPhoneNumber(text) {
+        const candidates = String(text || '').match(/[+\d][\d\s.()-]{6,}/g) || [];
+        for (const c of candidates) {
+            const digitCount = (c.match(/\d/g) || []).length;
+            if (digitCount >= 7) return true;
+        }
+        return false;
+    }
+
+    const PHONE_BLOCK_COPY = "Keep contact details on-platform until you've met. Sharing phone numbers here puts both sides at risk if something goes wrong.";
+
+    function showMsgNotice(text) {
+        const el = document.getElementById('msg-notice');
+        const txt = document.getElementById('msg-notice-text');
+        const compose = document.getElementById('msg-compose');
+        if (!el || !txt) return;
+        txt.textContent = text;
+        el.hidden = false;
+        if (compose) compose.classList.add('is-blocked');
+    }
+
+    function hideMsgNotice() {
+        const el = document.getElementById('msg-notice');
+        const compose = document.getElementById('msg-compose');
+        if (el) el.hidden = true;
+        if (compose) compose.classList.remove('is-blocked');
+    }
+
     async function sendMessage(leadId) {
         const input = document.getElementById('msg-input');
         const body  = input.value.trim();
         if (!body) return;
+
+        if (containsPhoneNumber(body)) {
+            showMsgNotice(PHONE_BLOCK_COPY);
+            input.focus();
+            return;
+        }
 
         const lead = userLeads.find(l => l.id === leadId);
         const btn = document.querySelector('.msg-compose .btn-send');
@@ -990,7 +1442,16 @@
             });
             if (res.ok) {
                 input.value = '';
+                hideMsgNotice();
                 loadMessages(leadId, lead?.job_title || lead?.service);
+            } else if (res.status === 422) {
+                const data = await res.json().catch(() => ({}));
+                if (data.error === 'PHONE_BLOCKED') {
+                    showMsgNotice(data.message || PHONE_BLOCK_COPY);
+                    input.focus();
+                    return;
+                }
+                showToast(data.message || data.error || 'Message not allowed.', 'error');
             } else {
                 const data = await res.json().catch(() => ({}));
                 showToast(data.error || 'Failed to send message.', 'error');
