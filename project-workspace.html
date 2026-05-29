@@ -992,9 +992,43 @@
     el.hidden = !text;
   }
 
+  // Vercel rejects request bodies over 4.5 MB before they reach our handler,
+  // returning a non-JSON 413. Detect that early so we can show a clear message.
+  const VERCEL_BODY_LIMIT_MB = 4.5;
+
+  async function explainUploadFailure(res, file) {
+    // Read body once; try JSON, fall back to text for diagnostics.
+    let raw = '';
+    try { raw = await res.text(); } catch {}
+    let json = null;
+    try { json = raw ? JSON.parse(raw) : null; } catch {}
+
+    console.warn('[upload] failed', { status: res.status, url: res.url, raw, file: { name: file?.name, size: file?.size, type: file?.type } });
+
+    if (res.status === 413) {
+      return `That file is too large for this server. Try one under ${VERCEL_BODY_LIMIT_MB} MB.`;
+    }
+    if (res.status === 503) {
+      return json?.error || 'File storage isn\'t configured on the server yet.';
+    }
+    if (json?.error) return json.error;
+    if (res.status === 0 || res.status >= 500) return `Server error (${res.status}). Try again in a moment.`;
+    return `Upload failed (HTTP ${res.status}).`;
+  }
+
+  function isLikelyTooBig(file) {
+    return file && file.size > VERCEL_BODY_LIMIT_MB * 1024 * 1024;
+  }
+
   async function uploadAndSendPhoto(file) {
     const sendBtn = document.getElementById('chat-send-btn');
     const attachBtn = document.querySelector('.chat-attach-btn');
+
+    if (isLikelyTooBig(file)) {
+      showToast(`That photo is ${(file.size / 1024 / 1024).toFixed(1)} MB — under ${VERCEL_BODY_LIMIT_MB} MB only. Try a smaller version.`, 'error');
+      return;
+    }
+
     sendBtn.disabled = true;
     attachBtn.style.pointerEvents = 'none';
     setChatUploadStatus('Uploading photo…');
@@ -1006,8 +1040,9 @@
       const upRes = await api('/api/jobs/' + encodeURIComponent(projectId) + '/documents', { method: 'POST', body: fd });
       if (!upRes) return;
       if (!upRes.ok) {
-        const data = await upRes.json().catch(() => ({}));
-        showToast(data.error || 'Could not upload photo.', 'error');
+        const msg = await explainUploadFailure(upRes, file);
+        setChatUploadStatus('');
+        showToast(msg, 'error');
         return;
       }
       const docRow = await upRes.json();
@@ -1130,6 +1165,11 @@
   document.getElementById('docs-file-input').addEventListener('change', async (e) => {
     const file = e.target.files && e.target.files[0];
     if (!file) return;
+    if (isLikelyTooBig(file)) {
+      showToast(`That file is ${(file.size / 1024 / 1024).toFixed(1)} MB — under ${VERCEL_BODY_LIMIT_MB} MB only. Compress it or split it up.`, 'error');
+      e.target.value = '';
+      return;
+    }
     const fd = new FormData();
     fd.append('document', file);
     // Auto-categorize by mime
@@ -1140,15 +1180,16 @@
       const res = await api('/api/jobs/' + encodeURIComponent(projectId) + '/documents', { method: 'POST', body: fd });
       if (!res) return;
       if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        showToast(data.error || 'Upload failed.', 'error');
+        const msg = await explainUploadFailure(res, file);
+        showToast(msg, 'error');
         return;
       }
       showToast('Uploaded.', 'success');
       e.target.value = '';
       loadDocs();
-    } catch {
-      showToast('Server error.', 'error');
+    } catch (err) {
+      console.error('[upload] network error', err);
+      showToast('Network error — check your connection and try again.', 'error');
     }
   });
 
