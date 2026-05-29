@@ -47,30 +47,16 @@
 
         /* ── MAIN ── */
         .main { max-width: 880px; margin: 0 auto; padding: 40px 24px 80px; }
-        .page-header { margin-bottom: 32px; }
+        .page-header { margin-bottom: 28px; }
         .page-header h1 { font-family: var(--font-heading); font-size: 2rem; font-weight: 600; margin-bottom: 4px; }
         .page-header .sub { font-size: 0.9rem; color: var(--muted); }
-
-        /* ── TABS ── */
-        .tabs { display: flex; gap: 4px; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 4px; margin-bottom: 28px; width: fit-content; }
-        .tab-btn {
-            padding: 8px 20px; border-radius: 7px; border: none;
-            background: transparent; font-family: var(--font-body);
-            font-size: 0.875rem; font-weight: 500; cursor: pointer;
-            color: var(--muted); transition: all 0.18s;
-        }
-        .tab-btn.active { background: var(--orange); color: #fff; }
-        .tab-btn:hover:not(.active) { background: var(--cream); color: var(--ink); }
-
-        .tab-panel { display: none; }
-        .tab-panel.active { display: block; }
 
         /* ── LEAD CARDS ── */
         .lead-card {
             background: #fff; border: 1px solid var(--border);
             border-left: 4px solid var(--orange); border-radius: 12px;
             padding: 22px 24px; margin-bottom: 14px;
-            transition: box-shadow 0.18s; cursor: pointer;
+            transition: box-shadow 0.18s;
         }
         .lead-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.07); }
         .lead-card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
@@ -80,169 +66,35 @@
         .lead-desc { font-size: 0.875rem; color: #4A4641; margin-top: 10px; line-height: 1.5; }
 
         .status-track {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
-            margin-top: 16px;
-            padding-top: 16px;
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 8px; margin-top: 16px; padding-top: 16px;
             border-top: 1px solid var(--border);
         }
         .status-step {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            color: var(--muted);
-            font-size: 0.72rem;
-            font-weight: 700;
+            position: relative; display: flex; flex-direction: column;
+            gap: 6px; color: var(--muted);
+            font-size: 0.72rem; font-weight: 700;
         }
         .status-step::before {
-            content: '';
-            height: 5px;
-            border-radius: 999px;
-            background: var(--border);
+            content: ''; height: 5px;
+            border-radius: 999px; background: var(--border);
         }
-        .status-step.done,
-        .status-step.active { color: var(--ink); }
-        .status-step.done::before,
-        .status-step.active::before { background: var(--orange); }
+        .status-step.done, .status-step.active { color: var(--ink); }
+        .status-step.done::before, .status-step.active::before { background: var(--orange); }
+
         .lead-actions {
-            display: flex;
-            justify-content: flex-end;
-            gap: 10px;
+            display: flex; justify-content: flex-end;
+            gap: 10px; margin-top: 16px;
+        }
+        .lead-pending-hint {
             margin-top: 16px;
-        }
-
-        /* ── Shared documents (read-only) ── */
-        .docs-disclosure {
-            margin-top: 16px;
-            border-top: 1px solid var(--border);
-            padding-top: 14px;
-        }
-        .docs-toggle {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            background: transparent;
-            border: none;
-            padding: 6px 0;
-            font-family: var(--font-body);
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--ink);
-            cursor: pointer;
-            width: 100%;
-            text-align: left;
-        }
-        .docs-toggle .docs-caret {
-            transition: transform 0.18s;
-            color: var(--muted);
-        }
-        .docs-toggle[aria-expanded="true"] .docs-caret { transform: rotate(90deg); }
-        .docs-toggle-count {
-            margin-left: auto;
-            font-weight: 500;
-            color: var(--muted);
-            font-size: 0.78rem;
-        }
-        .docs-body {
-            margin-top: 12px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-        .docs-body[hidden] { display: none; }
-        .docs-row {
-            display: grid;
-            grid-template-columns: 36px 1fr auto;
-            gap: 12px;
-            align-items: center;
             padding: 10px 12px;
-            background: #FAF7F1;
-            border: 1px solid var(--border);
+            background: var(--cream);
             border-radius: 8px;
-        }
-        .docs-row-icon {
-            width: 36px;
-            height: 36px;
-            background: var(--orange-light);
-            color: var(--orange);
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            font-size: 0.72rem;
-            letter-spacing: 0.05em;
-        }
-        .docs-row-meta { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-        .docs-row-name {
-            font-weight: 600;
-            color: var(--ink);
-            font-size: 0.88rem;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        .docs-row-sub {
-            color: var(--muted);
-            font-size: 0.74rem;
-            display: flex;
-            gap: 8px;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-        .docs-category-chip {
-            display: inline-flex;
-            align-items: center;
-            padding: 2px 8px;
-            background: var(--orange-light);
-            color: #A34821;
-            border-radius: 999px;
-            font-size: 0.68rem;
-            font-weight: 700;
-            letter-spacing: 0.02em;
-        }
-        .docs-download {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 8px;
-            background: transparent;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            color: var(--ink);
-            text-decoration: none;
-            min-width: 36px;
-            min-height: 36px;
-            transition: background 0.15s, border-color 0.15s, color 0.15s;
-        }
-        .docs-download:hover {
-            background: var(--orange-light);
-            border-color: var(--orange);
-            color: var(--orange);
-        }
-        .docs-empty {
-            color: var(--muted);
             font-size: 0.82rem;
-            padding: 8px 0;
+            color: var(--muted);
+            text-align: center;
         }
-
-        .quote-card {
-            background: #fff; border: 1px solid var(--border);
-            border-radius: 12px; padding: 22px 24px; margin-bottom: 14px;
-            transition: box-shadow 0.18s;
-        }
-        .quote-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.07); }
-        .quote-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 14px; }
-        .quote-title { font-family: var(--font-heading); font-size: 1.1rem; font-weight: 600; }
-        .quote-contractor { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
-        .quote-lines { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin: 14px 0; }
-        .quote-line { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 10px 0; font-size: 0.875rem; }
-        .quote-line + .quote-line { border-top: 1px solid var(--border); }
-        .quote-total { display: flex; justify-content: space-between; align-items: center; font-weight: 700; margin-top: 12px; }
-        .quote-total strong { font-family: var(--font-heading); color: var(--orange); font-size: 1.4rem; }
-        .quote-actions { display: flex; justify-content: flex-end; margin-top: 16px; }
 
         .badge {
             display: inline-block; padding: 4px 12px; border-radius: 100px;
@@ -250,7 +102,6 @@
         }
         .badge-new      { background: #EFF6FF; color: #1D4ED8; }
         .badge-matched  { background: var(--orange-light); color: #a34821; }
-        .badge-quoted   { background: #FEF3C7; color: #92400E; }
         .badge-progress { background: #FEF3C7; color: #92400E; }
         .badge-done     { background: #D1FAE5; color: #065F46; }
 
@@ -266,267 +117,9 @@
             background: var(--orange); color: #fff; border-radius: 8px;
             font-family: var(--font-body); font-size: 0.9rem; font-weight: 600;
             text-decoration: none; transition: background 0.2s;
+            border: none; cursor: pointer;
         }
         .btn-cta:hover { background: #A34821; }
-        .btn-secondary {
-            display: inline-block; padding: 11px 18px;
-            background: #fff; color: var(--ink); border-radius: 8px;
-            border: 1px solid var(--border);
-            font-family: var(--font-body); font-size: 0.875rem; font-weight: 600;
-            cursor: pointer; transition: all 0.18s;
-        }
-        .btn-secondary:hover { border-color: var(--orange); color: var(--orange); background: var(--orange-light); }
-
-        /* ── MESSAGES PANEL ── */
-        .msg-select-hint { font-size: 0.9rem; color: var(--muted); padding: 40px; text-align: center; background: #fff; border: 1px solid var(--border); border-radius: 12px; }
-        .msg-panel { background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
-        .msg-panel-header { padding: 16px 20px; border-bottom: 1px solid var(--border); background: #FAFAF7; }
-        .msg-panel-header h3 { font-family: var(--font-heading); font-size: 1rem; font-weight: 600; }
-        .msg-panel-header p  { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
-        .msg-list { padding: 16px 20px; min-height: 260px; max-height: 380px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
-        .msg-bubble { max-width: 78%; }
-        .msg-bubble.sent { align-self: flex-end; }
-        .msg-bubble.recv { align-self: flex-start; }
-        .msg-text {
-            padding: 10px 14px; border-radius: 12px; font-size: 0.875rem; line-height: 1.5;
-        }
-        .msg-bubble.sent  .msg-text { background: var(--orange); color: #fff; border-radius: 12px 12px 2px 12px; }
-        .msg-bubble.recv  .msg-text { background: #F0EBE0; color: var(--ink); border-radius: 12px 12px 12px 2px; }
-        .msg-meta { font-size: 0.68rem; color: var(--muted); margin-top: 4px; }
-        .msg-bubble.sent .msg-meta { text-align: right; }
-        .msg-compose { display: flex; gap: 10px; padding: 14px 16px; border-top: 1px solid var(--border); }
-        .msg-compose input {
-            flex: 1; padding: 10px 14px; border: 1px solid var(--border);
-            border-radius: 8px; font-family: var(--font-body); font-size: 0.875rem;
-            background: #FAFAF7; outline: none;
-        }
-        .msg-compose input:focus { border-color: var(--orange); background: #fff; }
-        .msg-compose.is-blocked input { border-color: var(--orange); background: #FFF8F2; }
-
-        /* Thread appointment banner (in messages) */
-        .thread-appt-banner {
-            display: flex; flex-direction: column; gap: 10px;
-            padding: 14px 16px;
-            border-bottom: 1px solid var(--border);
-            background: var(--orange-light);
-        }
-        .thread-appt-banner.confirmed { background: #ECF6EC; }
-        .thread-appt-row { display: flex; align-items: flex-start; gap: 12px; }
-        .thread-appt-label {
-            font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
-            text-transform: uppercase; color: #92400E;
-            margin-bottom: 2px;
-        }
-        .thread-appt-banner.confirmed .thread-appt-label { color: #166534; }
-        .thread-appt-info { flex: 1; min-width: 0; }
-        .thread-appt-sub { font-size: 0.78rem; color: var(--muted); }
-        .thread-appt-slots {
-            display: flex; flex-direction: column; gap: 6px;
-        }
-        .thread-appt-slot {
-            display: flex; align-items: center; gap: 10px;
-            padding: 10px 12px;
-            background: #fff; border: 1px solid var(--border);
-            border-radius: 8px;
-        }
-        .thread-appt-slot.chosen { border-color: var(--orange); background: #FFF8F2; }
-        .thread-appt-slot.dim { opacity: 0.55; }
-        .thread-appt-slot.dim .thread-appt-slot-when { text-decoration: line-through; color: var(--muted); }
-        .thread-appt-slot-when { flex: 1; font-weight: 600; font-size: 0.92rem; color: var(--ink); }
-        .thread-appt-pick {
-            background: var(--orange); color: #fff;
-            border: none; border-radius: 6px;
-            padding: 7px 12px; font-size: 0.78rem; font-weight: 600;
-            cursor: pointer; transition: background 0.15s;
-            min-height: 32px;
-        }
-        .thread-appt-pick:hover { background: #A34821; }
-        .thread-appt-decline {
-            background: transparent; color: var(--muted);
-            border: 1px solid var(--border); border-radius: 6px;
-            padding: 6px 12px; font-size: 0.78rem; font-weight: 600;
-            cursor: pointer;
-        }
-        .thread-appt-decline:hover { color: #B91C1C; border-color: #B91C1C; }
-        .btn-send {
-            padding: 10px 18px; background: var(--orange); color: #fff;
-            border: none; border-radius: 8px; font-family: var(--font-body);
-            font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background 0.18s;
-        }
-        .btn-send:hover { background: #A34821; }
-        .msg-notice {
-            padding: 10px 16px 14px 16px;
-            color: #B23B0E;
-            font-size: 0.8rem;
-            line-height: 1.45;
-            display: flex;
-            align-items: flex-start;
-            gap: 8px;
-            border-top: 1px solid var(--border);
-        }
-        .msg-notice[hidden] { display: none; }
-        .msg-notice svg {
-            flex-shrink: 0;
-            width: 16px;
-            height: 16px;
-            margin-top: 2px;
-        }
-
-        /* lead selector in messages tab */
-        .lead-selector { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
-        .lead-sel-btn {
-            padding: 10px 16px; background: #fff; border: 1px solid var(--border);
-            border-radius: 8px; font-family: var(--font-body); font-size: 0.875rem;
-            cursor: pointer; text-align: left; transition: all 0.15s; color: var(--ink);
-        }
-        .lead-sel-btn:hover, .lead-sel-btn.active { border-color: var(--orange); background: var(--orange-light); }
-
-        /* ── SYSTEM MESSAGE PILL ── */
-        .msg-system {
-            align-self: center; max-width: 80%;
-            background: var(--cream); border-radius: 999px;
-            padding: 6px 14px; font-size: 0.72rem; color: var(--muted);
-            text-align: center; letter-spacing: 0.2px;
-        }
-
-        /* ── SCHEDULE REGION (inline on accepted quote card) ── */
-        .schedule-region {
-            margin-top: 22px; padding-top: 20px;
-            border-top: 1px solid var(--border);
-            animation: schedReveal 220ms cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        @keyframes schedReveal {
-            from { opacity: 0; transform: translateY(-6px); }
-            to   { opacity: 1; transform: translateY(0); }
-        }
-        .sched-prompt {
-            font-family: var(--font-heading); font-size: 1.05rem;
-            font-weight: 600; margin-bottom: 2px;
-        }
-        .sched-sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 18px; }
-        .sched-label {
-            font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;
-            text-transform: uppercase; color: var(--muted); margin-bottom: 10px;
-        }
-        .date-row {
-            display: flex; align-items: stretch; gap: 8px; margin-bottom: 6px;
-        }
-        .date-strip {
-            flex: 1; display: flex; gap: 10px;
-            overflow-x: auto; padding: 4px 2px 10px; scroll-behavior: smooth;
-            scrollbar-width: thin; scrollbar-color: var(--border) transparent;
-        }
-        .date-strip::-webkit-scrollbar { height: 6px; }
-        .date-strip::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
-        .date-chip {
-            flex: 0 0 64px; padding: 10px 6px 12px; text-align: center;
-            background: var(--cream); border: 1px solid var(--border);
-            border-radius: 10px; cursor: pointer;
-            transition: background 220ms cubic-bezier(0.22, 1, 0.36, 1),
-                        border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
-                        transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .date-chip:hover { background: #fff; transform: translateY(-1px); }
-        .date-chip .dow {
-            display: block; font-size: 0.62rem; font-weight: 700;
-            letter-spacing: 1px; color: var(--muted); text-transform: uppercase;
-        }
-        .date-chip .dom {
-            display: block; font-family: var(--font-heading);
-            font-size: 1.4rem; font-weight: 600; color: var(--ink); margin-top: 4px;
-        }
-        .date-chip.selected { background: var(--ink); border-color: var(--ink); }
-        .date-chip.selected .dow { color: rgba(245, 240, 232, 0.65); }
-        .date-chip.selected .dom { color: var(--cream); }
-        .strip-arrow {
-            flex: 0 0 36px; background: #fff; border: 1px solid var(--border);
-            border-radius: 10px; cursor: pointer; color: var(--muted);
-            font-size: 1.1rem; transition: color 0.18s, border-color 0.18s;
-        }
-        .strip-arrow:hover { color: var(--orange); border-color: var(--orange); }
-
-        .time-grid {
-            display: grid; grid-template-columns: repeat(2, 1fr);
-            gap: 8px; margin-top: 8px;
-        }
-        @media (min-width: 520px) { .time-grid { grid-template-columns: repeat(4, 1fr); } }
-        .time-pill {
-            padding: 11px 12px; background: var(--cream);
-            border: 1px solid var(--border); border-radius: 8px;
-            cursor: pointer; font-size: 0.875rem; font-family: var(--font-body);
-            text-align: center; color: var(--ink);
-            transition: background 220ms cubic-bezier(0.22, 1, 0.36, 1),
-                        border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
-                        color 220ms cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .time-pill:hover { background: #fff; border-color: var(--orange); }
-        .time-pill.selected { background: var(--orange); color: #fff; border-color: var(--orange); }
-
-        .sched-notes {
-            width: 100%; padding: 12px 14px; border: 1px solid var(--border);
-            border-radius: 8px; font-family: var(--font-body); font-size: 0.875rem;
-            background: var(--cream); resize: vertical; min-height: 76px;
-            outline: none; transition: background 0.18s, border-color 0.18s;
-        }
-        .sched-notes:focus { background: #fff; border-color: var(--orange); }
-        .sched-notes-meta {
-            display: flex; justify-content: space-between; align-items: center;
-            font-size: 0.7rem; color: var(--muted); margin-top: 4px;
-        }
-        .sched-notes-meta.populated { color: var(--ink); }
-
-        .sched-actions {
-            display: flex; justify-content: flex-end; align-items: center;
-            gap: 10px; margin-top: 22px;
-        }
-        .sched-actions .btn-cancel-link {
-            background: none; border: none; color: var(--muted);
-            font-family: var(--font-body); font-size: 0.85rem; cursor: pointer;
-            padding: 8px 4px; transition: color 0.18s;
-        }
-        .sched-actions .btn-cancel-link:hover { color: var(--ink); }
-        .btn-cta:disabled {
-            opacity: 0.45; cursor: not-allowed;
-            background: var(--orange);
-        }
-
-        /* ── APPOINTMENT STATUS BLOCK ── */
-        .appt-status {
-            margin-top: 22px; padding: 16px 18px;
-            background: var(--cream); border-radius: 10px;
-            display: flex; align-items: center; gap: 16px;
-        }
-        .appt-glyph {
-            width: 50px; height: 54px; border-radius: 8px;
-            background: #fff; border: 1px solid var(--border);
-            display: flex; flex-direction: column; align-items: center;
-            justify-content: center; flex-shrink: 0;
-        }
-        .appt-glyph .month {
-            font-size: 0.58rem; font-weight: 700; letter-spacing: 1.2px;
-            text-transform: uppercase; color: var(--orange);
-        }
-        .appt-glyph .day {
-            font-family: var(--font-heading); font-size: 1.35rem;
-            font-weight: 700; color: var(--ink); line-height: 1; margin-top: 2px;
-        }
-        .appt-info { flex: 1; min-width: 0; }
-        .appt-info .when {
-            font-weight: 600; font-size: 0.95rem;
-            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-        }
-        .appt-info .meta { font-size: 0.78rem; margin-top: 2px; color: var(--muted); }
-        .appt-info .meta.pending { color: #92400E; }
-        .appt-info .meta.confirmed { color: #047857; }
-        .appt-info .meta.declined { color: #B91C1C; }
-        .btn-ghost-sm {
-            padding: 7px 14px; background: transparent;
-            border: 1px solid var(--border); border-radius: 8px;
-            font-size: 0.78rem; font-family: var(--font-body); font-weight: 600;
-            cursor: pointer; color: var(--muted);
-            transition: color 0.18s, border-color 0.18s;
-        }
-        .btn-ghost-sm:hover { color: var(--ink); border-color: var(--ink); }
 
         /* ── TOAST ── */
         #toast-container { position: fixed; bottom: 24px; right: 24px; display: flex; flex-direction: column; gap: 10px; z-index: 1000; }
@@ -557,40 +150,13 @@
 <div class="main">
     <div class="page-header">
         <h1 id="welcome-heading">My Dashboard</h1>
-        <div class="sub">Track your requests and communicate with your contractor.</div>
+        <div class="sub">Track your requests and open your project space.</div>
     </div>
 
-    <div class="tabs">
-        <button class="tab-btn active" data-tab="requests" onclick="switchTab('requests')">📋 My Requests</button>
-        <button class="tab-btn" data-tab="quotes" onclick="switchTab('quotes')">💵 Quotes</button>
-        <button class="tab-btn" data-tab="messages" onclick="switchTab('messages')">💬 Messages</button>
-    </div>
-
-    <!-- ── REQUESTS TAB ── -->
-    <div class="tab-panel active" id="tab-requests">
-        <div id="leads-container">
-            <div class="empty-state">
-                <div class="es-icon">⏳</div>
-                <h3>Loading your requests…</h3>
-            </div>
-        </div>
-    </div>
-
-    <!-- ── QUOTES TAB ── -->
-    <div class="tab-panel" id="tab-quotes">
-        <div id="quotes-container">
-            <div class="empty-state">
-                <div class="es-icon">⏳</div>
-                <h3>Loading your quotes…</h3>
-            </div>
-        </div>
-    </div>
-
-    <!-- ── MESSAGES TAB ── -->
-    <div class="tab-panel" id="tab-messages">
-        <div id="lead-selector-wrap" class="lead-selector"></div>
-        <div id="msg-panel-wrap">
-            <div class="msg-select-hint">Select a request above to view your messages.</div>
+    <div id="leads-container">
+        <div class="empty-state">
+            <div class="es-icon">⏳</div>
+            <h3>Loading your requests…</h3>
         </div>
     </div>
 </div>
@@ -603,447 +169,93 @@
     const name   = localStorage.getItem('urbanfix_name') || 'You';
     const token  = localStorage.getItem('urbanfix_token');
 
-    let _sessionExpired = false;
-    async function authFetch(url, options = {}) {
-        options.headers = options.headers || {};
-        options.headers['Authorization'] = `Bearer ${token}`;
-        const res = await fetch(url, options);
-        if (res.status === 401) {
-            if (_sessionExpired) return null;
-            _sessionExpired = true;
-            localStorage.clear();
-            window.location.href = 'login.html?session=expired';
-            return null;
-        }
-        return res;
+    if (!userId || role !== 'homeowner') {
+        window.location.href = 'login.html';
     }
 
-    // Utility to prevent XSS
     function escHtml(str) {
-        if (!str) return '';
+        if (str == null) return '';
         return String(str)
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;')
-            .replace(/'/g, '&#039;');
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
     }
-    
-    // Parse Firestore timestamp or Date string
+
     function parseDate(ts) {
         if (!ts) return new Date();
         if (ts._seconds) return new Date(ts._seconds * 1000);
         return new Date(ts);
     }
 
-    // Auth guard
-    if (!userId || role !== 'homeowner') {
-        window.location.href = 'login.html';
-    }
-
-    // Set user display
+    // Header chrome
     document.getElementById('user-name-display').textContent = name;
-    const initials = name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0,2);
+    const initials = name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
     document.getElementById('avatar-initials').textContent = initials;
     document.getElementById('welcome-heading').textContent = `Welcome back, ${name.split(' ')[0]} 👋`;
 
     let userLeads = [];
-    let userQuotes = [];
-    let activeLeadId = null;
-    let leadAppointments = {};       // lead_id -> appointment doc (latest active)
-    let scheduleDraft = {};          // quote_id -> { dateOffset, hour, notes, stripStart }
-    let openSchedulerForQuote = null; // quote_id currently expanded
 
-    // ── Tabs ─────────────────────────────────────────────────────────────────
-    function switchTab(tab) {
-        document.querySelectorAll('.tab-btn').forEach(b => {
-            b.classList.toggle('active', b.getAttribute('data-tab') === tab);
-        });
-        document.getElementById('tab-requests').classList.toggle('active', tab === 'requests');
-        document.getElementById('tab-quotes').classList.toggle('active', tab === 'quotes');
-        document.getElementById('tab-messages').classList.toggle('active', tab === 'messages');
-        if (tab === 'messages') renderLeadSelector();
-        if (tab === 'quotes') loadQuotes();
-    }
-
-    // ── Status badge helper ───────────────────────────────────────────────────
     function statusBadge(status) {
         const map = {
             'New':         'badge-new',
             'Open':        'badge-new',
-            'Quoted':      'badge-quoted',
-            'Sent':        'badge-quoted',
             'Matched':     'badge-matched',
-            'Accepted':    'badge-done',
+            'Accepted':    'badge-matched',
             'Scheduled':   'badge-progress',
             'In Progress': 'badge-progress',
             'Completed':   'badge-done',
-            'Complete':    'badge-done'
+            'Complete':    'badge-done',
+            'declined':    'badge-new'
         };
-        return `<span class="badge ${map[status] || 'badge-new'}">${status}</span>`;
+        const label = status === 'Matched' ? 'Accepted' : (status === 'declined' ? 'Declined' : status);
+        return `<span class="badge ${map[status] || 'badge-new'}">${escHtml(label)}</span>`;
     }
 
-    // ── Load leads ────────────────────────────────────────────────────────────
-    async function loadLeads() {
-        try {
-            const res  = await fetch(`/api/homeowner/leads/${userId}`, {
-                headers: { 'Authorization': `Bearer ${token}` }
-            });
-            userLeads  = await res.json();
-            renderLeads();
-            loadQuotes();
-        } catch (e) {
-            document.getElementById('leads-container').innerHTML =
-                `<div class="empty-state"><div class="es-icon">⚠️</div><h3>Could not load requests</h3><p>Make sure the server is running.</p></div>`;
-        }
-    }
-
-    function money(value) {
-        const amount = Number(value) || 0;
-        return '$' + amount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    }
-
-    const CUSTOMER_STAGES = ['Quoted', 'Scheduled', 'In Progress', 'Complete'];
-
+    const CUSTOMER_STAGES = ['Accepted', 'Scheduled', 'In Progress', 'Complete'];
     function customerStatusTrack(status) {
-        const normalized = status === 'New' || status === 'Open' || status === 'Matched' ? 'Quoted' : (status === 'Completed' ? 'Complete' : status);
+        const normalized = status === 'New' || status === 'Open' || status === 'Matched'
+            ? 'Accepted'
+            : (status === 'Completed' ? 'Complete' : status);
         const activeIdx = Math.max(0, CUSTOMER_STAGES.indexOf(normalized));
         return `<div class="status-track" aria-label="Project progress">
             ${CUSTOMER_STAGES.map((stage, idx) => `
                 <div class="status-step ${idx < activeIdx ? 'done' : (idx === activeIdx ? 'active' : '')}">
-                    <span>${stage === 'Quoted' ? 'Accepted' : stage}</span>
+                    <span>${escHtml(stage)}</span>
                 </div>
             `).join('')}
         </div>`;
     }
 
-    async function loadAppointmentsForUser() {
+    async function loadLeads() {
         try {
-            const res = await fetch('/api/appointments', {
-                headers: { 'Authorization': `Bearer ${token}` }
-            });
-            if (!res.ok) return;
-            const list = await res.json();
-            leadAppointments = {};
-            // Latest non-cancelled/declined appointment per lead wins.
-            list.forEach(a => {
-                const cur = leadAppointments[a.lead_id];
-                const aActive = a.status === 'proposed' || a.status === 'confirmed';
-                if (!cur) { leadAppointments[a.lead_id] = a; return; }
-                const curActive = cur.status === 'proposed' || cur.status === 'confirmed';
-                if (aActive && !curActive) leadAppointments[a.lead_id] = a;
-                else if (aActive === curActive) {
-                    const at = a.scheduled_at?._seconds || 0;
-                    const ct = cur.scheduled_at?._seconds || 0;
-                    if (at > ct) leadAppointments[a.lead_id] = a;
-                }
-            });
-        } catch (e) { /* non-fatal */ }
-    }
-
-    async function loadQuotes() {
-        try {
-            await loadAppointmentsForUser();
-            const res = await fetch(`/api/homeowner/quotes/${userId}`, {
+            const res = await fetch(`/api/homeowner/leads/${userId}`, {
                 headers: { 'Authorization': `Bearer ${token}` }
             });
             if (!res.ok) throw new Error('API error');
-            userQuotes = await res.json();
-            renderQuotes();
+            userLeads = await res.json();
+            renderLeads();
         } catch (e) {
-            document.getElementById('quotes-container').innerHTML =
-                `<div class="empty-state"><div class="es-icon">⚠️</div><h3>Could not load quotes</h3><p>Make sure the server is running.</p></div>`;
+            document.getElementById('leads-container').innerHTML =
+                `<div class="empty-state"><div class="es-icon">⚠️</div><h3>Could not load requests</h3><p>Check your connection and try again.</p></div>`;
         }
     }
 
-    const MONTHS_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    const DOWS_SHORT = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-    const SCHED_HOURS = [8, 9, 10, 11, 12, 13, 14, 15, 16, 17];
+    // Status buckets so we can render the right action in each state.
+    const PENDING_STATUSES   = ['New', 'Open'];
+    const DECLINED_STATUSES  = ['declined'];
 
-    function fmtHour(h) {
-        const period = h >= 12 ? 'PM' : 'AM';
-        const display = ((h + 11) % 12) + 1;
-        return `${display}:00 ${period}`;
-    }
-
-    function startOfTomorrow() {
-        const d = new Date();
-        d.setDate(d.getDate() + 1);
-        d.setHours(0, 0, 0, 0);
-        return d;
-    }
-
-    function dateAtOffset(stripStart, offset) {
-        const d = new Date(stripStart);
-        d.setDate(stripStart.getDate() + offset);
-        return d;
-    }
-
-    function renderApptStatusBlock(appt) {
-        const when = parseDate(appt.scheduled_at);
-        const month = MONTHS_SHORT[when.getMonth()];
-        const day = when.getDate();
-        const dow = DOWS_SHORT[when.getDay()];
-        const time = when.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-        const status = appt.status;
-
-        let metaText, metaClass, button;
-        if (status === 'proposed') {
-            metaText = 'Awaiting contractor confirmation';
-            metaClass = 'pending';
-            button = `<button class="btn-ghost-sm" onclick="cancelAppointment('${appt.id}')">Withdraw</button>`;
-        } else if (status === 'confirmed') {
-            metaText = 'Confirmed by your contractor';
-            metaClass = 'confirmed';
-            button = `<button class="btn-ghost-sm" onclick="cancelAppointment('${appt.id}')">Cancel</button>`;
-        } else if (status === 'declined') {
-            metaText = 'Contractor declined this time. Propose another.';
-            metaClass = 'declined';
-            button = '';
-        } else {
-            return '';
+    function leadAction(l) {
+        const status = l.status || 'New';
+        if (l.job_id) {
+            return `<div class="lead-actions"><a class="btn-cta" href="project-workspace.html?id=${escHtml(l.job_id)}">Open Project Space</a></div>`;
         }
-
-        return `<div class="appt-status">
-            <div class="appt-glyph">
-                <span class="month">${month}</span>
-                <span class="day">${day}</span>
-            </div>
-            <div class="appt-info">
-                <div class="when">${escHtml(dow)}, ${escHtml(month)} ${day} · ${escHtml(time)}</div>
-                <div class="meta ${metaClass}">${metaText}</div>
-            </div>
-            ${button}
-        </div>`;
-    }
-
-    function buildDateStripHtml(quoteId, draft) {
-        const start = startOfTomorrow();
-        const stripStart = new Date(start);
-        stripStart.setDate(start.getDate() + (draft.stripStart || 0));
-
-        const chips = Array.from({ length: 7 }, (_, i) => {
-            const d = dateAtOffset(stripStart, i);
-            const offset = (draft.stripStart || 0) + i;
-            const selected = draft.dateOffset === offset ? 'selected' : '';
-            return `<button class="date-chip ${selected}" onclick="pickScheduleDate('${quoteId}', ${offset})">
-                <span class="dow">${DOWS_SHORT[d.getDay()]}</span>
-                <span class="dom">${d.getDate()}</span>
-            </button>`;
-        }).join('');
-
-        return `<div class="date-row">
-            <div class="date-strip" id="date-strip-${quoteId}">${chips}</div>
-            <button class="strip-arrow" onclick="advanceStripWeek('${quoteId}', 1)" aria-label="Show next week">›</button>
-        </div>`;
-    }
-
-    function buildTimeGridHtml(quoteId, draft) {
-        if (draft.dateOffset === undefined || draft.dateOffset === null) {
-            return `<div style="font-size:0.82rem;color:var(--muted);margin-top:8px;">Pick a date to see time slots.</div>`;
+        if (DECLINED_STATUSES.includes(status)) {
+            return `<div class="lead-pending-hint">A contractor declined this request. <a href="intake-funnel.html" style="color: var(--orange); font-weight: 600;">Submit a new one</a>.</div>`;
         }
-        const pills = SCHED_HOURS.map(h => {
-            const selected = draft.hour === h ? 'selected' : '';
-            return `<button class="time-pill ${selected}" onclick="pickScheduleTime('${quoteId}', ${h})">${fmtHour(h)}</button>`;
-        }).join('');
-        return `<div class="time-grid">${pills}</div>`;
-    }
-
-    function buildScheduleRegion(quote) {
-        const draft = scheduleDraft[quote.id] || {};
-        const notes = draft.notes || '';
-        const canSubmit = draft.dateOffset !== undefined && draft.dateOffset !== null && draft.hour !== undefined;
-        return `<div class="schedule-region" id="sched-${quote.id}">
-            <div class="sched-prompt">Pick a time for the site visit</div>
-            <div class="sched-sub">Your contractor will confirm or suggest another time.</div>
-            <div class="sched-label">Date</div>
-            ${buildDateStripHtml(quote.id, draft)}
-            <div class="sched-label" style="margin-top:18px;">Time</div>
-            ${buildTimeGridHtml(quote.id, draft)}
-            <div class="sched-label" style="margin-top:18px;">Notes <span style="font-weight:500;text-transform:none;letter-spacing:0;color:var(--muted);">(optional)</span></div>
-            <textarea class="sched-notes" id="sched-notes-${quote.id}" placeholder="What should they expect to look at? Any access details?"
-                maxlength="200" oninput="updateScheduleNotes('${quote.id}', this.value)">${escHtml(notes)}</textarea>
-            <div class="sched-notes-meta ${notes.length ? 'populated' : ''}">
-                <span>${notes.length ? `${notes.length} of 200 characters` : ''}</span>
-                <span>${200 - notes.length} left</span>
-            </div>
-            <div class="sched-actions">
-                <button class="btn-cancel-link" onclick="closeScheduler('${quote.id}')">Cancel</button>
-                <button class="btn-cta" ${canSubmit ? '' : 'disabled'} onclick="submitAppointment('${quote.id}')">Request this time</button>
-            </div>
-        </div>`;
-    }
-
-    function renderQuotes() {
-        const wrap = document.getElementById('quotes-container');
-        if (!userQuotes.length) {
-            wrap.innerHTML = `
-                <div class="empty-state">
-                    <div class="es-icon">💵</div>
-                    <h3>No quotes yet</h3>
-                    <p>Contractor quotes for your requests will appear here.</p>
-                </div>`;
-            return;
+        if (!PENDING_STATUSES.includes(status)) {
+            // Status says accepted but no job_id attached — backend hiccup, surface a refresh affordance.
+            return `<div class="lead-pending-hint">Your contractor accepted — finishing setup of your project space. <button onclick="loadLeads()" style="background:none;border:none;color:var(--orange);font-weight:600;cursor:pointer;padding:0;">Refresh</button>.</div>`;
         }
-
-        wrap.innerHTML = userQuotes.map(q => {
-            const lines = (q.line_items || []).map(item => `
-                <div class="quote-line">
-                    <span>${escHtml(item.description)} <span style="color:var(--muted);">(${Number(item.quantity)} x ${money(item.unit_price)})</span></span>
-                    <strong>${money(item.total)}</strong>
-                </div>
-            `).join('');
-            const canAccept = q.status === 'Sent';
-            const isAccepted = q.status === 'Accepted';
-            const appt = q.lead_id ? leadAppointments[q.lead_id] : null;
-            const apptActive = appt && (appt.status === 'proposed' || appt.status === 'confirmed');
-            const isSchedulerOpen = openSchedulerForQuote === q.id;
-
-            let scheduleArea = '';
-            if (isAccepted) {
-                if (apptActive) {
-                    scheduleArea = renderApptStatusBlock(appt);
-                } else if (isSchedulerOpen) {
-                    scheduleArea = buildScheduleRegion(q);
-                } else if (appt && appt.status === 'declined') {
-                    scheduleArea = renderApptStatusBlock(appt);
-                }
-            }
-
-            const acceptBtn = canAccept
-                ? `<button class="btn-cta" onclick="acceptQuote('${q.id}', this)">Accept Quote</button>`
-                : '';
-            const scheduleBtn = (isAccepted && !apptActive && !isSchedulerOpen)
-                ? `<button class="btn-cta" onclick="openScheduler('${q.id}')">Schedule Site Visit</button>`
-                : '';
-
-            return `
-                <div class="quote-card">
-                    <div class="quote-header">
-                        <div>
-                            <div class="quote-title">${escHtml(q.project_title || 'Project quote')}</div>
-                            <div class="quote-contractor">${escHtml(q.contractor_name || 'Contractor')} · ${q.valid_until ? `Valid until ${escHtml(q.valid_until)}` : 'Quote sent'}</div>
-                        </div>
-                        ${statusBadge(q.status || 'Sent')}
-                    </div>
-                    <div class="quote-lines">${lines}</div>
-                    ${q.notes ? `<div class="lead-desc">${escHtml(q.notes)}</div>` : ''}
-                    <div class="quote-total"><span>Total</span><strong>${money(q.total)}</strong></div>
-                    ${(acceptBtn || scheduleBtn) ? `<div class="quote-actions">${acceptBtn}${scheduleBtn}</div>` : ''}
-                    ${scheduleArea}
-                </div>`;
-        }).join('');
-    }
-
-    // ── Scheduler interactions ───────────────────────────────────────────────
-    function openScheduler(quoteId) {
-        openSchedulerForQuote = quoteId;
-        if (!scheduleDraft[quoteId]) scheduleDraft[quoteId] = { stripStart: 0 };
-        renderQuotes();
-    }
-    function closeScheduler(quoteId) {
-        openSchedulerForQuote = null;
-        delete scheduleDraft[quoteId];
-        renderQuotes();
-    }
-    function pickScheduleDate(quoteId, offset) {
-        scheduleDraft[quoteId] = { ...(scheduleDraft[quoteId] || {}), dateOffset: offset };
-        renderQuotes();
-    }
-    function pickScheduleTime(quoteId, hour) {
-        scheduleDraft[quoteId] = { ...(scheduleDraft[quoteId] || {}), hour };
-        renderQuotes();
-    }
-    function updateScheduleNotes(quoteId, value) {
-        // Don't re-render on every keystroke (would steal focus). Update meta line only.
-        scheduleDraft[quoteId] = { ...(scheduleDraft[quoteId] || {}), notes: value };
-        const meta = document.querySelector(`#sched-${quoteId} .sched-notes-meta`);
-        if (!meta) return;
-        meta.classList.toggle('populated', value.length > 0);
-        const left = 200 - value.length;
-        meta.innerHTML = `<span>${value.length ? `${value.length} of 200 characters` : ''}</span><span>${left} left</span>`;
-    }
-    function advanceStripWeek(quoteId, direction) {
-        const draft = scheduleDraft[quoteId] || { stripStart: 0 };
-        const next = (draft.stripStart || 0) + direction * 7;
-        scheduleDraft[quoteId] = { ...draft, stripStart: Math.max(0, next) };
-        renderQuotes();
-    }
-    async function submitAppointment(quoteId) {
-        const draft = scheduleDraft[quoteId];
-        const quote = userQuotes.find(q => q.id === quoteId);
-        if (!draft || draft.dateOffset === undefined || draft.hour === undefined || !quote) return;
-
-        const start = startOfTomorrow();
-        const when = new Date(start);
-        when.setDate(start.getDate() + draft.dateOffset);
-        when.setHours(draft.hour, 0, 0, 0);
-
-        try {
-            const res = await fetch('/api/appointments', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-                body: JSON.stringify({
-                    lead_id: quote.lead_id,
-                    scheduled_at: when.toISOString(),
-                    duration_minutes: 60,
-                    type: 'site_visit',
-                    notes: draft.notes || null
-                })
-            });
-            const data = await res.json().catch(() => ({}));
-            if (res.ok) {
-                showToast('Time requested. We will let you know when your contractor confirms.', 'success');
-                openSchedulerForQuote = null;
-                delete scheduleDraft[quoteId];
-                await loadAppointmentsForUser();
-                renderQuotes();
-            } else {
-                showToast(data.error || 'Could not propose this time.', 'error');
-            }
-        } catch (e) {
-            showToast('Server error.', 'error');
-        }
-    }
-    async function cancelAppointment(apptId) {
-        if (!confirm('Cancel this appointment?')) return;
-        try {
-            const res = await fetch(`/api/appointments/${apptId}`, {
-                method: 'PATCH',
-                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-                body: JSON.stringify({ status: 'cancelled' })
-            });
-            if (res.ok) {
-                showToast('Appointment cancelled.', 'success');
-                await loadAppointmentsForUser();
-                renderQuotes();
-            } else {
-                const data = await res.json().catch(() => ({}));
-                showToast(data.error || 'Could not cancel.', 'error');
-            }
-        } catch (e) { showToast('Server error.', 'error'); }
-    }
-
-    async function acceptQuote(quoteId, btn) {
-        if (btn) btn.disabled = true;
-        try {
-            const res = await fetch(`/api/quotes/${quoteId}/accept`, {
-                method: 'POST',
-                headers: { 'Authorization': `Bearer ${token}` }
-            });
-            if (res.ok) {
-                showToast('Quote accepted. Your contractor can start the job.', 'success');
-                loadLeads();
-                loadQuotes();
-            } else {
-                const data = await res.json().catch(() => ({}));
-                showToast(data.error || 'Failed to accept quote.', 'error');
-            }
-        } catch(e) {
-            showToast('Server error.', 'error');
-        } finally {
-            if (btn) btn.disabled = false;
-        }
+        return `<div class="lead-pending-hint">Waiting for a contractor to accept your request. We'll email you the moment they do.</div>`;
     }
 
     function renderLeads() {
@@ -1053,8 +265,8 @@
                 <div class="empty-state">
                     <div class="es-icon">📋</div>
                     <h3>No requests yet</h3>
-                    <p>Submit your first project request to get quotes from local pros.</p>
-                    <a href="intake-funnel.html" class="btn-cta">Get a Free Quote</a>
+                    <p>Submit your first project request to be matched with a local pro.</p>
+                    <a href="intake-funnel.html" class="btn-cta">Submit a Request</a>
                 </div>`;
             return;
         }
@@ -1069,398 +281,15 @@
                 </div>
                 <div class="lead-meta">
                     <span>📍 ${escHtml(l.zip_code) || '—'}</span>
-                    ${l.urgency   ? `<span>⏱ ${escHtml(l.urgency)}</span>` : ''}
+                    ${l.urgency      ? `<span>⏱ ${escHtml(l.urgency)}</span>` : ''}
                     ${l.budget_range ? `<span>💰 ${escHtml(l.budget_range)}</span>` : ''}
                     ${l.contractor_name ? `<span>👷 ${escHtml(l.contractor_name)}</span>` : ''}
                     <span>🗓 ${parseDate(l.createdAt || l.created_at).toLocaleDateString()}</span>
                 </div>
-                ${l.description ? `<div class="lead-desc">${escHtml(l.description).slice(0,160)}${l.description.length>160?'…':''}</div>` : ''}
+                ${l.description ? `<div class="lead-desc">${escHtml(l.description).slice(0, 160)}${l.description.length > 160 ? '…' : ''}</div>` : ''}
                 ${customerStatusTrack(l.status)}
-                <div class="lead-actions">
-                    <button class="btn-secondary" onclick="openMessages('${l.id}', '${escHtml(l.job_title||l.service)}')">Message Contractor</button>
-                    ${l.status === 'Quoted' ? `<button class="btn-cta" onclick="switchTab('quotes')">Review Quote</button>` : ''}
-                </div>
-                ${l.job_id ? `
-                <div class="docs-disclosure">
-                    <button class="docs-toggle" type="button" aria-expanded="false" onclick="toggleLeadDocs(event, '${escHtml(l.job_id)}')">
-                        <svg class="docs-caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
-                        <span>Shared documents</span>
-                        <span class="docs-toggle-count" data-docs-count></span>
-                    </button>
-                    <div class="docs-body" data-docs-body hidden></div>
-                </div>` : ''}
+                ${leadAction(l)}
             </div>`).join('');
-    }
-
-    // ── Shared documents (read-only on homeowner side) ──
-    const HO_DOC_EXT_LABELS = {
-        'application/pdf':'PDF','image/jpeg':'JPG','image/jpg':'JPG',
-        'image/png':'PNG','image/webp':'WEBP','image/heic':'HEIC','image/gif':'GIF'
-    };
-    function hoDocCreatedMs(doc) {
-        if (!doc || !doc.createdAt) return 0;
-        if (doc.createdAt._seconds) return doc.createdAt._seconds * 1000;
-        if (typeof doc.createdAt.toMillis === 'function') return doc.createdAt.toMillis();
-        const t = new Date(doc.createdAt).getTime();
-        return isNaN(t) ? 0 : t;
-    }
-    function hoFormatBytes(n) {
-        if (!n) return '0 B';
-        if (n < 1024) return n + ' B';
-        if (n < 1024 * 1024) return (n / 1024).toFixed(0) + ' KB';
-        return (n / (1024 * 1024)).toFixed(1) + ' MB';
-    }
-    async function toggleLeadDocs(ev, jobId) {
-        const btn = ev.currentTarget;
-        const card = btn.closest('.lead-card');
-        const body = card.querySelector('[data-docs-body]');
-        const countEl = card.querySelector('[data-docs-count]');
-        const expanded = btn.getAttribute('aria-expanded') === 'true';
-        if (expanded) {
-            btn.setAttribute('aria-expanded', 'false');
-            body.hidden = true;
-            return;
-        }
-        btn.setAttribute('aria-expanded', 'true');
-        body.hidden = false;
-        body.innerHTML = `<div class="docs-empty">Loading documents…</div>`;
-        try {
-            const res = await fetch(`/api/jobs/${jobId}/documents`, {
-                headers: { 'Authorization': `Bearer ${token}` }
-            });
-            if (!res.ok) {
-                const data = await res.json().catch(() => ({}));
-                body.innerHTML = `<div class="docs-empty">${escHtml(data.error || 'Could not load documents.')}</div>`;
-                return;
-            }
-            const docs = await res.json();
-            if (countEl) countEl.textContent = docs.length ? docs.length + (docs.length === 1 ? ' file' : ' files') : '';
-            if (!docs.length) {
-                body.innerHTML = `<div class="docs-empty">No documents yet. Your contractor can share receipts and permits here once work begins.</div>`;
-                return;
-            }
-            body.innerHTML = docs.map(d => {
-                const label = HO_DOC_EXT_LABELS[(d.mime || '').toLowerCase()] || 'DOC';
-                const created = hoDocCreatedMs(d);
-                const when = created ? new Date(created).toLocaleDateString([], { month: 'short', day: 'numeric' }) : '';
-                const sizeStr = hoFormatBytes(d.size || 0);
-                const safeName = escHtml(d.original_name || 'document');
-                const dlAttrs = d.download_url
-                    ? `href="${escHtml(d.download_url)}" download="${safeName}" target="_blank" rel="noopener"`
-                    : `href="#" onclick="event.preventDefault();"`;
-                return `
-                    <div class="docs-row">
-                        <div class="docs-row-icon">${escHtml(label)}</div>
-                        <div class="docs-row-meta">
-                            <span class="docs-row-name">${safeName}</span>
-                            <span class="docs-row-sub">
-                                <span class="docs-category-chip">${escHtml(d.category || 'Other')}</span>
-                                <span>${escHtml(d.uploader_name || 'Contractor')}</span>
-                                <span>· ${escHtml(when)}</span>
-                                <span>· ${escHtml(sizeStr)}</span>
-                            </span>
-                        </div>
-                        <a class="docs-download" ${dlAttrs} aria-label="Download ${safeName}">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                        </a>
-                    </div>
-                `;
-            }).join('');
-        } catch {
-            body.innerHTML = `<div class="docs-empty">Could not load documents.</div>`;
-        }
-    }
-
-    // ── Messages ──────────────────────────────────────────────────────────────
-    function renderLeadSelector() {
-        const wrap = document.getElementById('lead-selector-wrap');
-        if (!userLeads.length) { wrap.innerHTML = ''; return; }
-        wrap.innerHTML = userLeads.map(l =>
-            `<button class="lead-sel-btn ${activeLeadId===l.id?'active':''}" onclick="openMessages('${l.id}','${escHtml(l.job_title||l.service)}')">
-                📋 ${escHtml(l.job_title || l.service)} <span style="float:right;font-size:0.72rem;color:var(--muted);">${escHtml(l.status)}</span>
-            </button>`
-        ).join('');
-    }
-
-    function openMessages(leadId, title) {
-        activeLeadId = leadId;
-        switchTab('messages');
-        renderLeadSelector();
-        loadMessages(leadId, title);
-    }
-
-    async function loadMessages(leadId, title) {
-        const wrap = document.getElementById('msg-panel-wrap');
-        wrap.innerHTML = `<div class="msg-select-hint">Loading messages…</div>`;
-        try {
-            const [msgsRes, apptsRes] = await Promise.all([
-                fetch(`/api/messages/${leadId}`, { headers: { 'Authorization': `Bearer ${token}` } }),
-                fetch(`/api/appointments?lead_id=${encodeURIComponent(leadId)}`, { headers: { 'Authorization': `Bearer ${token}` } })
-            ]);
-            const msgs  = await msgsRes.json();
-            const appts = apptsRes.ok ? await apptsRes.json() : [];
-            renderMessages(msgs, leadId, title, appts);
-        } catch(e) {
-            wrap.innerHTML = `<div class="msg-select-hint">Failed to load messages.</div>`;
-        }
-    }
-
-    function activeThreadAppt(appts) {
-        const sorted = [...(appts || [])].sort((a, b) =>
-            (b.updatedAt?._seconds || 0) - (a.updatedAt?._seconds || 0));
-        return sorted.find(a => a.status === 'proposed' || a.status === 'confirmed') || null;
-    }
-
-    function fmtThreadApptWhen(ts) {
-        const d = parseDate(ts);
-        if (!d) return '';
-        return d.toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
-    }
-
-    function renderThreadApptBanner(appt) {
-        if (!appt) return '';
-        const proposedByMe = String(appt.proposed_by) === String(userId);
-        const slots = Array.isArray(appt.proposed_slots) && appt.proposed_slots.length
-            ? appt.proposed_slots
-            : (appt.scheduled_at ? [{ scheduled_at: appt.scheduled_at, duration_minutes: appt.duration_minutes }] : []);
-        if (!slots.length) return '';
-        const isMulti = slots.length > 1;
-
-        if (appt.status === 'confirmed') {
-            const chosenIdx = typeof appt.confirmed_slot_index === 'number' ? appt.confirmed_slot_index : 0;
-            if (isMulti) {
-                const rows = slots.map((s, i) => {
-                    const chosen = i === chosenIdx;
-                    return `<div class="thread-appt-slot ${chosen ? 'chosen' : 'dim'}">
-                        <span class="thread-appt-slot-when">${escHtml(fmtThreadApptWhen(s.scheduled_at))}</span>
-                        ${chosen ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C85A2A" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
-                    </div>`;
-                }).join('');
-                return `<div class="thread-appt-banner confirmed">
-                    <div class="thread-appt-row">
-                        <div class="thread-appt-info">
-                            <div class="thread-appt-label">Meeting confirmed</div>
-                            <div class="thread-appt-sub">You're set for the time below.</div>
-                        </div>
-                        <button class="thread-appt-decline" onclick="cancelAppointment('${appt.id}')">Cancel</button>
-                    </div>
-                    <div class="thread-appt-slots">${rows}</div>
-                </div>`;
-            }
-            return `<div class="thread-appt-banner confirmed">
-                <div class="thread-appt-row">
-                    <div class="thread-appt-info">
-                        <div class="thread-appt-label">Meeting confirmed</div>
-                        <div class="thread-appt-sub" style="font-weight:600;font-size:0.95rem;color:var(--ink);">${escHtml(fmtThreadApptWhen(appt.scheduled_at))}</div>
-                    </div>
-                    <button class="thread-appt-decline" onclick="cancelAppointment('${appt.id}')">Cancel</button>
-                </div>
-            </div>`;
-        }
-
-        // proposed
-        if (proposedByMe) {
-            const when = fmtThreadApptWhen(slots[0].scheduled_at);
-            return `<div class="thread-appt-banner">
-                <div class="thread-appt-row">
-                    <div class="thread-appt-info">
-                        <div class="thread-appt-label">Awaiting contractor confirmation</div>
-                        <div class="thread-appt-sub" style="font-weight:600;font-size:0.95rem;color:var(--ink);">${escHtml(when)}</div>
-                    </div>
-                    <button class="thread-appt-decline" onclick="cancelAppointment('${appt.id}')">Withdraw</button>
-                </div>
-            </div>`;
-        }
-
-        // contractor proposed → homeowner picks
-        const contractorName = (userLeads.find(l => l.id === appt.lead_id)?.contractor_name) || 'Your contractor';
-        if (isMulti) {
-            const rows = slots.map((s, i) => `
-                <div class="thread-appt-slot">
-                    <span class="thread-appt-slot-when">${escHtml(fmtThreadApptWhen(s.scheduled_at))}</span>
-                    <button class="thread-appt-pick" onclick="pickMeetingSlot('${appt.id}', ${i})">Pick this time</button>
-                </div>`).join('');
-            return `<div class="thread-appt-banner">
-                <div class="thread-appt-row">
-                    <div class="thread-appt-info">
-                        <div class="thread-appt-label">${escHtml(contractorName)} proposed ${slots.length} times</div>
-                        <div class="thread-appt-sub">Pick the one that works for you.</div>
-                    </div>
-                    <button class="thread-appt-decline" onclick="declineMeetingProposal('${appt.id}')">None of these</button>
-                </div>
-                <div class="thread-appt-slots">${rows}</div>
-            </div>`;
-        }
-        return `<div class="thread-appt-banner">
-            <div class="thread-appt-row">
-                <div class="thread-appt-info">
-                    <div class="thread-appt-label">${escHtml(contractorName)} proposed a meeting</div>
-                    <div class="thread-appt-sub" style="font-weight:600;font-size:0.95rem;color:var(--ink);">${escHtml(fmtThreadApptWhen(slots[0].scheduled_at))}</div>
-                </div>
-                <button class="thread-appt-decline" onclick="declineMeetingProposal('${appt.id}')">Decline</button>
-                <button class="thread-appt-pick" onclick="pickMeetingSlot('${appt.id}', 0)">Confirm</button>
-            </div>
-        </div>`;
-    }
-
-    async function pickMeetingSlot(apptId, slotIndex) {
-        try {
-            const res = await fetch(`/api/appointments/${apptId}`, {
-                method: 'PATCH',
-                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-                body: JSON.stringify({ status: 'confirmed', slot_index: slotIndex })
-            });
-            if (res.ok) {
-                showToast('Meeting confirmed.', 'success');
-                await loadAppointmentsForUser();
-                if (activeLeadId) {
-                    const lead = userLeads.find(l => l.id === activeLeadId);
-                    loadMessages(activeLeadId, lead?.job_title || lead?.service);
-                }
-            } else {
-                const data = await res.json().catch(() => ({}));
-                showToast(data.error || 'Could not confirm.', 'error');
-            }
-        } catch { showToast('Server error.', 'error'); }
-    }
-
-    async function declineMeetingProposal(apptId) {
-        if (!confirm('Decline this proposal? Your contractor can suggest other times.')) return;
-        try {
-            const res = await fetch(`/api/appointments/${apptId}`, {
-                method: 'PATCH',
-                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-                body: JSON.stringify({ status: 'declined' })
-            });
-            if (res.ok) {
-                showToast('Declined. Your contractor can suggest other times.', 'success');
-                await loadAppointmentsForUser();
-                if (activeLeadId) {
-                    const lead = userLeads.find(l => l.id === activeLeadId);
-                    loadMessages(activeLeadId, lead?.job_title || lead?.service);
-                }
-            } else {
-                const data = await res.json().catch(() => ({}));
-                showToast(data.error || 'Could not decline.', 'error');
-            }
-        } catch { showToast('Server error.', 'error'); }
-    }
-
-    function renderMessages(msgs, leadId, title, appts) {
-        const wrap = document.getElementById('msg-panel-wrap');
-        const lead = userLeads.find(l => l.id === leadId);
-        const contractorName = lead?.contractor_name || 'Your contractor';
-        const apptBanner = renderThreadApptBanner(activeThreadAppt(appts || []));
-
-        const bubbles = msgs.length ? msgs.map(m => {
-            if (m.is_system || m.sender_id === 'system') {
-                return `<div class="msg-system">${escHtml(m.body)}</div>`;
-            }
-            const sent = String(m.sender_id) === String(userId);
-            const time = parseDate(m.createdAt || m.created_at).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
-            return `<div class="msg-bubble ${sent?'sent':'recv'}">
-                <div class="msg-text">${escHtml(m.body)}</div>
-                <div class="msg-meta">${sent ? 'You' : escHtml(m.sender_name || 'Contractor')} · ${time}</div>
-            </div>`;
-        }).join('') : `<div style="text-align:center;color:var(--muted);font-size:0.85rem;margin:auto;">No messages yet. Say hello to your contractor!</div>`;
-
-        wrap.innerHTML = `
-            <div class="msg-panel">
-                <div class="msg-panel-header">
-                    <h3>${escHtml(title)}</h3>
-                    <p>${lead?.contractor_name ? `Connected with ${escHtml(contractorName)}` : 'Awaiting contractor assignment'}</p>
-                </div>
-                ${apptBanner}
-                <div class="msg-list" id="msg-list-${leadId}">${bubbles}</div>
-                <div class="msg-compose" id="msg-compose">
-                    <input type="text" id="msg-input" placeholder="Type a message…" oninput="hideMsgNotice()" onkeydown="if(event.key==='Enter') sendMessage('${leadId}')">
-                    <button class="btn-send" onclick="sendMessage('${leadId}')">Send</button>
-                </div>
-                <div class="msg-notice" id="msg-notice" hidden>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                    <span id="msg-notice-text"></span>
-                </div>
-            </div>`;
-        // scroll to bottom
-        const list = document.getElementById(`msg-list-${leadId}`);
-        if (list) list.scrollTop = list.scrollHeight;
-    }
-
-    // Mirror of backend containsPhoneNumber(). Catches 7+ digit runs joined by
-    // common phone separators; leaves ZIPs, prices, and house numbers alone.
-    function containsPhoneNumber(text) {
-        const candidates = String(text || '').match(/[+\d][\d\s.()-]{6,}/g) || [];
-        for (const c of candidates) {
-            const digitCount = (c.match(/\d/g) || []).length;
-            if (digitCount >= 7) return true;
-        }
-        return false;
-    }
-
-    const PHONE_BLOCK_COPY = "Keep contact details on-platform until you've met. Sharing phone numbers here puts both sides at risk if something goes wrong.";
-
-    function showMsgNotice(text) {
-        const el = document.getElementById('msg-notice');
-        const txt = document.getElementById('msg-notice-text');
-        const compose = document.getElementById('msg-compose');
-        if (!el || !txt) return;
-        txt.textContent = text;
-        el.hidden = false;
-        if (compose) compose.classList.add('is-blocked');
-    }
-
-    function hideMsgNotice() {
-        const el = document.getElementById('msg-notice');
-        const compose = document.getElementById('msg-compose');
-        if (el) el.hidden = true;
-        if (compose) compose.classList.remove('is-blocked');
-    }
-
-    async function sendMessage(leadId) {
-        const input = document.getElementById('msg-input');
-        const body  = input.value.trim();
-        if (!body) return;
-
-        if (containsPhoneNumber(body)) {
-            showMsgNotice(PHONE_BLOCK_COPY);
-            input.focus();
-            return;
-        }
-
-        const lead = userLeads.find(l => l.id === leadId);
-        const btn = document.querySelector('.msg-compose .btn-send');
-        if (btn) btn.disabled = true;
-
-        try {
-            const res = await fetch('/api/messages', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${token}`
-                },
-                body: JSON.stringify({ lead_id: leadId, body })
-            });
-            if (res.ok) {
-                input.value = '';
-                hideMsgNotice();
-                loadMessages(leadId, lead?.job_title || lead?.service);
-            } else if (res.status === 422) {
-                const data = await res.json().catch(() => ({}));
-                if (data.error === 'PHONE_BLOCKED') {
-                    showMsgNotice(data.message || PHONE_BLOCK_COPY);
-                    input.focus();
-                    return;
-                }
-                showToast(data.message || data.error || 'Message not allowed.', 'error');
-            } else {
-                const data = await res.json().catch(() => ({}));
-                showToast(data.error || 'Failed to send message.', 'error');
-            }
-        } catch(e) {
-            showToast('Server error.', 'error');
-        } finally {
-            if (btn) btn.disabled = false;
-        }
     }
 
     function logout() {
@@ -1471,11 +300,11 @@
         window.location.href = 'index.html';
     }
 
-    function showToast(msg, type='error') {
+    function showToast(msg, type = 'error') {
         const c = document.getElementById('toast-container');
         const t = document.createElement('div');
         t.className = `toast ${type}`;
-        t.innerHTML = `<span>${type==='success'?'✅':'⚠️'}</span><span>${msg}</span>`;
+        t.innerHTML = `<span>${type === 'success' ? '✅' : '⚠️'}</span><span>${escHtml(msg)}</span>`;
         c.appendChild(t);
         setTimeout(() => t.classList.add('show'), 10);
         setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 400); }, 4000);
@@ -1483,10 +312,9 @@
 
     loadLeads();
 
-    // Show confirmation toast when arriving from the intake funnel
+    // Confirmation toast when landing from the intake funnel
     if (new URLSearchParams(window.location.search).get('newJob') === '1') {
-        setTimeout(() => showToast('Your request is live! Contractors will be in touch soon.', 'success'), 600);
-        // Clean the URL without reloading so a refresh doesn't re-trigger the toast
+        setTimeout(() => showToast('Your request is live! A contractor will be in touch soon.', 'success'), 600);
         history.replaceState(null, '', window.location.pathname);
     }
 </script>

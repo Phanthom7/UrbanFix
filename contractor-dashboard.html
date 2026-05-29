@@ -1088,452 +1088,26 @@
             overflow-wrap: anywhere;
         }
 
-        .quote-layout {
-            display: grid;
-            grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.8fr);
-            gap: 18px;
-            align-items: start;
-        }
-
-        .quote-form {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .quote-project-summary {
-            border: 1px solid var(--border-soft);
-            border-radius: var(--radius-sm);
-            background: var(--bg);
-            padding: 14px;
-            color: var(--ink-80);
-            font-size: 0.875rem;
-            line-height: 1.55;
-        }
-
-        .quote-field label {
-            display: block;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: var(--muted);
-            margin-bottom: 6px;
-        }
-
-        .quote-field input,
-        .quote-field textarea {
-            width: 100%;
-            border: 1px solid var(--border);
-            background: #fff;
-            color: var(--ink);
-            border-radius: var(--radius-sm);
-            padding: 10px 12px;
-            font-family: var(--font-body);
-            font-size: 0.875rem;
-            outline: none;
-        }
-
-        .quote-field input:focus,
-        .quote-field textarea:focus {
-            border-color: var(--orange);
-            box-shadow: 0 0 0 3px var(--orange-tint);
-        }
-
-        .quote-line-header,
-        .quote-line {
-            display: grid;
-            grid-template-columns: minmax(180px, 1fr) 86px 110px 98px 36px;
-            gap: 8px;
-            align-items: center;
-        }
-
-        .quote-line-header {
-            color: var(--muted);
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-        }
-
-        .quote-line-total {
-            font-weight: 700;
-            color: var(--ink);
-            text-align: right;
-        }
-
-        .quote-total-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-top: 1px solid var(--border-soft);
-            padding-top: 14px;
-            font-weight: 700;
-        }
-
-        .quote-total-row strong {
-            font-family: var(--font-head);
-            font-size: 1.5rem;
-            color: var(--green);
-        }
-
-        .quote-list {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .quote-list-item {
-            border: 1px solid var(--border-soft);
-            border-radius: var(--radius-sm);
-            padding: 12px;
-            background: #fff;
-        }
-
         @media (max-width: 980px) {
-            .quote-layout,
             .lead-detail-grid {
                 grid-template-columns: 1fr;
             }
+        }
 
-            .quote-line-header {
-                display: none;
+        /* ── CREW TAB TOGGLE ── */
+        .crew-tab {
+            border: 1px solid var(--border);
+            background: #fff;
+        }
+        .crew-tab.active {
+            background: var(--ink);
+            color: #fff;
+            border-color: var(--ink);
+        }
+        @media (max-width: 720px) {
+            #view-crew .card-body[style*="grid-template-columns"] {
+                grid-template-columns: 1fr !important;
             }
-
-            .quote-line {
-                grid-template-columns: 1fr 80px 96px 80px 36px;
-            }
-        }
-
-        /* ── PROPOSE MEETING MODAL ── */
-        .appt-modal-backdrop {
-            position: fixed; inset: 0;
-            background: rgba(0,0,0,0.5);
-            z-index: 10100;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-        .appt-modal-backdrop.is-open { display: flex; }
-        .appt-modal {
-            background: #fff;
-            border-radius: var(--radius);
-            max-width: 520px;
-            width: 100%;
-            max-height: calc(100vh - 40px);
-            overflow: auto;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-        }
-        .appt-modal-header {
-            padding: 20px 24px 14px;
-            border-bottom: 1px solid var(--border-soft);
-            display: flex; align-items: center; justify-content: space-between;
-        }
-        .appt-modal-title {
-            font-family: var(--font-head);
-            font-weight: 700;
-            font-size: 1.15rem;
-            color: var(--ink);
-        }
-        .appt-modal-close {
-            background: transparent;
-            border: none;
-            padding: 6px;
-            border-radius: 6px;
-            cursor: pointer;
-            color: var(--muted);
-        }
-        .appt-modal-close:hover { background: var(--bg); color: var(--ink); }
-        .appt-modal-body {
-            padding: 18px 24px 22px;
-            display: flex; flex-direction: column; gap: 16px;
-        }
-        .appt-availability {
-            background: var(--orange-tint);
-            border-radius: var(--radius-sm);
-            padding: 12px 14px;
-        }
-        .appt-availability-label {
-            font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
-            letter-spacing: 0.06em; color: var(--orange-dim);
-            margin-bottom: 6px;
-        }
-        .appt-availability-row {
-            display: flex; flex-wrap: wrap; gap: 6px;
-        }
-        .appt-availability-chip {
-            display: inline-flex; align-items: center;
-            padding: 3px 10px;
-            background: #fff;
-            border: 1px solid var(--orange);
-            color: var(--orange-dim);
-            border-radius: 999px;
-            font-size: 0.78rem;
-            font-weight: 600;
-        }
-        .appt-availability-chip.dim {
-            border-color: var(--border);
-            color: var(--muted);
-        }
-        .appt-prompt {
-            font-size: 0.85rem;
-            color: var(--muted);
-        }
-        .appt-slot-row {
-            display: grid;
-            grid-template-columns: 28px 1fr auto;
-            gap: 10px;
-            align-items: center;
-        }
-        .appt-slot-num {
-            width: 28px; height: 28px;
-            background: var(--orange-tint);
-            color: var(--orange-dim);
-            border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 0.8rem; font-weight: 700;
-        }
-        .appt-slot-input {
-            padding: 9px 12px;
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
-            background: var(--bg);
-            font-family: var(--font-body);
-            font-size: 0.9rem;
-            color: var(--ink);
-            outline: none;
-            min-height: 40px;
-        }
-        .appt-slot-input:focus {
-            border-color: var(--orange);
-            background: #fff;
-        }
-        .appt-slot-input.is-preferred {
-            border-color: var(--orange);
-            background: #FFF8F2;
-        }
-        .appt-slot-remove {
-            background: transparent;
-            border: none;
-            color: var(--muted);
-            padding: 8px;
-            border-radius: 6px;
-            cursor: pointer;
-            min-width: 36px;
-            min-height: 36px;
-            display: inline-flex; align-items: center; justify-content: center;
-        }
-        .appt-slot-remove:hover { background: var(--bg); color: #B23B0E; }
-        .appt-slot-remove[hidden] { display: none; }
-        .appt-add-slot {
-            align-self: flex-start;
-            background: transparent;
-            border: 1px dashed var(--border);
-            color: var(--orange-dim);
-            padding: 8px 14px;
-            border-radius: var(--radius-sm);
-            font-family: var(--font-body);
-            font-size: 0.82rem;
-            font-weight: 600;
-            cursor: pointer;
-        }
-        .appt-add-slot:hover {
-            border-color: var(--orange);
-            background: var(--orange-tint);
-        }
-        .appt-add-slot[hidden] { display: none; }
-        .appt-notes {
-            width: 100%;
-            min-height: 64px;
-            padding: 10px 12px;
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
-            background: var(--bg);
-            font-family: var(--font-body);
-            font-size: 0.88rem;
-            color: var(--ink);
-            resize: vertical;
-            outline: none;
-        }
-        .appt-notes:focus { border-color: var(--orange); background: #fff; }
-        .appt-modal-footer {
-            padding: 14px 24px;
-            border-top: 1px solid var(--border-soft);
-            display: flex; justify-content: flex-end; gap: 10px;
-        }
-
-        /* ── SHARED DOCUMENTS ── */
-        .docs-panel {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .docs-dropzone {
-            border: 2px dashed var(--border);
-            background: var(--bg);
-            border-radius: var(--radius);
-            padding: 22px 18px;
-            text-align: center;
-            cursor: pointer;
-            transition: border-color 0.18s, background 0.18s;
-        }
-
-        .docs-dropzone:hover,
-        .docs-dropzone.is-drag {
-            border-color: var(--orange);
-            background: var(--orange-tint);
-        }
-
-        .docs-dropzone-title {
-            font-weight: 600;
-            color: var(--ink);
-            font-size: 0.95rem;
-            margin-bottom: 4px;
-        }
-
-        .docs-dropzone-sub {
-            color: var(--muted);
-            font-size: 0.8rem;
-        }
-
-        .docs-category-row {
-            display: flex;
-            gap: 10px;
-            align-items: center;
-            font-size: 0.82rem;
-            color: var(--muted);
-        }
-
-        .docs-category-row select {
-            padding: 7px 10px;
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
-            background: #fff;
-            font-family: var(--font-body);
-            font-size: 0.85rem;
-            color: var(--ink);
-        }
-
-        .docs-list {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .docs-row {
-            display: grid;
-            grid-template-columns: 36px 1fr auto auto;
-            gap: 12px;
-            align-items: center;
-            padding: 12px 14px;
-            background: #fff;
-            border: 1px solid var(--border-soft);
-            border-radius: var(--radius-sm);
-        }
-
-        .docs-row-icon {
-            width: 36px;
-            height: 36px;
-            background: var(--orange-tint);
-            color: var(--orange);
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            font-size: 0.72rem;
-            letter-spacing: 0.05em;
-        }
-
-        .docs-row-meta {
-            min-width: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
-
-        .docs-row-name {
-            font-weight: 600;
-            color: var(--ink);
-            font-size: 0.9rem;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .docs-row-sub {
-            color: var(--muted);
-            font-size: 0.75rem;
-            display: flex;
-            gap: 8px;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        .docs-category-chip {
-            display: inline-flex;
-            align-items: center;
-            padding: 2px 8px;
-            background: var(--orange-tint);
-            color: var(--orange-dim);
-            border-radius: 999px;
-            font-size: 0.7rem;
-            font-weight: 600;
-            letter-spacing: 0.02em;
-        }
-
-        .docs-row-action {
-            display: flex;
-            gap: 4px;
-        }
-
-        .docs-icon-btn {
-            background: transparent;
-            border: none;
-            color: var(--ink-80);
-            padding: 8px;
-            border-radius: 6px;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            transition: background 0.15s, color 0.15s;
-            min-width: 36px;
-            min-height: 36px;
-        }
-
-        .docs-icon-btn:hover {
-            background: var(--orange-tint);
-            color: var(--orange);
-        }
-
-        .docs-icon-btn.is-danger:hover {
-            background: #FBE6DD;
-            color: #B23B0E;
-        }
-
-        .docs-progress {
-            height: 4px;
-            background: var(--border);
-            border-radius: 2px;
-            overflow: hidden;
-            margin-top: 8px;
-        }
-
-        .docs-progress-fill {
-            height: 100%;
-            background: var(--orange);
-            width: 0%;
-            transition: width 0.18s linear;
-        }
-
-        .docs-empty {
-            text-align: center;
-            color: var(--muted);
-            font-size: 0.85rem;
-            padding: 18px 8px;
         }
 
         /* ── EMPTY / PLACEHOLDER ── */
@@ -1691,16 +1265,6 @@
                 New Leads
                 <span class="nav-badge" id="leads-nav-badge" style="display:none"></span>
             </button>
-            <button class="nav-item" data-view="quotes" onclick="switchView('quotes')">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
-                    <polyline points="14,2 14,8 20,8" />
-                    <line x1="16" y1="13" x2="8" y2="13" />
-                    <line x1="16" y1="17" x2="8" y2="17" />
-                    <polyline points="10,9 9,9 8,9" />
-                </svg>
-                Quote Builder
-            </button>
             <button class="nav-item" data-view="clients" onclick="switchView('clients')">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
                     <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
@@ -1709,18 +1273,21 @@
                 </svg>
                 Clients
             </button>
+            <button class="nav-item" data-view="crew" onclick="switchView('crew')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M22 21v-2a4 4 0 00-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 010 7.75"/>
+                </svg>
+                Crew
+            </button>
             <button class="nav-item" data-view="reviews" onclick="switchView('reviews')">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
                     <polygon
                         points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" />
                 </svg>
                 Reviews
-            </button>
-            <button class="nav-item" data-view="Messages" onclick="switchView('Messages')">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                </svg>
-                Messages
             </button>
             <button class="nav-item" data-view="analytics" onclick="switchView('analytics')">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
@@ -1748,15 +1315,14 @@
             <h1 class="page-title" id="pageTitle">Overview</h1>
             <div class="topbar-right">
                 <div style="position: relative; display: inline-block;">
-                    <button class="btn btn-ghost btn-sm" id="btn-notifications"
-                        onclick="document.getElementById('notif-popup').style.display = document.getElementById('notif-popup').style.display === 'none' ? 'block' : 'none'">
+                    <button class="btn btn-ghost btn-sm" id="btn-notifications" onclick="toggleNotifPopup()" aria-haspopup="true" aria-expanded="false">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="18" height="18"
                             stroke-width="2">
                             <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
                             <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
                         </svg>
-                        <span
-                            style="position: absolute; top: 6px; right: 6px; width: 8px; height: 8px; background: #E74C3C; border-radius: 50%; border: 2px solid #fff;"></span>
+                        <span id="notif-dot"
+                            style="display: none; position: absolute; top: 6px; right: 6px; width: 8px; height: 8px; background: #E74C3C; border-radius: 50%; border: 2px solid #fff;"></span>
                     </button>
                     <!-- Popup -->
                     <div id="notif-popup" class="card"
@@ -1764,73 +1330,14 @@
                         <div
                             style="padding: 14px 16px; border-bottom: 1px solid var(--border-soft); display: flex; justify-content: space-between; align-items: center; background: #fafaf7;">
                             <span style="font-family: var(--font-head); font-weight: 600;">Notifications</span>
-                            <span class="badge badge-orange" style="font-size: 0.65rem;">2 New</span>
+                            <span class="badge badge-orange" id="notif-badge" style="font-size: 0.65rem; display: none;"></span>
                         </div>
-                        <div style="max-height: 320px; overflow-y: auto;">
-                            <div
-                                style="padding: 12px 16px; border-bottom: 1px solid var(--border-soft); display: flex; gap: 12px; cursor: pointer; background: #fffaf5;">
-                                <div
-                                    style="width: 8px; height: 8px; border-radius: 50%; background: var(--orange); margin-top: 6px; flex-shrink: 0;">
-                                </div>
-                                <div>
-                                    <div style="font-size: 0.85rem; font-weight: 600; color: var(--ink);">Sarah J. sent
-                                        a message</div>
-                                    <div style="font-size: 0.8rem; color: var(--muted); margin-top: 2px;">"Can we
-                                        reschedule to Friday?"</div>
-                                    <div
-                                        style="font-size: 0.7rem; color: var(--orange); margin-top: 4px; font-weight: 500;">
-                                        Just now</div>
-                                </div>
-                            </div>
-                            <div
-                                style="padding: 12px 16px; border-bottom: 1px solid var(--border-soft); display: flex; gap: 12px; cursor: pointer; background: #fffaf5;">
-                                <div
-                                    style="width: 8px; height: 8px; border-radius: 50%; background: var(--orange); margin-top: 6px; flex-shrink: 0;">
-                                </div>
-                                <div>
-                                    <div style="font-size: 0.85rem; font-weight: 600; color: var(--ink);">New Lead:
-                                        Kitchen Plumbing</div>
-                                    <div style="font-size: 0.8rem; color: var(--muted); margin-top: 2px;">Rough-in for
-                                        kitchen island sink.</div>
-                                    <div
-                                        style="font-size: 0.7rem; color: var(--orange); margin-top: 4px; font-weight: 500;">
-                                        10m ago</div>
-                                </div>
-                            </div>
-                            <div
-                                style="padding: 12px 16px; border-bottom: 1px solid var(--border-soft); display: flex; gap: 12px; cursor: pointer;">
-                                <div
-                                    style="width: 8px; height: 8px; border-radius: 50%; background: transparent; margin-top: 6px; flex-shrink: 0;">
-                                </div>
-                                <div>
-                                    <div style="font-size: 0.85rem; font-weight: 600; color: var(--ink);">Invoice #0014
-                                        Paid</div>
-                                    <div style="font-size: 0.8rem; color: var(--muted); margin-top: 2px;">Payment of
-                                        $850 received from Tom W.</div>
-                                    <div style="font-size: 0.7rem; color: var(--muted); margin-top: 4px;">Yesterday
-                                    </div>
-                                </div>
-                            </div>
-                            <div
-                                style="padding: 12px 16px; border-bottom: 1px solid var(--border-soft); display: flex; gap: 12px; cursor: pointer;">
-                                <div
-                                    style="width: 8px; height: 8px; border-radius: 50%; background: transparent; margin-top: 6px; flex-shrink: 0;">
-                                </div>
-                                <div>
-                                    <div style="font-size: 0.85rem; font-weight: 600; color: var(--ink);">New 5-Star
-                                        Review</div>
-                                    <div style="font-size: 0.8rem; color: var(--muted); margin-top: 2px;">"Mike was
-                                        incredibly professional..." — Ellen R.</div>
-                                    <div style="font-size: 0.7rem; color: var(--muted); margin-top: 4px;">Yesterday
-                                    </div>
-                                </div>
-                            </div>
+                        <div id="notif-list" style="max-height: 360px; overflow-y: auto;">
+                            <div style="padding: 24px 16px; text-align: center; color: var(--muted); font-size: 0.85rem;">Loading…</div>
                         </div>
                         <div
                             style="padding: 10px; text-align: center; border-top: 1px solid var(--border-soft); background: #fafaf7;">
-                            <button class="btn btn-ghost btn-sm" style="width: 100%; color: var(--orange);"
-                                onclick="document.getElementById('notif-popup').style.display='none'">Mark all as
-                                read</button>
+                            <button class="btn btn-ghost btn-sm" style="width: 100%;" onclick="loadNotifications()">Refresh</button>
                         </div>
                     </div>
                 </div>
@@ -1931,92 +1438,6 @@
             </div>
 
             <!-- ══ JOB DETAILS MODAL ══ -->
-            <div id="jobModal"
-                style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 10000; align-items: center; justify-content: center;">
-                <div class="card"
-                    style="width: 100%; max-width: 580px; max-height: calc(100vh - 40px); overflow: auto; position: relative; margin: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.2);">
-                    <button class="btn btn-ghost btn-sm"
-                        style="position: absolute; top: 12px; right: 12px; padding: 6px;" onclick="closeJobModal()">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2">
-                            <line x1="18" y1="6" x2="6" y2="18" />
-                            <line x1="6" y1="6" x2="18" y2="18" />
-                        </svg>
-                    </button>
-
-                    <div style="padding: 24px; border-bottom: 1px solid var(--border-soft);">
-                        <h2 id="modal-title" style="margin: 0; font-family: var(--font-head); font-size: 1.4rem;">Job
-                            Title</h2>
-                        <div id="modal-client" style="color: var(--muted); margin-top: 4px; font-size: 0.9rem;">Client
-                            Name</div>
-                    </div>
-
-                    <div style="padding: 24px; display: flex; flex-direction: column; gap: 20px; background: #fafaf7;">
-                        <div>
-                            <div
-                                style="font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); margin-bottom: 8px;">
-                                Description</div>
-                            <div id="modal-desc"
-                                style="color: var(--ink); line-height: 1.6; font-size: 0.95rem; background: #fff; padding: 16px; border-radius: 8px; border: 1px solid var(--border-soft);">
-                                No description provided.</div>
-                        </div>
-
-                        <div>
-                            <div
-                                style="font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); margin-bottom: 8px;">
-                                Invoice / Bill</div>
-                            <div id="modal-value"
-                                style="font-size: 1.5rem; font-weight: 700; color: var(--green); background: #fff; padding: 16px; border-radius: 8px; border: 1px solid var(--border-soft);">
-                                $0.00</div>
-                        </div>
-
-                        <div>
-                            <div
-                                style="font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between;">
-                                <span>Shared Documents</span>
-                                <span style="text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--muted); font-size: 0.7rem;">Visible to the homeowner</span>
-                            </div>
-                            <div class="docs-panel" id="modal-docs-panel">
-                                <div class="docs-category-row">
-                                    <label for="modal-docs-category">Category</label>
-                                    <select id="modal-docs-category">
-                                        <option value="Receipt">Receipt</option>
-                                        <option value="Invoice">Invoice</option>
-                                        <option value="Permit">Permit</option>
-                                        <option value="Photo">Photo</option>
-                                        <option value="Other" selected>Other</option>
-                                    </select>
-                                </div>
-                                <div class="docs-dropzone" id="modal-docs-dropzone" tabindex="0" role="button" aria-label="Upload a document">
-                                    <input type="file" id="modal-docs-file" accept="application/pdf,image/*" hidden>
-                                    <div class="docs-dropzone-title">Drop a file, or tap to choose</div>
-                                    <div class="docs-dropzone-sub">PDFs or images, up to 15 MB</div>
-                                </div>
-                                <div id="modal-docs-progress" hidden>
-                                    <div class="docs-row-sub" id="modal-docs-progress-label" style="margin-bottom: 4px;">Uploading…</div>
-                                    <div class="docs-progress"><div class="docs-progress-fill" id="modal-docs-progress-fill"></div></div>
-                                </div>
-                                <div class="docs-list" id="modal-docs-list">
-                                    <div class="docs-empty">Drop receipts, invoices, or permits here. They'll stay accessible to you and the homeowner for the life of the job.</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div
-                        style="padding: 16px 24px; border-top: 1px solid var(--border-soft); display: flex; justify-content: flex-end; gap: 12px; background: #fff;">
-                        <button class="btn btn-ghost" onclick="closeJobModal()">Close</button>
-                        <button class="btn btn-primary" id="modal-message-btn" onclick="messageCustomerFromModal()">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2" style="margin-right: 6px; vertical-align: middle;">
-                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                            </svg>
-                            Message Customer
-                        </button>
-                    </div>
-                </div>
-            </div>
-
             <!-- ══ LEADS ══ -->
             <div id="view-leads" class="view-panel">
                 <div id="leads-list-container" class="leads-list">
@@ -2032,35 +1453,6 @@
                             <div class="placeholder-title">Loading leads…</div>
                             <div class="placeholder-sub">Fetching available jobs in your area.</div>
                         </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ══ PROPOSE MEETING MODAL ══ -->
-            <div id="apptModal" class="appt-modal-backdrop" onclick="if(event.target===this)closeProposeApptModal()">
-                <div class="appt-modal" role="dialog" aria-labelledby="appt-modal-title">
-                    <div class="appt-modal-header">
-                        <div class="appt-modal-title" id="appt-modal-title">Propose a meeting</div>
-                        <button class="appt-modal-close" onclick="closeProposeApptModal()" aria-label="Close">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                        </button>
-                    </div>
-                    <div class="appt-modal-body">
-                        <div class="appt-availability" id="appt-availability-block">
-                            <div class="appt-availability-label">Homeowner is available</div>
-                            <div class="appt-availability-row" id="appt-availability-chips"></div>
-                        </div>
-                        <div class="appt-prompt">Offer up to 3 times. The homeowner picks the one that works.</div>
-                        <div id="appt-slots-wrap" style="display:flex;flex-direction:column;gap:10px;"></div>
-                        <button type="button" class="appt-add-slot" id="appt-add-slot-btn" onclick="addProposeSlot()">+ Add another time</button>
-                        <div>
-                            <label for="appt-notes" style="display:block;font-size:0.78rem;font-weight:600;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.06em;">Notes (optional)</label>
-                            <textarea id="appt-notes" class="appt-notes" placeholder="What should they expect? Any access notes?" maxlength="500"></textarea>
-                        </div>
-                    </div>
-                    <div class="appt-modal-footer">
-                        <button class="btn btn-ghost" onclick="closeProposeApptModal()">Cancel</button>
-                        <button class="btn btn-primary" id="appt-submit-btn" onclick="submitProposeAppt()">Send proposal</button>
                     </div>
                 </div>
             </div>
@@ -2099,72 +1491,7 @@
                     <div
                         style="padding: 16px 24px; border-top: 1px solid var(--border-soft); display: flex; justify-content: flex-end; gap: 12px; background: #fff;">
                         <button class="btn btn-ghost" onclick="closeLeadModal()">Close</button>
-                        <button class="btn btn-primary" id="lead-modal-quote-btn">Send Quote</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ══ QUOTE BUILDER ══ -->
-            <div id="view-quotes" class="view-panel">
-                <div class="quote-layout">
-                    <div class="card">
-                        <div class="card-header">
-                            <span class="card-title">Send Itemized Quote</span>
-                            <button class="btn btn-ghost btn-sm" onclick="resetQuoteBuilder()">Clear</button>
-                        </div>
-                        <div class="card-body quote-form">
-                            <div id="quote-project-summary" class="quote-project-summary">
-                                Select a new lead and click Send Quote to prefill this builder.
-                            </div>
-                            <input type="hidden" id="quote-lead-id">
-
-                            <div>
-                                <div class="quote-line-header">
-                                    <span>Description</span>
-                                    <span>Qty</span>
-                                    <span>Unit Price</span>
-                                    <span style="text-align:right;">Total</span>
-                                    <span></span>
-                                </div>
-                                <div id="quote-lines" style="display:flex; flex-direction:column; gap:8px; margin-top:8px;"></div>
-                            </div>
-
-                            <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;">
-                                <button class="btn btn-ghost btn-sm" onclick="addQuoteLine()">+ Add Line Item</button>
-                                <div class="quote-total-row" style="min-width:220px; flex:0 0 auto;">
-                                    <span>Total</span>
-                                    <strong id="quote-total">$0.00</strong>
-                                </div>
-                            </div>
-
-                            <div class="quote-field">
-                                <label for="quote-notes">Notes</label>
-                                <textarea id="quote-notes" rows="4" placeholder="Scope details, timing, exclusions, deposit terms, or next steps."></textarea>
-                            </div>
-
-                            <div class="quote-field">
-                                <label for="quote-valid-until">Valid Until</label>
-                                <input type="date" id="quote-valid-until">
-                            </div>
-
-                            <div style="display:flex; justify-content:flex-end;">
-                                <button class="btn btn-primary" id="quote-send-btn" onclick="sendQuote()">Send Quote</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-header">
-                            <span class="card-title">Recent Quotes</span>
-                            <button class="btn btn-ghost btn-sm" onclick="loadQuotes()">Refresh</button>
-                        </div>
-                        <div class="card-body">
-                            <div id="quotes-list" class="quote-list">
-                                <div class="placeholder" style="padding: 24px 16px;">
-                                    <div class="placeholder-title">Loading quotes...</div>
-                                </div>
-                            </div>
-                        </div>
+                        <button class="btn btn-primary" id="lead-modal-accept-btn">Accept Lead</button>
                     </div>
                 </div>
             </div>
@@ -2198,6 +1525,83 @@
                                 </tr>
                             </tbody>
                         </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══ CREW ══ -->
+            <div id="view-crew" class="view-panel">
+                <div style="display: flex; gap: 10px; margin-bottom: 18px;">
+                    <button class="btn btn-ghost btn-sm crew-tab active" data-crew-tab="roster" onclick="switchCrewTab('roster')">Roster</button>
+                    <button class="btn btn-ghost btn-sm crew-tab"        data-crew-tab="schedule" onclick="switchCrewTab('schedule')">Schedule</button>
+                </div>
+
+                <div id="crew-tab-roster" class="crew-tab-panel" style="display: block;">
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Add a crew member</span>
+                        </div>
+                        <div class="card-body" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                            <input type="text" id="crew-new-name"  placeholder="Name"   maxlength="80"
+                                style="padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit;">
+                            <input type="text" id="crew-new-role"  placeholder="Role (e.g. Plumber)" maxlength="60"
+                                style="padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit;">
+                            <input type="tel"  id="crew-new-phone" placeholder="Phone"  maxlength="30"
+                                style="padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit;">
+                            <input type="email" id="crew-new-email" placeholder="Email" maxlength="120"
+                                style="padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit;">
+                            <div style="grid-column: 1 / -1; display: flex; justify-content: flex-end;">
+                                <button class="btn btn-primary btn-sm" onclick="submitNewCrewMember()">Add to crew</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="height: 16px;"></div>
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Your crew</span>
+                        </div>
+                        <div class="card-body" id="crew-roster-list">
+                            <div class="placeholder" style="padding: 16px;"><div class="placeholder-title">Loading…</div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="crew-tab-schedule" class="crew-tab-panel" style="display: none;">
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Assign someone to a project</span>
+                        </div>
+                        <div class="card-body" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                            <select id="assign-employee-id" style="padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; background: #fff; font-family: inherit;">
+                                <option value="">Crew member…</option>
+                            </select>
+                            <select id="assign-project-id" style="padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; background: #fff; font-family: inherit;">
+                                <option value="">Project…</option>
+                            </select>
+                            <input type="date" id="assign-date"
+                                style="padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit;">
+                            <div style="display: flex; gap: 6px;">
+                                <input type="time" id="assign-start" placeholder="Start"
+                                    style="flex: 1; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit;">
+                                <input type="time" id="assign-end"   placeholder="End"
+                                    style="flex: 1; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit;">
+                            </div>
+                            <input type="text" id="assign-notes" placeholder="Notes (optional)" maxlength="300"
+                                style="grid-column: 1 / -1; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit;">
+                            <div style="grid-column: 1 / -1; display: flex; justify-content: flex-end;">
+                                <button class="btn btn-primary btn-sm" onclick="submitNewAssignment(false)">Assign</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="height: 16px;"></div>
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Upcoming schedule</span>
+                            <button class="btn btn-ghost btn-sm" onclick="loadAssignments()">Refresh</button>
+                        </div>
+                        <div class="card-body" id="crew-schedule-list">
+                            <div class="placeholder" style="padding: 16px;"><div class="placeholder-title">Loading…</div></div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -2257,32 +1661,6 @@
                     <div id="schedule-grid"
                         style="display: grid; grid-template-columns: repeat(7, 1fr); background: var(--border-soft); gap: 1px;">
                     </div>
-                </div>
-            </div>
-
-            <!-- ══ MESSAGES ══ -->
-            <div id="view-Messages" class="view-panel">
-                <div class="page-header" style="margin-bottom: 24px;">
-                    <div>
-                        <h2 style="font-family: var(--font-head); font-size: 1.5rem;">Messages</h2>
-                        <div class="sub" style="color: var(--muted); font-size: 0.9rem;">Every customer you've quoted or accepted.</div>
-                    </div>
-                </div>
-                <div class="msg-shell">
-                    <aside class="msg-sidebar">
-                        <div class="msg-sidebar-header">
-                            <div class="msg-sidebar-title">Conversations</div>
-                            <div id="msg-sidebar-meta" class="msg-sidebar-sub">Loading…</div>
-                        </div>
-                        <div id="msg-job-selector" class="msg-conv-list"></div>
-                    </aside>
-                    <section class="msg-thread-area" id="msg-thread-wrap">
-                        <div class="msg-thread-blank">
-                            <div class="msg-thread-blank-mark">·</div>
-                            <div class="msg-thread-blank-title">Pick a conversation</div>
-                            <div class="msg-thread-blank-sub">Or accept a lead to start one.</div>
-                        </div>
-                    </section>
                 </div>
             </div>
 
@@ -2357,11 +1735,10 @@
             pipeline: 'Current Work',
             leads: 'New Leads',
             clients: 'Clients',
-            quotes: 'Quote Builder',
+            crew: 'Crew',
             analytics: 'Earnings & Analytics',
             schedule: 'Schedule',
             reviews: 'Reviews',
-            Messages: 'Messages',
         };
 
         let chartsRendered = false;
@@ -2385,9 +1762,8 @@
                 chartsRendered = true;
             }
             if (viewId === 'schedule') renderSchedule();
-            if (viewId === 'quotes') loadQuotes();
-            if (viewId === 'Messages') loadConversations();
             if (viewId === 'pipeline') loadPendingAppts();
+            if (viewId === 'crew') loadCrew();
         }
 
         /* ══ TOAST ══ */
@@ -2428,231 +1804,13 @@
             return date && !Number.isNaN(date.getTime()) ? date.toLocaleDateString() : 'Not specified';
         }
 
-        /* ══ JOBS LIST & MODAL ══ */
+        /* ══ JOBS STATE ══ */
+        // Project details, messaging, documents, and timeline all live in
+        // project-workspace.html — clicking a row in Current Work navigates there.
         window.currentJobs = [];
         window.clientsMap = {};
 
-        function openJobModal(jobId) {
-            const job = window.currentJobs.find(j => j.id === jobId);
-            if (!job) return;
-
-            const client = window.clientsMap[job.client_id];
-            const clientName = client ? client.name : (job.client_name || null);
-
-            window._activeModalJobId = jobId;
-            document.getElementById('modal-title').textContent = job.title || 'Untitled Job';
-            document.getElementById('modal-client').textContent = clientName ? `Client: ${clientName}` : 'Client: Not specified.';
-            document.getElementById('modal-desc').textContent = job.description || 'Not specified.';
-            document.getElementById('modal-value').textContent = job.value ? '$' + Number(job.value).toLocaleString() : 'Not specified.';
-
-            const msgBtn = document.getElementById('modal-message-btn');
-            if (msgBtn) {
-                if (job.lead_id) {
-                    msgBtn.disabled = false;
-                    msgBtn.style.opacity = '1';
-                    msgBtn.title = '';
-                } else {
-                    msgBtn.disabled = true;
-                    msgBtn.style.opacity = '0.5';
-                    msgBtn.title = 'No customer linked to this job (was not created from a lead).';
-                }
-            }
-
-            document.getElementById('jobModal').style.display = 'flex';
-            loadJobDocuments(jobId);
-        }
-
-        function closeJobModal() {
-            document.getElementById('jobModal').style.display = 'none';
-            window._activeModalJobId = null;
-        }
-
-        /* ══ SHARED DOCUMENTS ══ */
-        const DOC_EXT_LABELS = {
-            'application/pdf': 'PDF',
-            'image/jpeg': 'JPG', 'image/jpg': 'JPG',
-            'image/png': 'PNG', 'image/webp': 'WEBP',
-            'image/heic': 'HEIC', 'image/gif': 'GIF'
-        };
-
-        function formatBytes(n) {
-            if (!n) return '0 B';
-            if (n < 1024) return n + ' B';
-            if (n < 1024 * 1024) return (n / 1024).toFixed(0) + ' KB';
-            return (n / (1024 * 1024)).toFixed(1) + ' MB';
-        }
-
-        function docCreatedMs(doc) {
-            if (!doc || !doc.createdAt) return 0;
-            if (doc.createdAt._seconds) return doc.createdAt._seconds * 1000;
-            if (typeof doc.createdAt.toMillis === 'function') return doc.createdAt.toMillis();
-            const t = new Date(doc.createdAt).getTime();
-            return isNaN(t) ? 0 : t;
-        }
-
-        async function loadJobDocuments(jobId) {
-            const listEl = document.getElementById('modal-docs-list');
-            if (!listEl) return;
-            listEl.innerHTML = `<div class="docs-empty">Loading documents…</div>`;
-            try {
-                const res = await authFetch(`/api/jobs/${jobId}/documents`);
-                if (!res || !res.ok) {
-                    const data = res ? await res.json().catch(() => ({})) : {};
-                    if (res && res.status === 503) {
-                        listEl.innerHTML = `<div class="docs-empty">Document storage isn't configured on this server yet.</div>`;
-                    } else {
-                        listEl.innerHTML = `<div class="docs-empty">${escHtml(data.error || 'Could not load documents.')}</div>`;
-                    }
-                    return;
-                }
-                const docs = await res.json();
-                renderJobDocuments(jobId, docs);
-            } catch {
-                listEl.innerHTML = `<div class="docs-empty">Could not load documents.</div>`;
-            }
-        }
-
-        function renderJobDocuments(jobId, docs) {
-            const listEl = document.getElementById('modal-docs-list');
-            if (!listEl) return;
-            if (!docs.length) {
-                listEl.innerHTML = `<div class="docs-empty">Drop receipts, invoices, or permits here. They'll stay accessible to you and the homeowner for the life of the job.</div>`;
-                return;
-            }
-            const now = Date.now();
-            listEl.innerHTML = docs.map(d => {
-                const created = docCreatedMs(d);
-                const ageMs = created ? now - created : Number.MAX_SAFE_INTEGER;
-                const canDelete = ageMs < 24 * 60 * 60 * 1000 && d.uploader_id === userId;
-                const label = DOC_EXT_LABELS[(d.mime || '').toLowerCase()] || 'DOC';
-                const when = created ? new Date(created).toLocaleDateString([], { month: 'short', day: 'numeric' }) : '';
-                const sizeStr = formatBytes(d.size || 0);
-                const safeName = escHtml(d.original_name || 'document');
-                const downloadHref = d.download_url ? `href="${escHtml(d.download_url)}" download="${safeName}" target="_blank" rel="noopener"` : 'href="#" onclick="return false;"';
-                return `
-                    <div class="docs-row">
-                        <div class="docs-row-icon">${escHtml(label)}</div>
-                        <div class="docs-row-meta">
-                            <span class="docs-row-name">${safeName}</span>
-                            <span class="docs-row-sub">
-                                <span class="docs-category-chip">${escHtml(d.category || 'Other')}</span>
-                                <span>${escHtml(d.uploader_name || 'Contractor')}</span>
-                                <span>· ${escHtml(when)}</span>
-                                <span>· ${escHtml(sizeStr)}</span>
-                            </span>
-                        </div>
-                        <div class="docs-row-action">
-                            <a class="docs-icon-btn" ${downloadHref} aria-label="Download ${safeName}">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                            </a>
-                        </div>
-                        <div class="docs-row-action">
-                            ${canDelete ? `<button class="docs-icon-btn is-danger" onclick="deleteJobDocument('${escHtml(jobId)}','${escHtml(d.id)}')" aria-label="Delete ${safeName}">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
-                            </button>` : ''}
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        async function uploadJobDocument(jobId, file) {
-            const category = document.getElementById('modal-docs-category')?.value || 'Other';
-            const progressWrap = document.getElementById('modal-docs-progress');
-            const progressFill = document.getElementById('modal-docs-progress-fill');
-            const progressLabel = document.getElementById('modal-docs-progress-label');
-            const dropzone = document.getElementById('modal-docs-dropzone');
-
-            if (file.size > 15 * 1024 * 1024) {
-                toast('File is too large. Max 15 MB.', 'error');
-                return;
-            }
-
-            progressWrap.hidden = false;
-            progressFill.style.width = '0%';
-            progressLabel.textContent = `Uploading ${file.name}…`;
-            dropzone.style.pointerEvents = 'none';
-            dropzone.style.opacity = '0.6';
-
-            const fd = new FormData();
-            fd.append('category', category);
-            fd.append('document', file, file.name);
-
-            const xhr = new XMLHttpRequest();
-            xhr.open('POST', `/api/jobs/${jobId}/documents`);
-            xhr.setRequestHeader('Authorization', `Bearer ${localStorage.getItem('urbanfix_token') || ''}`);
-            xhr.upload.onprogress = (ev) => {
-                if (!ev.lengthComputable) return;
-                progressFill.style.width = Math.round((ev.loaded / ev.total) * 100) + '%';
-            };
-            xhr.onerror = () => {
-                progressWrap.hidden = true;
-                dropzone.style.pointerEvents = '';
-                dropzone.style.opacity = '';
-                toast('Upload failed.', 'error');
-            };
-            xhr.onload = () => {
-                progressWrap.hidden = true;
-                dropzone.style.pointerEvents = '';
-                dropzone.style.opacity = '';
-                let data = {};
-                try { data = JSON.parse(xhr.responseText || '{}'); } catch {}
-                if (xhr.status >= 200 && xhr.status < 300) {
-                    toast('Document uploaded.', 'success');
-                    loadJobDocuments(jobId);
-                } else {
-                    toast(data.error || 'Upload failed.', 'error');
-                }
-            };
-            xhr.send(fd);
-        }
-
-        async function deleteJobDocument(jobId, docId) {
-            if (!confirm('Delete this document? Only the uploader can delete within 24 hours of upload.')) return;
-            try {
-                const res = await authFetch(`/api/jobs/${jobId}/documents/${docId}`, { method: 'DELETE' });
-                if (res && res.ok) {
-                    toast('Document deleted.', 'success');
-                    loadJobDocuments(jobId);
-                } else {
-                    const data = res ? await res.json().catch(() => ({})) : {};
-                    toast(data.error || 'Could not delete document.', 'error');
-                }
-            } catch {
-                toast('Server error.', 'error');
-            }
-        }
-
-        function wireJobDocsDropzone() {
-            const dz = document.getElementById('modal-docs-dropzone');
-            const input = document.getElementById('modal-docs-file');
-            if (!dz || !input || dz._wired) return;
-            dz._wired = true;
-            dz.addEventListener('click', () => input.click());
-            dz.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); }
-            });
-            input.addEventListener('change', () => {
-                const file = input.files && input.files[0];
-                if (!file || !window._activeModalJobId) return;
-                uploadJobDocument(window._activeModalJobId, file);
-                input.value = '';
-            });
-            ['dragenter','dragover'].forEach(evt => dz.addEventListener(evt, (e) => {
-                e.preventDefault(); e.stopPropagation();
-                dz.classList.add('is-drag');
-            }));
-            ['dragleave','drop'].forEach(evt => dz.addEventListener(evt, (e) => {
-                e.preventDefault(); e.stopPropagation();
-                dz.classList.remove('is-drag');
-            }));
-            dz.addEventListener('drop', (e) => {
-                const file = e.dataTransfer?.files?.[0];
-                if (!file || !window._activeModalJobId) return;
-                uploadJobDocument(window._activeModalJobId, file);
-            });
-        }
-        document.addEventListener('DOMContentLoaded', wireJobDocsDropzone);
+        /* ══ removed: SHARED DOCUMENTS panel (now in project-workspace.html) ══ */
 
         function updateJobStage(jobId, newStage) {
             toast(`Status updated to ${newStage}`, 'success');
@@ -2684,20 +1842,11 @@
             </div>`;
         }
 
-        function openJobMessage(jobId) {
-            const job = (window.currentJobs || []).find(j => j.id === jobId);
-            if (!job || !job.lead_id) {
-                toast('This job is not linked to a customer conversation.', 'error');
-                return;
-            }
-            activeMsgLeadId = job.lead_id;
-            switchView('Messages');
-            loadConversations();
-        }
-
         function buildJobRow(job) {
             const tr = document.createElement('tr');
             tr.style.borderBottom = '1px solid var(--border-soft)';
+            tr.style.cursor = 'pointer';
+            tr.title = 'Open project workspace';
 
             const client = window.clientsMap[job.client_id];
             const clientName = client ? client.name : (job.client_name || '-');
@@ -2709,11 +1858,19 @@
                 <td style="padding: 16px 12px; color: var(--muted);">${escHtml(clientName)}</td>
                 <td style="padding: 16px 12px; font-weight: 600; color: var(--green);">${val}</td>
                 <td style="padding: 16px 12px;">${buildCustomerStatusBar(job)}</td>
-                <td style="padding: 16px 12px; text-align: right; white-space: nowrap;">
-                    <button class="btn btn-primary btn-sm" onclick="openJobMessage('${job.id}')">Message Customer</button>
-                    <button class="btn btn-ghost btn-sm" onclick="openJobModal('${job.id}')">View Details</button>
+                <td style="padding: 16px 12px; text-align: right; white-space: nowrap;" data-row-actions>
+                    <button class="btn btn-primary btn-sm" data-open-project>Open project</button>
                 </td>
             `;
+            const openWorkspace = () => {
+                window.location.href = 'project-workspace.html?id=' + encodeURIComponent(job.id);
+            };
+            tr.addEventListener('click', (e) => {
+                // Avoid double-firing when the button itself is clicked.
+                if (e.target.closest('[data-row-actions]')) return;
+                openWorkspace();
+            });
+            tr.querySelector('[data-open-project]').addEventListener('click', openWorkspace);
             return tr;
         }
 
@@ -2774,7 +1931,7 @@
                         html: `
                             <div class="activity-item">
                                 <div class="activity-dot dot-orange"></div>
-                                <div class="activity-text"><strong>New quote request:</strong> ${escHtml(lead.job_title || lead.service)} · ZIP ${escHtml(lead.zip_code || 'N/A')}</div>
+                                <div class="activity-text"><strong>New lead:</strong> ${escHtml(lead.job_title || lead.service)} · ZIP ${escHtml(lead.zip_code || 'N/A')}</div>
                                 <div class="activity-time" style="color: var(--orange); font-weight: 500;">Just now</div>
                             </div>
                         `
@@ -2856,6 +2013,230 @@
                     container.innerHTML = `<tr><td colspan="5"><div class="placeholder"><div class="placeholder-title">Could not load jobs</div><div class="placeholder-sub">Check your connection and try again.</div></div></td></tr>`;
                 }
             }
+        }
+
+        /* ══ CREW (employees + assignments) ══ */
+        window.currentCrew = [];
+
+        function switchCrewTab(tab) {
+            document.querySelectorAll('.crew-tab').forEach(b => {
+                b.classList.toggle('active', b.dataset.crewTab === tab);
+            });
+            document.getElementById('crew-tab-roster').style.display   = tab === 'roster'   ? 'block' : 'none';
+            document.getElementById('crew-tab-schedule').style.display = tab === 'schedule' ? 'block' : 'none';
+            if (tab === 'schedule') {
+                populateAssignDropdowns();
+                loadAssignments();
+            }
+        }
+
+        async function loadCrew() {
+            try {
+                const res = await authFetch('/api/employees');
+                if (!res) return;
+                if (!res.ok) throw new Error('API error');
+                window.currentCrew = await res.json();
+                renderCrewRoster();
+                populateAssignDropdowns();
+            } catch {
+                document.getElementById('crew-roster-list').innerHTML =
+                    `<div class="placeholder" style="padding:16px;"><div class="placeholder-title">Could not load your crew</div></div>`;
+            }
+        }
+
+        function renderCrewRoster() {
+            const wrap = document.getElementById('crew-roster-list');
+            const crew = window.currentCrew || [];
+            if (crew.length === 0) {
+                wrap.innerHTML = `<div class="placeholder" style="padding:16px;"><div class="placeholder-title">No crew yet</div><div class="placeholder-sub">Add the first crew member above.</div></div>`;
+                return;
+            }
+            wrap.innerHTML = crew.map(c => `
+                <div class="card" style="padding: 14px; margin-bottom: 10px; background: #fff;">
+                    <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 6px;">
+                        <strong style="flex: 1;">${escHtml(c.name)}</strong>
+                        <span class="badge ${c.is_active === false ? 'badge-neutral' : 'badge-green'}" style="font-size: 0.68rem;">${c.is_active === false ? 'Inactive' : 'Active'}</span>
+                    </div>
+                    <div style="font-size: 0.82rem; color: var(--muted);">
+                        ${c.role  ? escHtml(c.role)  : '—'}${c.phone ? ' · ' + escHtml(c.phone) : ''}${c.email ? ' · ' + escHtml(c.email) : ''}
+                    </div>
+                    <div style="display: flex; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border-soft);">
+                        <button class="btn btn-ghost btn-sm" onclick="toggleCrewActive('${escHtml(c.id)}', ${c.is_active === false})">${c.is_active === false ? 'Reactivate' : 'Mark inactive'}</button>
+                        <button class="btn btn-ghost btn-sm" onclick="removeCrewMember('${escHtml(c.id)}')" style="margin-left: auto; color: #B91C1C;">Remove</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function submitNewCrewMember() {
+            const name  = document.getElementById('crew-new-name').value.trim();
+            const role  = document.getElementById('crew-new-role').value.trim();
+            const phone = document.getElementById('crew-new-phone').value.trim();
+            const email = document.getElementById('crew-new-email').value.trim();
+            if (!name) { toast('Name is required.', 'error'); return; }
+            try {
+                const res = await authFetch('/api/employees', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, role, phone, email })
+                });
+                if (!res) return;
+                if (!res.ok) {
+                    const data = await res.json().catch(() => ({}));
+                    toast(data.error || 'Could not add crew member.', 'error');
+                    return;
+                }
+                ['crew-new-name','crew-new-role','crew-new-phone','crew-new-email'].forEach(id => document.getElementById(id).value = '');
+                toast('Crew member added.', 'success');
+                await loadCrew();
+            } catch { toast('Server error.', 'error'); }
+        }
+
+        async function toggleCrewActive(id, makeActive) {
+            try {
+                const res = await authFetch(`/api/employees/${encodeURIComponent(id)}`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ is_active: makeActive })
+                });
+                if (!res) return;
+                if (!res.ok) {
+                    const data = await res.json().catch(() => ({}));
+                    toast(data.error || 'Could not update.', 'error');
+                    return;
+                }
+                await loadCrew();
+            } catch { toast('Server error.', 'error'); }
+        }
+
+        async function removeCrewMember(id) {
+            if (!confirm('Remove this crew member? Their assignments will be cleared.')) return;
+            try {
+                const res = await authFetch(`/api/employees/${encodeURIComponent(id)}`, { method: 'DELETE' });
+                if (!res) return;
+                if (!res.ok) {
+                    const data = await res.json().catch(() => ({}));
+                    toast(data.error || 'Could not remove.', 'error');
+                    return;
+                }
+                toast('Crew member removed.', 'success');
+                await loadCrew();
+                if (document.getElementById('crew-tab-schedule').style.display !== 'none') loadAssignments();
+            } catch { toast('Server error.', 'error'); }
+        }
+
+        function populateAssignDropdowns() {
+            const empSel = document.getElementById('assign-employee-id');
+            const projSel = document.getElementById('assign-project-id');
+            if (!empSel || !projSel) return;
+            const crew = (window.currentCrew || []).filter(c => c.is_active !== false);
+            empSel.innerHTML = '<option value="">Crew member…</option>' +
+                crew.map(c => `<option value="${escHtml(c.id)}">${escHtml(c.name)}${c.role ? ' · ' + escHtml(c.role) : ''}</option>`).join('');
+            const projects = (window.currentJobs || []).filter(j => j.stage !== 'Completed' && j.stage !== 'Invoiced');
+            projSel.innerHTML = '<option value="">Project…</option>' +
+                projects.map(j => `<option value="${escHtml(j.id)}">${escHtml(j.title || 'Project')}</option>`).join('');
+        }
+
+        async function submitNewAssignment(force) {
+            const employee_id  = document.getElementById('assign-employee-id').value;
+            const project_id   = document.getElementById('assign-project-id').value;
+            const assigned_date = document.getElementById('assign-date').value;
+            const shift_start  = document.getElementById('assign-start').value || null;
+            const shift_end    = document.getElementById('assign-end').value || null;
+            const notes        = document.getElementById('assign-notes').value.trim() || null;
+            if (!employee_id || !project_id || !assigned_date) {
+                toast('Pick a crew member, project, and date.', 'error');
+                return;
+            }
+            try {
+                const res = await authFetch('/api/employee-assignments', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ employee_id, project_id, assigned_date, shift_start, shift_end, notes, force: !!force })
+                });
+                if (!res) return;
+                if (res.status === 409) {
+                    const data = await res.json().catch(() => ({}));
+                    if (confirm((data.message || 'Already booked that day.') + ' Book anyway?')) {
+                        return submitNewAssignment(true);
+                    }
+                    return;
+                }
+                if (!res.ok) {
+                    const data = await res.json().catch(() => ({}));
+                    toast(data.error || 'Could not assign.', 'error');
+                    return;
+                }
+                ['assign-employee-id','assign-project-id','assign-date','assign-start','assign-end','assign-notes'].forEach(id => document.getElementById(id).value = '');
+                toast('Crew assigned.', 'success');
+                await loadAssignments();
+            } catch { toast('Server error.', 'error'); }
+        }
+
+        async function loadAssignments() {
+            const wrap = document.getElementById('crew-schedule-list');
+            wrap.innerHTML = `<div class="placeholder" style="padding:16px;"><div class="placeholder-title">Loading…</div></div>`;
+            try {
+                const res = await authFetch('/api/employee-assignments');
+                if (!res) return;
+                if (!res.ok) throw new Error('API error');
+                const rows = await res.json();
+                if (!rows.length) {
+                    wrap.innerHTML = `<div class="placeholder" style="padding:16px;"><div class="placeholder-title">Nothing scheduled yet</div><div class="placeholder-sub">Assign a crew member above to start your week.</div></div>`;
+                    return;
+                }
+                const todayKey = new Date().toISOString().slice(0, 10);
+                const future = rows.filter(r => (r.assigned_date || '') >= todayKey);
+                const display = future.length ? future : rows;
+                // Group by date.
+                const grouped = {};
+                display.forEach(r => {
+                    const key = r.assigned_date || 'No date';
+                    grouped[key] = grouped[key] || [];
+                    grouped[key].push(r);
+                });
+                const dates = Object.keys(grouped).sort();
+                const jobsById = new Map((window.currentJobs || []).map(j => [j.id, j]));
+                wrap.innerHTML = dates.map(date => {
+                    const d = new Date(date + 'T00:00:00');
+                    const label = isNaN(d.getTime()) ? date : d.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' });
+                    return `
+                        <div style="margin-bottom: 14px;">
+                            <div style="font-weight: 700; color: var(--ink); margin-bottom: 8px;">${escHtml(label)}</div>
+                            ${grouped[date].map(a => {
+                                const project = jobsById.get(a.project_id);
+                                const projectName = project ? (project.title || 'Project') : 'Project';
+                                const shift = (a.shift_start || a.shift_end) ? `${escHtml(a.shift_start || '?')} – ${escHtml(a.shift_end || '?')}` : 'Any time';
+                                return `
+                                    <div class="card" style="padding: 10px 12px; margin-bottom: 6px; background: #fff; display: flex; gap: 10px; align-items: center;">
+                                        <div style="flex: 1;">
+                                            <div style="font-weight: 600;">${escHtml(a.employee_name || 'Crew')}${a.employee_role ? ' · ' + escHtml(a.employee_role) : ''}</div>
+                                            <div style="font-size: 0.82rem; color: var(--muted);">${escHtml(projectName)} · ${shift}</div>
+                                            ${a.notes ? `<div style="font-size: 0.8rem; color: var(--muted); margin-top: 4px;">${escHtml(a.notes)}</div>` : ''}
+                                        </div>
+                                        <button class="btn btn-ghost btn-sm" onclick="removeAssignment('${escHtml(a.id)}')" style="color: #B91C1C;">Remove</button>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>`;
+                }).join('');
+            } catch {
+                wrap.innerHTML = `<div class="placeholder" style="padding:16px;"><div class="placeholder-title">Could not load schedule</div></div>`;
+            }
+        }
+
+        async function removeAssignment(id) {
+            if (!confirm('Remove this assignment?')) return;
+            try {
+                const res = await authFetch(`/api/employee-assignments/${encodeURIComponent(id)}`, { method: 'DELETE' });
+                if (!res) return;
+                if (!res.ok) {
+                    const data = await res.json().catch(() => ({}));
+                    toast(data.error || 'Could not remove.', 'error');
+                    return;
+                }
+                await loadAssignments();
+            } catch { toast('Server error.', 'error'); }
         }
 
         async function loadClients() {
@@ -2958,7 +2339,7 @@
                     <div class="lead-photo-slot"></div>
                 </div>
                 <div class="lead-action">
-                    <button class="btn btn-primary btn-sm" data-quote-lead-id="${escHtml(lead.id)}">Send Quote</button>
+                    <button class="btn btn-primary btn-sm" data-accept-lead-id="${escHtml(lead.id)}">Accept Lead</button>
                 </div>
             `;
             if (lead.photo_url) {
@@ -2973,9 +2354,9 @@
                 card.querySelector('.lead-photo-slot').appendChild(img);
             }
             card.addEventListener('click', () => openLeadModal(lead.id));
-            card.querySelector('[data-quote-lead-id]').addEventListener('click', (event) => {
+            card.querySelector('[data-accept-lead-id]').addEventListener('click', (event) => {
                 event.stopPropagation();
-                startQuoteForLead(lead.id);
+                acceptLead(lead.id, card);
             });
             return card;
         }
@@ -3100,10 +2481,15 @@
                 photoSlot.appendChild(img);
             }
 
-            const btn = document.getElementById('lead-modal-quote-btn');
+            const btn = document.getElementById('lead-modal-accept-btn');
             btn.onclick = () => {
                 closeLeadModal();
-                startQuoteForLead(lead.id);
+                const card = document.querySelector(`[data-accept-lead-id="${lead.id}"]`)?.closest('.lead-card');
+                if (card) {
+                    acceptLead(lead.id, card);
+                } else {
+                    acceptLeadFromModal(lead.id);
+                }
             };
             document.getElementById('leadModal').style.display = 'flex';
         }
@@ -3112,165 +2498,23 @@
             document.getElementById('leadModal').style.display = 'none';
         }
 
-        function startQuoteForLead(leadId) {
-            const lead = (window.currentLeads || []).find(l => l.id === leadId);
-            if (!lead) return;
-
-            document.getElementById('quote-lead-id').value = lead.id;
-            document.getElementById('quote-project-summary').innerHTML = `
-                <div style="font-weight:700; color:var(--ink); margin-bottom:4px;">${escHtml(lead.job_title || lead.service)}</div>
-                <div>${escHtml(lead.name || 'Customer')} · ${escHtml(lead.service || 'Service')} · ZIP ${escHtml(lead.zip_code || 'N/A')}</div>
-                <div style="margin-top:8px;">${escHtml(lead.description || 'No description provided.')}</div>
-            `;
-            document.getElementById('quote-notes').value = '';
-
-            const validUntil = new Date();
-            validUntil.setDate(validUntil.getDate() + 14);
-            document.getElementById('quote-valid-until').value = validUntil.toISOString().slice(0, 10);
-
-            const lines = document.getElementById('quote-lines');
-            lines.innerHTML = '';
-            addQuoteLine('Labor', 1, '');
-            addQuoteLine('Materials', 1, '');
-            switchView('quotes');
-            updateQuoteTotal();
-        }
-
-        function resetQuoteBuilder() {
-            document.getElementById('quote-lead-id').value = '';
-            document.getElementById('quote-project-summary').textContent = 'Select a new lead and click Send Quote to prefill this builder.';
-            document.getElementById('quote-notes').value = '';
-            document.getElementById('quote-valid-until').value = '';
-            document.getElementById('quote-lines').innerHTML = '';
-            addQuoteLine();
-            updateQuoteTotal();
-        }
-
-        function addQuoteLine(description = '', quantity = 1, unitPrice = '') {
-            const row = document.createElement('div');
-            row.className = 'quote-line';
-            row.innerHTML = `
-                <div class="quote-field" style="margin:0;">
-                    <input type="text" class="quote-line-desc" placeholder="Line item" value="${escHtml(description)}">
-                </div>
-                <div class="quote-field" style="margin:0;">
-                    <input type="number" class="quote-line-qty" min="0.01" step="0.01" value="${escHtml(quantity)}">
-                </div>
-                <div class="quote-field" style="margin:0;">
-                    <input type="number" class="quote-line-price" min="0" step="0.01" placeholder="0.00" value="${escHtml(unitPrice)}">
-                </div>
-                <div class="quote-line-total">$0.00</div>
-                <button class="btn btn-ghost btn-sm" type="button" aria-label="Remove line item">×</button>
-            `;
-            row.querySelectorAll('input').forEach(input => input.addEventListener('input', updateQuoteTotal));
-            row.querySelector('button').addEventListener('click', () => {
-                if (document.querySelectorAll('.quote-line').length > 1) {
-                    row.remove();
-                    updateQuoteTotal();
-                }
-            });
-            document.getElementById('quote-lines').appendChild(row);
-            updateQuoteTotal();
-        }
-
-        function collectQuoteLines() {
-            return Array.from(document.querySelectorAll('.quote-line')).map(row => {
-                const description = row.querySelector('.quote-line-desc').value.trim();
-                const quantityRaw = row.querySelector('.quote-line-qty').value;
-                const priceRaw = row.querySelector('.quote-line-price').value;
-                if (!description && !priceRaw) return null;
-                return {
-                    description,
-                    quantity: Number(quantityRaw),
-                    unit_price: Number(priceRaw)
-                };
-            }).filter(Boolean);
-        }
-
-        function updateQuoteTotal() {
-            let total = 0;
-            document.querySelectorAll('.quote-line').forEach(row => {
-                const qty = Number(row.querySelector('.quote-line-qty').value) || 0;
-                const price = Number(row.querySelector('.quote-line-price').value) || 0;
-                const lineTotal = qty * price;
-                total += lineTotal;
-                row.querySelector('.quote-line-total').textContent = money(lineTotal);
-            });
-            document.getElementById('quote-total').textContent = money(total);
-        }
-
-        async function sendQuote() {
-            const leadId = document.getElementById('quote-lead-id').value;
-            if (!leadId) {
-                toast('Choose a lead before sending a quote.', 'error');
-                return;
-            }
-
-            const lineItems = collectQuoteLines();
-            const invalid = lineItems.length === 0 || lineItems.some(item => !item.description || !Number.isFinite(item.quantity) || item.quantity <= 0 || !Number.isFinite(item.unit_price) || item.unit_price < 0);
-            if (invalid) {
-                toast('Add at least one valid line item.', 'error');
-                return;
-            }
-
-            const btn = document.getElementById('quote-send-btn');
-            btn.disabled = true;
-            btn.textContent = 'Sending...';
+        // Fallback if the on-screen lead card isn't in the DOM (e.g. lead opened from a deep link).
+        async function acceptLeadFromModal(leadId) {
             try {
-                const res = await authFetch('/api/quotes', {
+                const res = await authFetch(`/api/leads/${encodeURIComponent(leadId)}/accept`, {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        lead_id: leadId,
-                        line_items: lineItems,
-                        notes: document.getElementById('quote-notes').value.trim(),
-                        valid_until: document.getElementById('quote-valid-until').value
-                    })
+                    headers: { 'Content-Type': 'application/json' }
                 });
                 if (!res) return;
                 if (!res.ok) {
                     const data = await res.json().catch(() => ({}));
-                    toast(data.error || 'Failed to send quote.', 'error');
+                    toast(data.error || 'Failed to accept lead.', 'error');
                     return;
                 }
-                toast('Quote sent to customer.', 'success');
-                resetQuoteBuilder();
+                toast('Lead accepted.', 'success');
                 loadLeads();
-                loadQuotes();
             } catch {
                 toast('Server error. Please try again.', 'error');
-            } finally {
-                btn.disabled = false;
-                btn.textContent = 'Send Quote';
-            }
-        }
-
-        async function loadQuotes() {
-            const wrap = document.getElementById('quotes-list');
-            if (!wrap) return;
-            try {
-                const res = await authFetch('/api/quotes');
-                if (!res) return;
-                if (!res.ok) throw new Error('API error');
-                const quotes = await res.json();
-                if (quotes.length === 0) {
-                    wrap.innerHTML = '<div class="placeholder" style="padding:24px 16px;"><div class="placeholder-title">No quotes sent yet</div><div class="placeholder-sub">Sent quotes will appear here.</div></div>';
-                    return;
-                }
-                wrap.innerHTML = quotes.map(q => `
-                    <div class="quote-list-item">
-                        <div style="display:flex; justify-content:space-between; gap:12px; align-items:flex-start;">
-                            <div>
-                                <div style="font-weight:700; color:var(--ink);">${escHtml(q.project_title || 'Untitled quote')}</div>
-                                <div style="font-size:0.8rem; color:var(--muted); margin-top:2px;">${escHtml(q.customer_name || 'Customer')} · ${shortDate(q.createdAt || q.created_at)}</div>
-                            </div>
-                            <span class="badge ${q.status === 'Accepted' ? 'badge-green' : 'badge-blue'}">${escHtml(q.status || 'Sent')}</span>
-                        </div>
-                        <div style="font-size:1.1rem; font-weight:700; color:var(--green); margin-top:10px;">${money(q.total)}</div>
-                    </div>
-                `).join('');
-            } catch {
-                wrap.innerHTML = '<div class="placeholder" style="padding:24px 16px;"><div class="placeholder-title">Could not load quotes</div></div>';
             }
         }
 
@@ -3290,10 +2534,19 @@
                     btn.disabled = false; btn.textContent = 'Accept Lead';
                     return;
                 }
+                const data = await res.json().catch(() => ({}));
                 cardEl.style.transition = 'opacity 0.2s, transform 0.2s';
                 cardEl.style.opacity = '0'; cardEl.style.transform = 'translateX(12px)';
                 setTimeout(() => cardEl.remove(), 200);
                 toast('Lead accepted! Added to your pipeline.', 'success');
+                if (data.magicLinkUrl) {
+                    // Email is stubbed for now — surface the homeowner's link so the
+                    // contractor can share it directly if email didn't reach them.
+                    setTimeout(() => {
+                        toast('Homeowner link ready — copy from console if email did not arrive.', '');
+                        console.log('Homeowner project link:', data.magicLinkUrl);
+                    }, 600);
+                }
                 loadJobs();
                 loadClients();
             } catch {
@@ -3302,341 +2555,7 @@
             }
         }
 
-        /* ══ MESSAGES ══ */
-        let msgConversations = [];
-        let activeMsgLeadId = null;
-
-        function initialsFromName(name) {
-            if (!name) return '?';
-            return String(name).split(/\s+/).filter(Boolean).map(s => s[0]).slice(0, 2).join('').toUpperCase() || '?';
-        }
-
-        function relativeTime(ts) {
-            const d = parseDate(ts);
-            if (!d) return '';
-            const diff = Date.now() - d.getTime();
-            const min = Math.round(diff / 60000);
-            if (min < 1) return 'just now';
-            if (min < 60) return `${min}m`;
-            const hr = Math.round(min / 60);
-            if (hr < 24) return `${hr}h`;
-            const day = Math.round(hr / 24);
-            if (day < 7) return `${day}d`;
-            return d.toLocaleDateString([], { month: 'short', day: 'numeric' });
-        }
-
-        async function loadConversations() {
-            try {
-                const res = await authFetch('/api/contractor/conversations');
-                if (!res) return;
-                if (!res.ok) throw new Error('API error');
-                msgConversations = await res.json();
-                renderConversationsList();
-                if (activeMsgLeadId && msgConversations.some(c => c.lead_id === activeMsgLeadId)) {
-                    loadMsgThread(activeMsgLeadId);
-                }
-            } catch {
-                toast('Failed to load conversations.', 'error');
-            }
-        }
-
-        function renderConversationsList() {
-            const wrap = document.getElementById('msg-job-selector');
-            const meta = document.getElementById('msg-sidebar-meta');
-            if (!wrap) return;
-            if (msgConversations.length === 0) {
-                if (meta) meta.textContent = 'No conversations yet';
-                wrap.innerHTML = `<div class="msg-conv-empty">
-                    <div class="msg-conv-empty-mark">·</div>
-                    <div>No conversations yet. Accept a lead or send a quote to start one.</div>
-                </div>`;
-                return;
-            }
-            const totalUnread = msgConversations.reduce((sum, c) => sum + (c.unread_count || 0), 0);
-            if (meta) meta.textContent = `${msgConversations.length} · ${totalUnread ? `${totalUnread} unread` : 'all read'}`;
-
-            wrap.innerHTML = msgConversations.map(c => {
-                const isActive = activeMsgLeadId === c.lead_id;
-                const initials = initialsFromName(c.customer_name);
-                const last = c.last_message;
-                const preview = last ? (last.sent_by_me ? `You: ${last.preview || ''}` : (last.preview || '')) : 'No messages yet';
-                const time = last?.createdAt ? relativeTime(last.createdAt) : '';
-                const unread = (c.unread_count || 0) > 0;
-                const tag = !c.is_active_job
-                    ? `<span class="msg-conv-tag">Quoting</span>`
-                    : '';
-                return `<button class="msg-conv-row ${isActive ? 'active' : ''}" data-msg-lead="${escHtml(c.lead_id)}">
-                    <div class="msg-conv-avatar">${escHtml(initials)}</div>
-                    <div class="msg-conv-body">
-                        <div class="msg-conv-row-top">
-                            <span class="msg-conv-name">${escHtml(c.customer_name || 'Customer')}</span>
-                            <span class="msg-conv-time">${escHtml(time)}</span>
-                        </div>
-                        <div class="msg-conv-row-mid">${escHtml(c.project_title || c.service || 'Project')}${tag}</div>
-                        <div class="msg-conv-preview ${unread ? 'unread' : ''} ${last?.is_system ? 'system' : ''}">${escHtml(preview).slice(0, 90)}${preview.length > 90 ? '…' : ''}</div>
-                    </div>
-                    ${unread ? '<span class="msg-conv-dot"></span>' : ''}
-                </button>`;
-            }).join('');
-
-            wrap.querySelectorAll('.msg-conv-row').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    activeMsgLeadId = btn.dataset.msgLead;
-                    renderConversationsList();
-                    loadMsgThread(activeMsgLeadId);
-                });
-            });
-        }
-
-        async function loadMsgThread(leadId) {
-            const wrap = document.getElementById('msg-thread-wrap');
-            wrap.innerHTML = `<div class="msg-thread-blank"><div class="msg-thread-blank-mark">·</div><div class="msg-thread-blank-title">Loading messages…</div></div>`;
-            try {
-                const [msgsRes, apptsRes] = await Promise.all([
-                    authFetch(`/api/messages/${leadId}`),
-                    authFetch(`/api/appointments?lead_id=${encodeURIComponent(leadId)}`)
-                ]);
-                if (!msgsRes || !msgsRes.ok) throw new Error('API error');
-                const msgs = await msgsRes.json();
-                const appts = (apptsRes && apptsRes.ok) ? await apptsRes.json() : [];
-                renderMsgThread(msgs, leadId, appts);
-            } catch {
-                wrap.innerHTML = `<div class="msg-thread-blank"><div class="msg-thread-blank-title">Couldn't load messages.</div></div>`;
-            }
-        }
-
-        function activeAppointment(appts) {
-            // Most recent proposed/confirmed wins, then declined as fallback.
-            const sorted = [...(appts || [])].sort((a, b) =>
-                (b.updatedAt?._seconds || 0) - (a.updatedAt?._seconds || 0));
-            return sorted.find(a => a.status === 'proposed' || a.status === 'confirmed') || sorted[0] || null;
-        }
-
-        function fmtApptDateLong(ts) {
-            const d = parseDate(ts);
-            if (!d) return '';
-            return d.toLocaleString('en-US', {
-                weekday: 'short', month: 'short', day: 'numeric',
-                hour: 'numeric', minute: '2-digit'
-            });
-        }
-
-        function apptSlots(appt) {
-            if (Array.isArray(appt.proposed_slots) && appt.proposed_slots.length) return appt.proposed_slots;
-            return appt.scheduled_at ? [{ scheduled_at: appt.scheduled_at, duration_minutes: appt.duration_minutes }] : [];
-        }
-
-        function renderApptBanner(appt) {
-            if (!appt) return '';
-            const proposedByMe = String(appt.proposed_by) === String(userId);
-            const slots = apptSlots(appt);
-            const isMulti = slots.length > 1;
-
-            if (appt.status === 'proposed') {
-                if (proposedByMe) {
-                    if (isMulti) {
-                        const slotList = slots.map(s => `
-                            <div class="thread-appt-slot">
-                                <span class="thread-appt-slot-when">${escHtml(fmtApptDateLong(s.scheduled_at))}</span>
-                            </div>`).join('');
-                        return `<div class="thread-appt-banner multi">
-                            <div style="display:flex;width:100%;align-items:flex-start;gap:16px;">
-                                <div class="thread-appt-info">
-                                    <div class="thread-appt-label">Awaiting customer pick · ${slots.length} times offered</div>
-                                    <div class="thread-appt-when" style="font-size:0.85rem;color:var(--muted);font-weight:500;font-family:var(--font-body);">They'll choose one of these.</div>
-                                </div>
-                                <button class="btn-ghost-sm" onclick="cancelAppointment('${appt.id}')">Withdraw</button>
-                            </div>
-                            <div class="thread-appt-slots">${slotList}</div>
-                        </div>`;
-                    }
-                    return `<div class="thread-appt-banner pending">
-                        <div class="thread-appt-info">
-                            <div class="thread-appt-label">Awaiting customer confirmation</div>
-                            <div class="thread-appt-when">${escHtml(fmtApptDateLong(slots[0].scheduled_at))}</div>
-                        </div>
-                        <button class="btn-ghost-sm" onclick="cancelAppointment('${appt.id}')">Withdraw</button>
-                    </div>`;
-                }
-                // I am the receiver (rare for contractor on multi-slot, but possible)
-                if (isMulti) {
-                    const slotList = slots.map((s, i) => `
-                        <div class="thread-appt-slot">
-                            <span class="thread-appt-slot-when">${escHtml(fmtApptDateLong(s.scheduled_at))}</span>
-                            <button class="btn-orange-sm" onclick="confirmAppointment('${appt.id}', ${i})">Pick this time</button>
-                        </div>`).join('');
-                    return `<div class="thread-appt-banner multi">
-                        <div style="display:flex;width:100%;align-items:flex-start;gap:16px;">
-                            <div class="thread-appt-info">
-                                <div class="thread-appt-label">Customer offered ${slots.length} times</div>
-                                <div class="thread-appt-when" style="font-size:0.85rem;color:var(--muted);font-weight:500;font-family:var(--font-body);">Pick the one that works.</div>
-                            </div>
-                            <button class="btn-ghost-sm" onclick="declineAppointment('${appt.id}')">None work</button>
-                        </div>
-                        <div class="thread-appt-slots">${slotList}</div>
-                    </div>`;
-                }
-                return `<div class="thread-appt-banner pending">
-                    <div class="thread-appt-info">
-                        <div class="thread-appt-label">Customer requested a site visit</div>
-                        <div class="thread-appt-when">${escHtml(fmtApptDateLong(slots[0].scheduled_at))}</div>
-                    </div>
-                    <div class="thread-appt-actions">
-                        <button class="btn-ghost-sm" onclick="declineAppointment('${appt.id}')">Decline</button>
-                        <button class="btn-orange-sm" onclick="confirmAppointment('${appt.id}')">Confirm</button>
-                    </div>
-                </div>`;
-            }
-            if (appt.status === 'confirmed') {
-                const chosenIdx = typeof appt.confirmed_slot_index === 'number' ? appt.confirmed_slot_index : 0;
-                if (isMulti) {
-                    const slotList = slots.map((s, i) => {
-                        const chosen = i === chosenIdx;
-                        return `<div class="thread-appt-slot ${chosen ? 'chosen' : 'dim'}">
-                            <span class="thread-appt-slot-when">${escHtml(fmtApptDateLong(s.scheduled_at))}</span>
-                            ${chosen ? '<svg class="thread-appt-slot-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
-                        </div>`;
-                    }).join('');
-                    return `<div class="thread-appt-banner multi">
-                        <div style="display:flex;width:100%;align-items:flex-start;gap:16px;">
-                            <div class="thread-appt-info">
-                                <div class="thread-appt-label" style="color:#166534;">Meeting confirmed</div>
-                                <div class="thread-appt-when" style="font-size:0.85rem;color:var(--muted);font-weight:500;font-family:var(--font-body);">They picked the option below.</div>
-                            </div>
-                            <button class="btn-ghost-sm" onclick="cancelAppointment('${appt.id}')">Cancel</button>
-                        </div>
-                        <div class="thread-appt-slots">${slotList}</div>
-                    </div>`;
-                }
-                return `<div class="thread-appt-banner confirmed">
-                    <div class="thread-appt-info">
-                        <div class="thread-appt-label">Site visit confirmed</div>
-                        <div class="thread-appt-when">${escHtml(fmtApptDateLong(appt.scheduled_at))}</div>
-                    </div>
-                    <button class="btn-ghost-sm" onclick="cancelAppointment('${appt.id}')">Cancel</button>
-                </div>`;
-            }
-            return '';
-        }
-
-        function renderMsgThread(msgs, leadId, appts) {
-            const wrap = document.getElementById('msg-thread-wrap');
-            const conv = msgConversations.find(c => c.lead_id === leadId);
-            const cname = conv?.customer_name || 'Customer';
-            const project = conv?.project_title || 'Project';
-            const initials = initialsFromName(cname);
-            const appt = activeAppointment(appts);
-            const banner = renderApptBanner(appt);
-
-            const bubbles = msgs.length ? msgs.map(m => {
-                if (m.is_system || m.sender_id === 'system') {
-                    return `<div class="msg-system">${escHtml(m.body)}</div>`;
-                }
-                const sent = String(m.sender_id) === String(userId);
-                const d = parseDate(m.createdAt);
-                const time = d ? d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}) : '';
-                return `<div class="msg-bubble ${sent?'sent':'recv'}">
-                    <div class="msg-text">${escHtml(m.body)}</div>
-                    <div class="msg-meta">${sent ? 'You' : escHtml(cname)} · ${time}</div>
-                </div>`;
-            }).join('') : `<div class="msg-thread-empty">No messages yet. Send a hello.</div>`;
-
-            wrap.innerHTML = `
-                <div class="msg-thread-header">
-                    <div class="msg-thread-avatar">${escHtml(initials)}</div>
-                    <div class="msg-thread-id">
-                        <div class="msg-thread-name">${escHtml(cname)}</div>
-                        <div class="msg-thread-sub">${escHtml(project)}</div>
-                    </div>
-                    <div class="thread-header-actions">
-                        <button class="btn-thread-action" onclick="openProposeApptModal('${escHtml(leadId)}')">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                            Schedule meeting
-                        </button>
-                    </div>
-                </div>
-                ${banner}
-                <div class="msg-list" id="msg-list-${leadId}">${bubbles}</div>
-                <div class="msg-compose" id="msg-compose">
-                    <input type="text" id="msg-input" placeholder="Type a message…" oninput="hideMsgNotice()" onkeydown="if(event.key==='Enter') sendMsg('${leadId}')">
-                    <button class="btn-send" onclick="sendMsg('${leadId}')">Send</button>
-                </div>
-                <div class="msg-notice" id="msg-notice" hidden>
-                    <svg class="msg-notice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                    <span id="msg-notice-text"></span>
-                </div>`;
-            const list = document.getElementById(`msg-list-${leadId}`);
-            if (list) list.scrollTop = list.scrollHeight;
-            const inp = document.getElementById('msg-input');
-            if (inp) inp.focus();
-        }
-
-        // Mirror of backend containsPhoneNumber(). Catches 7+ digit runs joined
-        // by common phone separators; leaves ZIPs, prices, and house numbers alone.
-        function containsPhoneNumber(text) {
-            const candidates = String(text || '').match(/[+\d][\d\s.()-]{6,}/g) || [];
-            for (const c of candidates) {
-                const digitCount = (c.match(/\d/g) || []).length;
-                if (digitCount >= 7) return true;
-            }
-            return false;
-        }
-
-        const PHONE_BLOCK_COPY = "Keep contact details on-platform until you've met. Sharing phone numbers here puts both sides at risk if something goes wrong.";
-
-        function showMsgNotice(text) {
-            const el = document.getElementById('msg-notice');
-            const txt = document.getElementById('msg-notice-text');
-            const compose = document.getElementById('msg-compose');
-            if (!el || !txt) return;
-            txt.textContent = text;
-            el.hidden = false;
-            if (compose) compose.classList.add('is-blocked');
-        }
-
-        function hideMsgNotice() {
-            const el = document.getElementById('msg-notice');
-            const compose = document.getElementById('msg-compose');
-            if (el) el.hidden = true;
-            if (compose) compose.classList.remove('is-blocked');
-        }
-
-        async function sendMsg(leadId) {
-            const input = document.getElementById('msg-input');
-            const body = input.value.trim();
-            if (!body) return;
-            if (containsPhoneNumber(body)) {
-                showMsgNotice(PHONE_BLOCK_COPY);
-                input.focus();
-                return;
-            }
-            try {
-                const res = await authFetch('/api/messages', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ lead_id: leadId, body })
-                });
-                if (res && res.ok) {
-                    input.value = '';
-                    hideMsgNotice();
-                    loadMsgThread(leadId);
-                    loadConversations();
-                } else if (res && res.status === 422) {
-                    const data = await res.json().catch(() => ({}));
-                    if (data.error === 'PHONE_BLOCKED') {
-                        showMsgNotice(data.message || PHONE_BLOCK_COPY);
-                        input.focus();
-                        return;
-                    }
-                    toast(data.message || data.error || 'Message not allowed.', 'error');
-                } else {
-                    const data = res ? await res.json().catch(() => ({})) : {};
-                    toast(data.error || 'Failed to send message.', 'error');
-                }
-            } catch {
-                toast('Server error.', 'error');
-            }
-        }
+        /* ══ removed: customer Messages view (moved to project-workspace.html) ══ */
 
         /* ══ APPOINTMENTS (contractor side) ══ */
         let pendingAppts = [];
@@ -3693,265 +2612,30 @@
             </div>`;
         }
 
-        async function confirmAppointment(apptId, slotIndex) {
-            const body = { status: 'confirmed' };
-            if (typeof slotIndex === 'number') body.slot_index = slotIndex;
+        async function patchAppointment(apptId, status) {
             try {
                 const res = await authFetch(`/api/appointments/${apptId}`, {
                     method: 'PATCH',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(body)
+                    body: JSON.stringify({ status })
                 });
                 if (res && res.ok) {
-                    toast('Site visit confirmed.', 'success');
+                    toast(status === 'confirmed' ? 'Site visit confirmed.' : 'Declined.', 'success');
                     await loadPendingAppts();
                     loadJobs();
-                    if (activeMsgLeadId) loadMsgThread(activeMsgLeadId);
                 } else {
                     const data = res ? await res.json().catch(() => ({})) : {};
-                    toast(data.error || 'Could not confirm.', 'error');
+                    toast(data.error || 'Could not update.', 'error');
                 }
             } catch { toast('Server error.', 'error'); }
         }
-
-        /* ══ PROPOSE MEETING (contractor → homeowner, 1-3 slots) ══ */
-        const PROPOSE_TIME_DEFAULTS = { Morning: '09:00', Afternoon: '13:00', Evening: '18:00' };
-        const PROPOSE_MAX_SLOTS = 3;
-        let proposeApptState = { leadId: null, slots: [], availability: null };
-
-        function openProposeApptModal(leadId) {
-            const conv = (msgConversations || []).find(c => c.lead_id === leadId);
-            const availability = conv?.availability || null;
-            proposeApptState = { leadId, slots: [], availability };
-
-            // Seed initial slot from earliest preferred day + time band, or tomorrow 9am.
-            const seed = inferSeedSlot(availability);
-            proposeApptState.slots.push(seed);
-            proposeApptState.slots.push(seed.replace(/T\d{2}/, (m) => {
-                // Offer a second slot one day later at the same time as a sensible default.
-                return m;
-            }));
-            // Second slot: same time, next day (or next preferred day)
-            const second = inferSecondSlot(availability, seed);
-            proposeApptState.slots[1] = second;
-
-            renderAvailabilityChips();
-            renderProposeSlots();
-            document.getElementById('appt-notes').value = '';
-            document.getElementById('apptModal').classList.add('is-open');
+        function confirmAppointment(apptId) { return patchAppointment(apptId, 'confirmed'); }
+        function declineAppointment(apptId) {
+            if (!confirm('Decline this site visit request?')) return;
+            return patchAppointment(apptId, 'declined');
         }
 
-        function closeProposeApptModal() {
-            document.getElementById('apptModal').classList.remove('is-open');
-        }
-
-        function inferSeedSlot(availability) {
-            const days = (availability && Array.isArray(availability.days) && availability.days.length) ? availability.days : null;
-            const times = (availability && Array.isArray(availability.times) && availability.times.length) ? availability.times : null;
-            let date;
-            if (days) {
-                const futureDays = days.map(k => new Date(k + 'T00:00:00')).filter(d => !isNaN(d.getTime()) && d.getTime() >= Date.now() - 24*3600*1000);
-                date = futureDays.length ? futureDays[0] : new Date(Date.now() + 24*3600*1000);
-            } else {
-                date = new Date(Date.now() + 24*3600*1000);
-            }
-            const time = (times && PROPOSE_TIME_DEFAULTS[times[0]]) || '09:00';
-            const iso = date.toISOString().slice(0,10);
-            return `${iso}T${time}`;
-        }
-
-        function inferSecondSlot(availability, firstIso) {
-            const days = (availability && Array.isArray(availability.days) && availability.days.length) ? availability.days : null;
-            const times = (availability && Array.isArray(availability.times) && availability.times.length) ? availability.times : null;
-            const firstDate = firstIso.slice(0,10);
-            if (days) {
-                const futureDays = days.map(k => new Date(k + 'T00:00:00')).filter(d => !isNaN(d.getTime()));
-                const sorted = futureDays.map(d => d.toISOString().slice(0,10)).filter(s => s !== firstDate);
-                if (sorted.length) {
-                    const time = (times && PROPOSE_TIME_DEFAULTS[times[0]]) || '09:00';
-                    return `${sorted[0]}T${time}`;
-                }
-            }
-            // Fallback: next day, same time as first
-            const d = new Date(firstIso);
-            d.setDate(d.getDate() + 1);
-            const time = firstIso.slice(11);
-            return `${d.toISOString().slice(0,10)}T${time}`;
-        }
-
-        function renderAvailabilityChips() {
-            const block = document.getElementById('appt-availability-block');
-            const row = document.getElementById('appt-availability-chips');
-            const a = proposeApptState.availability;
-            if (!a || (a.flexible !== true && !(a.days?.length) && !(a.times?.length))) {
-                block.style.display = 'none';
-                return;
-            }
-            block.style.display = '';
-            const chips = [];
-            if (a.flexible) {
-                chips.push(`<span class="appt-availability-chip">Flexible — any time works</span>`);
-            } else {
-                (a.days || []).forEach(k => {
-                    const d = new Date(k + 'T00:00:00');
-                    if (isNaN(d.getTime())) return;
-                    chips.push(`<span class="appt-availability-chip">${DOW_SHORT[d.getDay()]} ${d.getDate()}</span>`);
-                });
-                (a.times || []).forEach(t => {
-                    chips.push(`<span class="appt-availability-chip">${escHtml(t)}</span>`);
-                });
-            }
-            row.innerHTML = chips.join('');
-        }
-
-        function slotIsoIsPreferred(iso) {
-            const a = proposeApptState.availability;
-            if (!a || a.flexible) return !!(a && a.flexible);
-            const dayPart = iso.slice(0,10);
-            const days = a.days || [];
-            return days.includes(dayPart);
-        }
-
-        function renderProposeSlots() {
-            const wrap = document.getElementById('appt-slots-wrap');
-            const slots = proposeApptState.slots;
-            const showRemove = slots.length > 1;
-            wrap.innerHTML = slots.map((iso, i) => {
-                const preferred = slotIsoIsPreferred(iso);
-                return `
-                    <div class="appt-slot-row">
-                        <span class="appt-slot-num">${i + 1}</span>
-                        <input type="datetime-local"
-                               class="appt-slot-input${preferred ? ' is-preferred' : ''}"
-                               data-slot-index="${i}"
-                               value="${escHtml(iso)}"
-                               onchange="updateProposeSlot(${i}, this.value)">
-                        <button type="button" class="appt-slot-remove" ${showRemove ? '' : 'hidden'} aria-label="Remove this time" onclick="removeProposeSlot(${i})">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                        </button>
-                    </div>
-                `;
-            }).join('');
-            const addBtn = document.getElementById('appt-add-slot-btn');
-            if (addBtn) addBtn.hidden = slots.length >= PROPOSE_MAX_SLOTS;
-        }
-
-        // Update state and toggle the preferred highlight without re-rendering
-        // the input (which would interrupt typing in the date picker).
-        function updateProposeSlot(i, value) {
-            proposeApptState.slots[i] = value;
-            const input = document.querySelector(`#appt-slots-wrap .appt-slot-input[data-slot-index="${i}"]`);
-            if (!input) return;
-            input.classList.toggle('is-preferred', slotIsoIsPreferred(value));
-        }
-
-        function addProposeSlot() {
-            if (proposeApptState.slots.length >= PROPOSE_MAX_SLOTS) return;
-            const last = proposeApptState.slots[proposeApptState.slots.length - 1] || inferSeedSlot(proposeApptState.availability);
-            const next = inferSecondSlot(proposeApptState.availability, last);
-            proposeApptState.slots.push(next);
-            renderProposeSlots();
-        }
-
-        function removeProposeSlot(i) {
-            if (proposeApptState.slots.length <= 1) return;
-            proposeApptState.slots.splice(i, 1);
-            renderProposeSlots();
-        }
-
-        async function submitProposeAppt() {
-            const slots = proposeApptState.slots.filter(Boolean);
-            if (!slots.length) { toast('Pick at least one time.', 'error'); return; }
-            const seen = new Set();
-            const proposed = [];
-            for (const iso of slots) {
-                const when = new Date(iso);
-                if (isNaN(when.getTime())) { toast('One of the times is invalid.', 'error'); return; }
-                if (when.getTime() < Date.now()) { toast('All proposed times must be in the future.', 'error'); return; }
-                const key = when.toISOString();
-                if (seen.has(key)) { toast('Two slots have the same time. Pick distinct times.', 'error'); return; }
-                seen.add(key);
-                proposed.push({ scheduled_at: when.toISOString(), duration_minutes: 60 });
-            }
-            const notes = document.getElementById('appt-notes').value.trim();
-            const btn = document.getElementById('appt-submit-btn');
-            btn.disabled = true;
-            try {
-                const res = await authFetch('/api/appointments', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        lead_id: proposeApptState.leadId,
-                        proposed_slots: proposed,
-                        type: 'site_visit',
-                        notes: notes || undefined
-                    })
-                });
-                if (res && res.ok) {
-                    toast(proposed.length === 1 ? 'Meeting time proposed.' : `${proposed.length} times sent to customer.`, 'success');
-                    closeProposeApptModal();
-                    if (activeMsgLeadId) loadMsgThread(activeMsgLeadId);
-                    loadPendingAppts();
-                } else {
-                    const data = res ? await res.json().catch(() => ({})) : {};
-                    toast(data.error || 'Could not send proposal.', 'error');
-                }
-            } catch { toast('Server error.', 'error'); }
-            finally { btn.disabled = false; }
-        }
-
-        async function declineAppointment(apptId) {
-            if (!confirm('Decline this proposed time?')) return;
-            try {
-                const res = await authFetch(`/api/appointments/${apptId}`, {
-                    method: 'PATCH',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ status: 'declined' })
-                });
-                if (res && res.ok) {
-                    toast('Declined. The customer can propose another time.', 'success');
-                    await loadPendingAppts();
-                    if (activeMsgLeadId) loadMsgThread(activeMsgLeadId);
-                } else {
-                    const data = res ? await res.json().catch(() => ({})) : {};
-                    toast(data.error || 'Could not decline.', 'error');
-                }
-            } catch { toast('Server error.', 'error'); }
-        }
-
-        async function cancelAppointment(apptId) {
-            if (!confirm('Cancel this appointment?')) return;
-            try {
-                const res = await authFetch(`/api/appointments/${apptId}`, {
-                    method: 'PATCH',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ status: 'cancelled' })
-                });
-                if (res && res.ok) {
-                    toast('Cancelled.', 'success');
-                    await loadPendingAppts();
-                    loadJobs();
-                    if (activeMsgLeadId) loadMsgThread(activeMsgLeadId);
-                } else {
-                    const data = res ? await res.json().catch(() => ({})) : {};
-                    toast(data.error || 'Could not cancel.', 'error');
-                }
-            } catch { toast('Server error.', 'error'); }
-        }
-
-        function messageCustomerFromModal() {
-            const job = (window.currentJobs || []).find(j => j.id === window._activeModalJobId);
-            if (!job) { closeJobModal(); return; }
-            const leadId = job.lead_id;
-            if (!leadId) {
-                toast('This job is not linked to a customer conversation.', 'error');
-                return;
-            }
-            closeJobModal();
-            activeMsgLeadId = leadId;
-            switchView('Messages');
-            loadConversations();
-        }
+        /* ══ removed: PROPOSE MEETING modal (moved to project-workspace.html) ══ */
 
         /* ══ SCHEDULE ══ */
         function renderSchedule() {
@@ -4010,7 +2694,7 @@
                     const bg = isVisit ? '#fff' : (j.priority === 'Urgent' ? '#fef2f2' : (j.stage === 'Completed' ? '#f0fdf4' : '#eff6ff'));
                     const tag = isVisit ? `<span style="font-size:0.62rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--orange);">Site Visit · ${escHtml(visitTime)}</span>`
                                          : `<span style="font-size:0.7rem;color:${accent};font-weight:600;">${j.priority || 'Normal'}</span>`;
-                    cardsHtml += `<div style="background: ${bg}; border: 1px solid ${isVisit ? 'var(--orange)' : 'transparent'}; padding: 10px; border-radius: 6px; margin-bottom: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.05); cursor: pointer;" onclick="openJobModal('${j.id}')">
+                    cardsHtml += `<div style="background: ${bg}; border: 1px solid ${isVisit ? 'var(--orange)' : 'transparent'}; padding: 10px; border-radius: 6px; margin-bottom: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.05); cursor: pointer;" onclick="window.location.href='project-workspace.html?id=' + encodeURIComponent('${j.id}')">
                         ${tag}
                         <div style="font-size: 0.85rem; font-weight: 600; color: var(--ink); margin-top: 4px;">${escHtml(j.title)}</div>
                     </div>`;
@@ -4108,324 +2792,143 @@
             });
         }
 
-        /* ══ MESSAGES CSS (injected dynamically) ══ */
-        const msgStyle = document.createElement('style');
-        msgStyle.textContent = `
-            .msg-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
-            /* ── Messaging shell: sidebar + thread ── */
-            .msg-shell {
-                display: grid;
-                grid-template-columns: minmax(260px, 320px) 1fr;
-                gap: 16px;
-                background: #fff;
-                border: 1px solid var(--border);
-                border-radius: 14px;
-                overflow: hidden;
-                min-height: 520px;
-            }
-            @media (max-width: 720px) {
-                .msg-shell { grid-template-columns: 1fr; }
-            }
-            .msg-sidebar {
-                background: #fafaf7;
-                border-right: 1px solid var(--border-soft);
-                display: flex;
-                flex-direction: column;
-                overflow: hidden;
-            }
-            .msg-sidebar-header { padding: 18px 20px 14px; border-bottom: 1px solid var(--border-soft); }
-            .msg-sidebar-title {
-                font-family: var(--font-head); font-size: 1rem; font-weight: 600;
-                color: var(--ink);
-            }
-            .msg-sidebar-sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; letter-spacing: 0.3px; }
-
-            .msg-conv-list { display: flex; flex-direction: column; flex: 1; overflow-y: auto; }
-            .msg-conv-empty {
-                padding: 40px 24px; text-align: center; color: var(--muted);
-                font-size: 0.85rem; line-height: 1.5;
-            }
-            .msg-conv-empty-mark {
-                font-family: var(--font-head); font-size: 2rem; color: var(--border);
-                margin-bottom: 6px; line-height: 1;
-            }
-            .msg-conv-row {
-                position: relative;
-                display: flex; align-items: flex-start; gap: 12px;
-                padding: 14px 18px;
-                background: transparent;
-                border: none;
-                border-bottom: 1px solid var(--border-soft);
-                text-align: left;
-                cursor: pointer;
-                font-family: var(--font-body); color: var(--ink);
-                transition: background 220ms cubic-bezier(0.22, 1, 0.36, 1);
-            }
-            .msg-conv-row:hover { background: var(--cream); }
-            .msg-conv-row.active { background: var(--cream); box-shadow: inset 2px 0 0 var(--ink); }
-            .msg-conv-avatar {
-                flex-shrink: 0;
-                width: 40px; height: 40px; border-radius: 50%;
-                background: var(--cream); border: 1px solid var(--border);
-                display: flex; align-items: center; justify-content: center;
-                font-family: var(--font-head); font-weight: 700; font-size: 0.95rem;
-                color: var(--ink); letter-spacing: 0.5px;
-            }
-            .msg-conv-row.active .msg-conv-avatar { background: #fff; }
-            .msg-conv-body { flex: 1; min-width: 0; }
-            .msg-conv-row-top {
-                display: flex; align-items: baseline; justify-content: space-between;
-                gap: 8px;
-            }
-            .msg-conv-name {
-                font-weight: 600; font-size: 0.92rem;
-                white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-            }
-            .msg-conv-time { font-size: 0.7rem; color: var(--muted); flex-shrink: 0; }
-            .msg-conv-row-mid {
-                display: flex; align-items: center; gap: 8px;
-                font-size: 0.78rem; color: var(--muted); margin-top: 2px;
-                white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-            }
-            .msg-conv-tag {
-                display: inline-block;
-                background: var(--orange-tint); color: var(--orange);
-                padding: 1px 8px; border-radius: 100px;
-                font-size: 0.66rem; font-weight: 700;
-                letter-spacing: 0.6px; text-transform: uppercase;
-            }
-            .msg-conv-preview {
-                font-size: 0.82rem; color: var(--muted); margin-top: 4px;
-                white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-            }
-            .msg-conv-preview.unread { color: var(--ink); font-weight: 500; }
-            .msg-conv-preview.system { font-style: italic; color: var(--muted); }
-            .msg-conv-dot {
-                position: absolute; right: 16px; top: 18px;
-                width: 8px; height: 8px; border-radius: 50%;
-                background: var(--orange);
-            }
-
-            /* Thread area */
-            .msg-thread-area { display: flex; flex-direction: column; min-height: 520px; }
-            .msg-thread-blank {
-                flex: 1; display: flex; flex-direction: column;
-                align-items: center; justify-content: center;
-                padding: 60px 32px; text-align: center; color: var(--muted);
-            }
-            .msg-thread-blank-mark {
-                font-family: var(--font-head); font-size: 3rem;
-                color: var(--border); line-height: 1; margin-bottom: 12px;
-            }
-            .msg-thread-blank-title {
-                font-family: var(--font-head); font-size: 1.1rem;
-                font-weight: 600; color: var(--ink);
-            }
-            .msg-thread-blank-sub { font-size: 0.85rem; margin-top: 6px; }
-
-            .msg-thread-header {
-                display: flex; align-items: center; gap: 14px;
-                padding: 18px 22px;
-                border-bottom: 1px solid var(--border-soft);
-                background: #fff;
-            }
-            .msg-thread-avatar {
-                width: 44px; height: 44px; border-radius: 50%;
-                background: var(--cream); border: 1px solid var(--border);
-                display: flex; align-items: center; justify-content: center;
-                font-family: var(--font-head); font-weight: 700; font-size: 1rem;
-            }
-            .msg-thread-id { flex: 1; min-width: 0; }
-            .msg-thread-name {
-                font-family: var(--font-head); font-size: 1.05rem;
-                font-weight: 600;
-                white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-            }
-            .msg-thread-sub {
-                font-size: 0.78rem; color: var(--muted); margin-top: 2px;
-                white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-            }
-
-            /* Thread header actions */
-            .msg-thread-header { justify-content: flex-start; }
-            .thread-header-actions { display: flex; gap: 8px; }
-            .btn-thread-action {
-                display: inline-flex; align-items: center; gap: 6px;
-                padding: 8px 14px;
-                background: var(--orange-tint); color: var(--orange-dim);
-                border: 1px solid transparent;
-                border-radius: 8px;
-                font-family: var(--font-body);
-                font-size: 0.82rem; font-weight: 600;
-                cursor: pointer;
-                transition: background 0.15s, color 0.15s, border-color 0.15s;
-                min-height: 36px;
-            }
-            .btn-thread-action:hover {
-                background: var(--orange); color: #fff;
-            }
-            .btn-thread-action svg { width: 15px; height: 15px; }
-
-            /* Appointment banner above thread */
-            .thread-appt-banner {
-                display: flex; align-items: flex-start; gap: 16px;
-                padding: 14px 22px;
-                border-bottom: 1px solid var(--border-soft);
-                background: var(--cream);
-            }
-            .thread-appt-banner.confirmed { background: #F4F8F2; }
-            .thread-appt-banner.pending  { background: #FAF6EE; }
-            .thread-appt-banner.multi  { background: var(--orange-tint); flex-direction: column; }
-            .thread-appt-info { flex: 1; min-width: 0; }
-            .thread-appt-label {
-                font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;
-                text-transform: uppercase; color: var(--muted); margin-bottom: 2px;
-            }
-            .thread-appt-banner.confirmed .thread-appt-label { color: #166534; }
-            .thread-appt-banner.pending .thread-appt-label { color: #92400E; }
-            .thread-appt-when {
-                font-family: var(--font-head); font-weight: 600; font-size: 1rem;
-                color: var(--ink);
-            }
-            .thread-appt-when.dim { color: var(--muted); text-decoration: line-through; font-weight: 500; }
-            .thread-appt-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-            .thread-appt-slots {
-                display: flex; flex-direction: column; gap: 8px;
-                width: 100%; margin-top: 8px;
-            }
-            .thread-appt-slot {
-                display: flex; align-items: center; gap: 12px;
-                padding: 10px 14px;
-                background: #fff; border: 1px solid var(--border-soft);
-                border-radius: 8px;
-            }
-            .thread-appt-slot.chosen { border-color: var(--orange); background: #FFF8F2; }
-            .thread-appt-slot-when {
-                flex: 1;
-                font-family: var(--font-head); font-weight: 600; font-size: 0.95rem;
-                color: var(--ink);
-            }
-            .thread-appt-slot.dim .thread-appt-slot-when { color: var(--muted); text-decoration: line-through; font-weight: 500; }
-            .thread-appt-slot-check {
-                width: 18px; height: 18px; color: var(--orange);
-            }
-
-            .msg-list {
-                flex: 1;
-                padding: 20px 22px;
-                min-height: 220px;
-                overflow-y: auto;
-                display: flex; flex-direction: column; gap: 12px;
-                background: #fff;
-            }
-            .msg-thread-empty {
-                margin: auto; text-align: center;
-                color: var(--muted); font-size: 0.9rem;
-            }
-            .msg-bubble { max-width: 78%; }
-            .msg-bubble.sent { align-self: flex-end; }
-            .msg-bubble.recv { align-self: flex-start; }
-            .msg-text { padding: 10px 14px; border-radius: 12px; font-size: 0.875rem; line-height: 1.5; }
-            .msg-bubble.sent .msg-text { background: var(--orange); color: #fff; border-radius: 12px 12px 2px 12px; }
-            .msg-bubble.recv .msg-text { background: var(--bg); color: var(--ink); border-radius: 12px 12px 12px 2px; }
-            .msg-meta { font-size: 0.68rem; color: var(--muted); margin-top: 4px; }
-            .msg-bubble.sent .msg-meta { text-align: right; }
-            .msg-system {
-                align-self: center; max-width: 80%;
-                background: var(--cream); border-radius: 999px;
-                padding: 6px 14px; font-size: 0.72rem; color: var(--muted);
-                text-align: center; letter-spacing: 0.2px;
-            }
-
-            .msg-compose { display: flex; gap: 10px; padding: 14px 18px; border-top: 1px solid var(--border-soft); background: #fff; }
-            .msg-compose input { flex: 1; padding: 11px 14px; border: 1px solid var(--border); border-radius: 8px; font-family: var(--font-body); font-size: 0.875rem; background: var(--bg); outline: none; transition: background 0.18s, border-color 0.18s; }
-            .msg-compose input:focus { border-color: var(--orange); background: #fff; }
-            .msg-compose.is-blocked input { border-color: var(--orange); background: #FFF8F2; }
-            .btn-send { padding: 11px 20px; background: var(--orange); color: #fff; border: none; border-radius: 8px; font-family: var(--font-body); font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background 0.18s; }
-            .btn-send:hover { background: var(--orange-dim); }
-            .msg-notice {
-                padding: 10px 18px 14px 18px;
-                background: #fff;
-                border-top: 1px solid var(--border-soft);
-                color: #B23B0E;
-                font-size: 0.82rem;
-                line-height: 1.45;
-                display: flex;
-                align-items: flex-start;
-                gap: 8px;
-            }
-            .msg-notice[hidden] { display: none; }
-            .msg-notice-icon {
-                flex-shrink: 0;
-                width: 16px;
-                height: 16px;
-                margin-top: 2px;
-            }
-
-            /* Pending appointment banner on Active Jobs */
-            .pending-appts {
-                background: #fff; border: 1px solid var(--border);
-                border-radius: 14px; margin-bottom: 20px;
-                overflow: hidden;
-            }
-            .pending-appts-head {
-                padding: 14px 22px;
-                border-bottom: 1px solid var(--border-soft);
-                background: linear-gradient(180deg, #FAF6EE 0%, #fff 100%);
-            }
-            .pending-appts-label {
-                font-size: 0.7rem; font-weight: 700; letter-spacing: 1.2px;
-                text-transform: uppercase; color: var(--orange);
-            }
-            .pending-appt-card {
-                display: flex; align-items: center; gap: 18px;
-                padding: 18px 22px;
-                border-bottom: 1px solid var(--border-soft);
-            }
-            .pending-appt-card:last-child { border-bottom: none; }
-            .pending-appt-glyph {
-                width: 56px; height: 60px; border-radius: 10px;
-                background: var(--cream); border: 1px solid var(--border);
-                display: flex; flex-direction: column; align-items: center;
-                justify-content: center; flex-shrink: 0;
-            }
-            .pending-appt-glyph .month {
-                font-size: 0.6rem; font-weight: 700; letter-spacing: 1.2px;
-                text-transform: uppercase; color: var(--orange);
-            }
-            .pending-appt-glyph .day {
-                font-family: var(--font-head); font-size: 1.4rem;
-                font-weight: 700; color: var(--ink); line-height: 1; margin-top: 2px;
-            }
+        /* ══ PENDING APPOINTMENTS BANNER (pipeline view) ══ */
+        const apptBannerStyle = document.createElement("style");
+        apptBannerStyle.textContent = `
+            .pending-appts { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 16px; }
+            .pending-appts-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+            .pending-appts-label { font-weight: 700; color: var(--ink); font-size: 0.92rem; }
+            .pending-appt-card { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--border-soft); border-radius: 8px; margin-top: 8px; background: var(--bg); }
+            .pending-appt-glyph { width: 50px; height: 54px; border-radius: 8px; background: #fff; border: 1px solid var(--border-soft); display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; }
+            .pending-appt-glyph .month { font-size: 0.58rem; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--orange); }
+            .pending-appt-glyph .day   { font-family: var(--font-head); font-size: 1.35rem; font-weight: 700; color: var(--ink); line-height: 1; margin-top: 2px; }
             .pending-appt-body { flex: 1; min-width: 0; }
-            .pending-appt-headline {
-                font-family: var(--font-head); font-size: 1rem; font-weight: 600;
-                color: var(--ink);
-            }
-            .pending-appt-sub {
-                font-size: 0.82rem; color: var(--muted); margin-top: 4px;
-                white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-            }
-            .pending-appt-actions { display: flex; gap: 8px; flex-shrink: 0; }
-
-            /* Small action buttons used in banners */
-            .btn-ghost-sm {
-                padding: 8px 14px; background: transparent;
-                border: 1px solid var(--border); border-radius: 8px;
-                font-size: 0.78rem; font-family: var(--font-body); font-weight: 600;
-                cursor: pointer; color: var(--muted);
-                transition: color 0.18s, border-color 0.18s, background 0.18s;
-            }
-            .btn-ghost-sm:hover { color: var(--ink); border-color: var(--ink); background: #fff; }
-            .btn-orange-sm {
-                padding: 8px 14px; background: var(--orange); color: #fff;
-                border: 1px solid var(--orange); border-radius: 8px;
-                font-size: 0.78rem; font-family: var(--font-body); font-weight: 600;
-                cursor: pointer; transition: background 0.18s, border-color 0.18s;
-            }
+            .pending-appt-headline { font-weight: 600; color: var(--ink); font-size: 0.95rem; }
+            .pending-appt-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+            .pending-appt-actions { display: flex; gap: 6px; }
+            .btn-ghost-sm { padding: 7px 12px; background: transparent; border: 1px solid var(--border); border-radius: 7px; font-size: 0.78rem; font-weight: 600; cursor: pointer; color: var(--muted); transition: color 0.15s, border-color 0.15s; }
+            .btn-ghost-sm:hover { color: var(--ink); border-color: var(--ink); }
+            .btn-orange-sm { padding: 7px 12px; background: var(--orange); color: #fff; border: 1px solid var(--orange); border-radius: 7px; font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: background 0.18s, border-color 0.18s; }
             .btn-orange-sm:hover { background: var(--orange-dim); border-color: var(--orange-dim); }
         `;
-        document.head.appendChild(msgStyle);
+        document.head.appendChild(apptBannerStyle);
+
+        /* ══ NOTIFICATIONS POPUP ══ */
+        function toggleNotifPopup() {
+            const pop = document.getElementById('notif-popup');
+            const isOpening = pop.style.display === 'none' || !pop.style.display;
+            pop.style.display = isOpening ? 'block' : 'none';
+            document.getElementById('btn-notifications').setAttribute('aria-expanded', String(isOpening));
+            if (isOpening) loadNotifications();
+        }
+
+        function notifTimeLabel(ts) {
+            if (!ts) return '';
+            const diff = Date.now() - ts;
+            if (diff < 60_000) return 'just now';
+            const m = Math.round(diff / 60_000);
+            if (m < 60) return m + 'm ago';
+            const h = Math.round(m / 60);
+            if (h < 24) return h + 'h ago';
+            const d = Math.round(h / 24);
+            if (d < 7) return d + 'd ago';
+            return new Date(ts).toLocaleDateString();
+        }
+
+        function notifClickHandler(item) {
+            if (item.type === 'message') {
+                // Jump into the project workspace for this conversation.
+                window.location.href = 'project-workspace.html?id=' + encodeURIComponent(item.project_id || '') ;
+            } else if (item.type === 'lead') {
+                document.getElementById('notif-popup').style.display = 'none';
+                switchView('leads');
+            } else if (item.type === 'appointment') {
+                if (item.project_id) {
+                    window.location.href = 'project-workspace.html?id=' + encodeURIComponent(item.project_id);
+                } else {
+                    document.getElementById('notif-popup').style.display = 'none';
+                    switchView('pipeline');
+                }
+            }
+        }
+
+        // For message/appointment items we have lead_id but the workspace wants project_id (=job id).
+        // Resolve via the jobs cache when possible.
+        function resolveProjectIdForLead(leadId) {
+            const jobs = window.currentJobs || [];
+            const match = jobs.find(j => j.lead_id === leadId);
+            return match ? match.id : null;
+        }
+
+        async function loadNotifications() {
+            const listEl = document.getElementById('notif-list');
+            const badge  = document.getElementById('notif-badge');
+            const dot    = document.getElementById('notif-dot');
+            try {
+                const res = await authFetch('/api/contractor/notifications');
+                if (!res) return;
+                if (!res.ok) {
+                    listEl.innerHTML = `<div style="padding: 24px 16px; text-align: center; color: var(--muted); font-size: 0.85rem;">Could not load.</div>`;
+                    return;
+                }
+                const data = await res.json();
+                const count = data.unread_count || 0;
+                if (count > 0) {
+                    badge.textContent = count + ' New';
+                    badge.style.display = 'inline-block';
+                    dot.style.display = 'block';
+                } else {
+                    badge.style.display = 'none';
+                    dot.style.display = 'none';
+                }
+                if (!data.items || !data.items.length) {
+                    listEl.innerHTML = `<div style="padding: 28px 16px; text-align: center; color: var(--muted); font-size: 0.85rem;">You're all caught up.</div>`;
+                    return;
+                }
+                listEl.innerHTML = '';
+                data.items.forEach(item => {
+                    if (item.lead_id) item.project_id = resolveProjectIdForLead(item.lead_id);
+                    const el = document.createElement('div');
+                    el.style.cssText = 'padding: 12px 16px; border-bottom: 1px solid var(--border-soft); display: flex; gap: 12px; cursor: pointer;' + (item.unread ? ' background: #fffaf5;' : '');
+                    el.innerHTML = `
+                        <div style="width: 8px; height: 8px; border-radius: 50%; background: ${item.unread ? 'var(--orange)' : 'transparent'}; margin-top: 6px; flex-shrink: 0;"></div>
+                        <div style="min-width: 0; flex: 1;">
+                            <div style="font-size: 0.85rem; font-weight: 600; color: var(--ink);">${escHtml(item.title)}</div>
+                            <div style="font-size: 0.8rem; color: var(--muted); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${escHtml(item.sub || '')}</div>
+                            <div style="font-size: 0.7rem; color: ${item.unread ? 'var(--orange)' : 'var(--muted)'}; margin-top: 4px; font-weight: 500;">${escHtml(notifTimeLabel(item.ts))}</div>
+                        </div>
+                    `;
+                    el.addEventListener('click', () => notifClickHandler(item));
+                    listEl.appendChild(el);
+                });
+            } catch {
+                listEl.innerHTML = `<div style="padding: 24px 16px; text-align: center; color: var(--muted); font-size: 0.85rem;">Could not load.</div>`;
+            }
+        }
+
+        // Close popup on outside click.
+        document.addEventListener('click', (e) => {
+            const pop = document.getElementById('notif-popup');
+            const btn = document.getElementById('btn-notifications');
+            if (!pop || pop.style.display === 'none') return;
+            if (pop.contains(e.target) || btn.contains(e.target)) return;
+            pop.style.display = 'none';
+            btn.setAttribute('aria-expanded', 'false');
+        });
+
+        // Background poll to keep the badge fresh (every 60s).
+        setInterval(async () => {
+            try {
+                const res = await authFetch('/api/contractor/notifications');
+                if (!res || !res.ok) return;
+                const data = await res.json();
+                const count = data.unread_count || 0;
+                const badge = document.getElementById('notif-badge');
+                const dot   = document.getElementById('notif-dot');
+                if (count > 0) { badge.textContent = count + ' New'; badge.style.display = 'inline-block'; dot.style.display = 'block'; }
+                else { badge.style.display = 'none'; dot.style.display = 'none'; }
+            } catch { /* silent */ }
+        }, 60_000);
 
         /* ══ INIT ══ */
         loadClientsMap().then(() => {
@@ -4433,8 +2936,7 @@
             loadClients();
         });
         loadLeads();
-        loadConversations();
-        resetQuoteBuilder();
+        loadNotifications();
 
         setTimeout(() => {
             if (window.Chart) renderOverviewChart();

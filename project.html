@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UrbanFix — Opening your project</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --orange: #C85A2A;
+      --orange-light: #F6EAE2;
+      --ink: #141210;
+      --muted: #8C867D;
+      --bg: #F5F0E8;
+      --border: #E0D9CE;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      display: flex; align-items: center; justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      max-width: 460px;
+      width: 100%;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 24px 64px -32px rgba(17, 24, 39, 0.18);
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      font-size: 1.6rem;
+      margin: 0 0 8px;
+    }
+    p { color: var(--muted); font-size: 0.95rem; line-height: 1.55; margin: 0 0 18px; }
+    .spinner {
+      width: 32px; height: 32px;
+      border: 3px solid var(--orange-light);
+      border-top-color: var(--orange);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 20px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .error-icon { font-size: 2.4rem; margin-bottom: 12px; }
+    .btn {
+      display: inline-block;
+      background: var(--orange);
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+    }
+    .btn:hover { background: #A34821; }
+    .muted-link { display: inline-block; margin-top: 14px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <div class="spinner"></div>
+    <h1>Opening your project space</h1>
+    <p>Hang tight — verifying your link.</p>
+  </div>
+
+<script>
+  (async function() {
+    const card = document.getElementById('card');
+    const params = new URLSearchParams(window.location.search);
+    const token = params.get('token');
+
+    function showError(title, message, showLogin) {
+      card.innerHTML = `
+        <div class="error-icon">⚠️</div>
+        <h1>${title}</h1>
+        <p>${message}</p>
+        ${showLogin ? `<a class="btn" href="login.html">Sign in instead</a>` : ''}
+        <a class="muted-link" href="index.html">Back to UrbanFix</a>
+      `;
+    }
+
+    if (!token) {
+      showError('Link is missing', 'This page expects a project link from your email. If you signed up with a password, sign in below.', true);
+      return;
+    }
+
+    try {
+      const res = await fetch('/api/auth/magic-link', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        showError('Link no longer works', data.error || 'Ask your contractor to send a new link, or sign in with your password.', true);
+        return;
+      }
+      // Store auth like a normal login.
+      localStorage.setItem('urbanfix_userId', data.userId);
+      localStorage.setItem('urbanfix_role',   data.role);
+      localStorage.setItem('urbanfix_name',   data.name || 'Homeowner');
+      localStorage.setItem('urbanfix_token',  data.token);
+      window.location.replace('homeowner-dashboard.html');
+    } catch (err) {
+      showError('Could not reach UrbanFix', 'Check your internet connection and try the link again.', false);
+    }
+  })();
+</script>
+</body>
+</html>
