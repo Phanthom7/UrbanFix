@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service — UrbanFix LLC</title>
+    <meta name="description" content="UrbanFix LLC Terms of Service — the rules governing your use of our home services marketplace.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+    <style>
+        :root {
+            --orange: #C85A2A;
+            --orange-hover: #A34821;
+            --ink: #141210;
+            --cream: #F5F0E8;
+            --cream-dark: #EDE8DF;
+            --bg: #FAFAF8;
+            --border: #E0D9CE;
+            --muted: #8C867D;
+            --white: #ffffff;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'DM Sans', sans-serif;
+            --navbar-h: 72px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-body); background: var(--bg); color: var(--ink); line-height: 1.7; }
+
+        nav {
+            position: fixed; top: 0; left: 0; right: 0;
+            height: var(--navbar-h);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 40px;
+            background: rgba(250, 250, 248, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+        }
+        .logo { font-family: var(--font-heading); font-size: 2rem; font-weight: 700; color: var(--ink); text-decoration: none; }
+        .logo .r { color: var(--orange); font-style: italic; }
+        .nav-links { display: flex; align-items: center; gap: 28px; }
+        .nav-link { font-size: 0.95rem; font-weight: 500; color: var(--ink); text-decoration: none; }
+        .nav-link:hover { color: var(--orange); }
+        .nav-btn {
+            padding: 10px 22px; background: var(--orange); color: #fff;
+            border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.9rem;
+        }
+
+        .page-hero {
+            background: var(--cream);
+            border-bottom: 1px solid var(--border);
+            padding: 100px 40px 48px;
+            text-align: center;
+        }
+        .page-hero .label {
+            display: inline-block;
+            background: rgba(200, 90, 42, 0.1);
+            color: var(--orange);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+        }
+        .page-hero h1 {
+            font-family: var(--font-heading);
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 12px;
+        }
+        .page-hero .effective {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .content-wrap {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 56px 40px 80px;
+        }
+
+        .toc {
+            background: var(--cream);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px 28px;
+            margin-bottom: 48px;
+        }
+        .toc h3 {
+            font-family: var(--font-heading);
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+            color: var(--ink);
+        }
+        .toc ol {
+            padding-left: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .toc li a {
+            color: var(--orange);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        .toc li a:hover { text-decoration: underline; }
+
+        .section {
+            margin-bottom: 48px;
+            scroll-margin-top: 88px;
+        }
+        .section h2 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+        .section h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin: 24px 0 10px;
+        }
+        .section p {
+            color: #3a3632;
+            font-size: 0.95rem;
+            margin-bottom: 14px;
+        }
+        .section ul, .section ol {
+            padding-left: 22px;
+            margin-bottom: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .section li {
+            color: #3a3632;
+            font-size: 0.95rem;
+        }
+
+        .callout {
+            background: rgba(200, 90, 42, 0.07);
+            border-left: 3px solid var(--orange);
+            border-radius: 0 8px 8px 0;
+            padding: 14px 18px;
+            margin: 20px 0;
+            font-size: 0.9rem;
+            color: var(--ink);
+        }
+
+        .callout.warning {
+            background: rgba(239, 68, 68, 0.06);
+            border-left-color: #EF4444;
+        }
+
+        footer {
+            background: var(--ink);
+            color: #ccc;
+            padding: 32px 40px;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+        footer a { color: #aaa; text-decoration: none; }
+        footer a:hover { color: #fff; }
+        footer .footer-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 16px; flex-wrap: wrap; }
+
+        @media (max-width: 640px) {
+            nav { padding: 0 20px; }
+            .page-hero { padding: 88px 20px 36px; }
+            .page-hero h1 { font-size: 2rem; }
+            .content-wrap { padding: 36px 20px 60px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">Urban<span class="r">Fix</span></a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="login.html" class="nav-link">Sign In</a>
+            <a href="intake-funnel.html" class="nav-btn">Get a Quote</a>
+        </div>
+    </nav>
+
+    <div class="page-hero">
+        <div class="label">Legal</div>
+        <h1>Terms of Service</h1>
+        <p class="effective">Effective Date: June 2, 2026 &nbsp;·&nbsp; UrbanFix LLC, Spartanburg, SC</p>
+    </div>
+
+    <div class="content-wrap">
+
+        <div class="toc">
+            <h3>Contents</h3>
+            <ol>
+                <li><a href="#acceptance">Acceptance of Terms</a></li>
+                <li><a href="#marketplace">UrbanFix is a Marketplace</a></li>
+                <li><a href="#accounts">Accounts and Eligibility</a></li>
+                <li><a href="#homeowner-terms">Homeowner Terms</a></li>
+                <li><a href="#contractor-terms">Contractor Terms</a></li>
+                <li><a href="#payments">Payments and Fees</a></li>
+                <li><a href="#messaging">Messaging and Communication</a></li>
+                <li><a href="#prohibited">Prohibited Conduct</a></li>
+                <li><a href="#intellectual-property">Intellectual Property</a></li>
+                <li><a href="#disclaimers">Disclaimers</a></li>
+                <li><a href="#liability">Limitation of Liability</a></li>
+                <li><a href="#indemnification">Indemnification</a></li>
+                <li><a href="#termination">Termination</a></li>
+                <li><a href="#governing-law">Governing Law and Disputes</a></li>
+                <li><a href="#changes">Changes to These Terms</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+            </ol>
+        </div>
+
+        <div class="section" id="acceptance">
+            <h2>1. Acceptance of Terms</h2>
+            <p>These Terms of Service ("Terms") are a legally binding agreement between you and UrbanFix LLC ("UrbanFix," "we," "our," or "us"). By creating an account, submitting a service request, or otherwise using the UrbanFix platform at urbanfixsc.com, you agree to be bound by these Terms.</p>
+            <p>If you do not agree to these Terms, do not use our platform. If you are using UrbanFix on behalf of a business, you represent that you have authority to bind that business to these Terms.</p>
+        </div>
+
+        <div class="section" id="marketplace">
+            <h2>2. UrbanFix is a Marketplace</h2>
+            <div class="callout">UrbanFix is a technology platform that connects homeowners with independent contractors. We are not a home services company, and we do not employ or control the contractors who use our platform.</div>
+            <p>Contractors on UrbanFix are independent businesses or sole proprietors. They set their own prices, determine their own availability, and are solely responsible for the quality and safety of the services they perform.</p>
+            <p>UrbanFix makes reasonable efforts to screen contractors (including license and insurance verification), but we do not guarantee contractor performance, the quality of any work, or that a contractor holds current licensure for any specific task. Homeowners are encouraged to review contractor profiles, read any available reviews, and ask questions before accepting a quote.</p>
+        </div>
+
+        <div class="section" id="accounts">
+            <h2>3. Accounts and Eligibility</h2>
+            <p>To use UrbanFix you must:</p>
+            <ul>
+                <li>Be at least 18 years old</li>
+                <li>Be a legal resident of the United States</li>
+                <li>Provide accurate and complete registration information</li>
+                <li>Maintain the security of your account credentials and not share your password</li>
+            </ul>
+            <p>You are responsible for all activity that occurs under your account. If you believe your account has been compromised, contact us immediately at <a href="mailto:support@urbanfixsc.com">support@urbanfixsc.com</a>.</p>
+            <p>UrbanFix reserves the right to suspend or terminate accounts that contain false information, violate these Terms, or engage in fraudulent activity.</p>
+        </div>
+
+        <div class="section" id="homeowner-terms">
+            <h2>4. Homeowner Terms</h2>
+
+            <h3>Submitting a Service Request</h3>
+            <p>When you submit a service request, you are providing information to help contractors understand the scope of your job. You agree that the information you provide is accurate to the best of your knowledge. Providing false or misleading information may result in account suspension.</p>
+
+            <h3>Receiving and Accepting Quotes</h3>
+            <p>Contractors will review your request and may submit quotes for your consideration. Quotes are estimates based on the information you provided. Final pricing may vary if the actual scope of work differs materially from the original request. Any change in scope should be agreed upon in writing (via in-app messaging) before work begins.</p>
+
+            <h3>Confirming Job Completion</h3>
+            <p>Payment is held in escrow by Stripe until you confirm the job is complete. You agree to confirm completion promptly once the work has been satisfactorily finished. If you believe the work was not completed as agreed, you must raise a dispute through UrbanFix within 48 hours of the scheduled completion date (see Section 14).</p>
+
+            <h3>Cancellations</h3>
+            <p>If you need to cancel a scheduled job, please do so as early as possible through the platform. Cancellations within 24 hours of a scheduled appointment may result in a cancellation fee as set forth in the contractor's quote terms. Repeated no-shows may result in account suspension.</p>
+        </div>
+
+        <div class="section" id="contractor-terms">
+            <h2>5. Contractor Terms</h2>
+
+            <h3>Eligibility Requirements</h3>
+            <p>To offer services on UrbanFix as a contractor, you must:</p>
+            <ul>
+                <li>Be a legal business entity or sole proprietor operating lawfully in South Carolina (or the relevant state)</li>
+                <li>Hold all required licenses for the trade(s) you offer, as required by South Carolina law and applicable local ordinances</li>
+                <li>Carry general liability insurance of at least $1,000,000 per occurrence</li>
+                <li>Not have a history of substantiated fraud, abuse, or criminal convictions related to the services you offer</li>
+            </ul>
+            <p>By registering as a contractor, you represent and warrant that you meet these requirements. You agree to promptly notify UrbanFix if your licensure or insurance lapses. UrbanFix reserves the right to suspend your account pending re-verification.</p>
+
+            <h3>Quoting and Performing Work</h3>
+            <p>You agree to provide accurate, good-faith quotes based on the homeowner's description. You are responsible for clarifying scope before beginning work. Once a quote is accepted by a homeowner and you begin work, you are contractually obligated to the homeowner under the terms of that quote.</p>
+
+            <h3>Quality and Conduct Standards</h3>
+            <p>You agree to:</p>
+            <ul>
+                <li>Perform all work in a professional and workmanlike manner, consistent with industry standards</li>
+                <li>Communicate promptly and respectfully with homeowners through the UrbanFix platform</li>
+                <li>Arrive for scheduled appointments on time or provide advance notice of delays</li>
+                <li>Not solicit homeowners to pay outside of the UrbanFix platform for jobs initiated through our platform (see Section 8)</li>
+            </ul>
+
+            <h3>Background and Verification</h3>
+            <p>UrbanFix may conduct, or require you to consent to, background checks as a condition of platform access. You authorize UrbanFix to verify your license status, insurance coverage, and other credentials with relevant state agencies and third-party verification services.</p>
+        </div>
+
+        <div class="section" id="payments">
+            <h2>6. Payments and Fees</h2>
+
+            <h3>How Payments Work</h3>
+            <p>All payments are processed through <strong>Stripe</strong>. When a homeowner accepts a quote and authorizes payment, funds are held in escrow by Stripe until the homeowner confirms job completion. UrbanFix does not hold funds directly.</p>
+
+            <h3>UrbanFix Service Fee</h3>
+            <p>UrbanFix charges contractors a service fee on each completed job. The current fee is <strong>10–15% of the total job value</strong> (the exact rate is displayed in your contractor dashboard and may be adjusted with 30 days' notice). This fee is automatically deducted from the payment disbursed to you upon job completion.</p>
+
+            <h3>Homeowner Payments</h3>
+            <p>Homeowners are charged the amount agreed to in the accepted quote. Payment is authorized at the time the quote is accepted and released to the contractor upon job completion confirmation. Homeowners are not charged additional platform fees.</p>
+
+            <h3>Refunds and Disputes</h3>
+            <p>Refunds may be issued in the following circumstances:</p>
+            <ul>
+                <li>The contractor cancels or fails to perform the job</li>
+                <li>A dispute is resolved in the homeowner's favor (see Section 14)</li>
+                <li>UrbanFix determines, in its sole discretion, that a refund is warranted</li>
+            </ul>
+            <p>Refunds for work already completed are handled through the dispute process and are not guaranteed.</p>
+
+            <h3>Taxes</h3>
+            <p>Contractors are solely responsible for all applicable taxes on their earnings, including self-employment taxes and state income taxes. UrbanFix will issue a Form 1099-NEC to contractors earning $600 or more in a calendar year, as required by law.</p>
+        </div>
+
+        <div class="section" id="messaging">
+            <h2>7. Messaging and Communication</h2>
+            <p>UrbanFix provides an in-platform messaging system for homeowners and contractors to communicate about jobs. All platform messages are subject to these Terms.</p>
+            <p>You agree not to use the messaging system to:</p>
+            <ul>
+                <li>Solicit or accept payment outside of the UrbanFix platform</li>
+                <li>Share personally identifiable contact information (such as personal email or phone number) before a quote has been formally accepted</li>
+                <li>Harass, threaten, or engage in discriminatory communication</li>
+                <li>Send spam or unsolicited commercial messages</li>
+            </ul>
+            <p>UrbanFix may review messages to resolve disputes, enforce these Terms, and ensure platform safety. We do not read messages for advertising purposes.</p>
+        </div>
+
+        <div class="section" id="prohibited">
+            <h2>8. Prohibited Conduct</h2>
+            <p>You agree not to:</p>
+            <ul>
+                <li><strong>Circumvent the platform:</strong> Solicit or accept payment for jobs first initiated through UrbanFix outside of our payment system ("side-dealing"). This applies to the duration of any job and for 12 months after the last UrbanFix job between the same parties.</li>
+                <li><strong>Misrepresent credentials:</strong> Claim licenses, insurance, or qualifications you do not hold</li>
+                <li><strong>Submit false reviews:</strong> Post or solicit fake reviews or ratings</li>
+                <li><strong>Abuse the platform:</strong> Create multiple accounts, use bots or scrapers, or otherwise interfere with platform operations</li>
+                <li><strong>Harass users:</strong> Engage in threatening, abusive, or discriminatory conduct toward other users or UrbanFix staff</li>
+                <li><strong>Violate the law:</strong> Use UrbanFix for any unlawful purpose</li>
+            </ul>
+            <p>Violation of these prohibitions may result in immediate account termination and, where appropriate, referral to law enforcement.</p>
+        </div>
+
+        <div class="section" id="intellectual-property">
+            <h2>9. Intellectual Property</h2>
+            <p>The UrbanFix name, logo, website design, and all content on the platform (excluding user-generated content) are the intellectual property of UrbanFix LLC and are protected by applicable copyright, trademark, and other laws.</p>
+            <p>You are granted a limited, non-exclusive, non-transferable license to use the platform for its intended purpose. You may not copy, reproduce, modify, or distribute any part of our platform without our prior written consent.</p>
+            <p>By submitting reviews, descriptions, or other content to the platform, you grant UrbanFix a perpetual, royalty-free, worldwide license to use, display, and distribute that content in connection with operating and promoting the platform.</p>
+        </div>
+
+        <div class="section" id="disclaimers">
+            <h2>10. Disclaimers</h2>
+            <div class="callout warning">THE URBANFIX PLATFORM IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED.</div>
+            <p>UrbanFix does not warrant that:</p>
+            <ul>
+                <li>The platform will be uninterrupted, error-free, or secure at all times</li>
+                <li>Any contractor is licensed, insured, or qualified for any specific task</li>
+                <li>Any work performed by a contractor will meet your expectations or comply with applicable codes</li>
+                <li>Quotes provided by contractors are final or binding prior to formal acceptance</li>
+            </ul>
+            <p>To the maximum extent permitted by applicable law, UrbanFix expressly disclaims all warranties, including implied warranties of merchantability, fitness for a particular purpose, and non-infringement.</p>
+        </div>
+
+        <div class="section" id="liability">
+            <h2>11. Limitation of Liability</h2>
+            <p>TO THE MAXIMUM EXTENT PERMITTED BY LAW, URBANFIX LLC, ITS OFFICERS, EMPLOYEES, AND AGENTS SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES ARISING FROM YOUR USE OF THE PLATFORM OR ANY SERVICES PERFORMED BY CONTRACTORS.</p>
+            <p>IN NO EVENT SHALL URBANFIX'S TOTAL LIABILITY TO YOU FOR ANY CLAIMS ARISING FROM THESE TERMS OR YOUR USE OF THE PLATFORM EXCEED THE GREATER OF (A) THE TOTAL FEES PAID BY YOU TO URBANFIX IN THE SIX MONTHS PRECEDING THE CLAIM, OR (B) ONE HUNDRED DOLLARS ($100).</p>
+            <p>Some jurisdictions do not allow the exclusion of certain warranties or the limitation of liability for certain damages, so the above limitations may not apply to you in full.</p>
+        </div>
+
+        <div class="section" id="indemnification">
+            <h2>12. Indemnification</h2>
+            <p>You agree to indemnify, defend, and hold harmless UrbanFix LLC and its officers, employees, and agents from and against any claims, liabilities, damages, judgments, awards, losses, costs, and expenses (including reasonable attorneys' fees) arising out of or relating to:</p>
+            <ul>
+                <li>Your violation of these Terms</li>
+                <li>Your use of the platform in a manner not authorized by these Terms</li>
+                <li>Any services performed by you as a contractor, including property damage or personal injury</li>
+                <li>Any false or misleading information you provided in connection with your account</li>
+            </ul>
+        </div>
+
+        <div class="section" id="termination">
+            <h2>13. Termination</h2>
+            <p>You may close your account at any time by contacting us at <a href="mailto:support@urbanfixsc.com">support@urbanfixsc.com</a>. Upon account closure, your profile will be deactivated and you will no longer be able to access the platform.</p>
+            <p>UrbanFix reserves the right to suspend or permanently terminate your account, without notice, if we determine that you have violated these Terms, engaged in fraudulent activity, or posed a risk to users or the platform. Contractors suspended for cause forfeit any pending jobs not yet completed.</p>
+            <p>Sections 9 (Intellectual Property), 10 (Disclaimers), 11 (Limitation of Liability), 12 (Indemnification), and 14 (Governing Law) survive termination of these Terms.</p>
+        </div>
+
+        <div class="section" id="governing-law">
+            <h2>14. Governing Law and Disputes</h2>
+
+            <h3>Governing Law</h3>
+            <p>These Terms are governed by the laws of the State of South Carolina, without regard to its conflict of law principles.</p>
+
+            <h3>Dispute Resolution Between Users</h3>
+            <p>Disputes between homeowners and contractors regarding job quality or payment should first be submitted to UrbanFix's support team at <a href="mailto:support@urbanfixsc.com">support@urbanfixsc.com</a>. UrbanFix will attempt to facilitate a resolution in good faith, but is not obligated to resolve disputes between users and is not liable for the outcome.</p>
+
+            <h3>Disputes with UrbanFix</h3>
+            <p>Any dispute between you and UrbanFix LLC that cannot be resolved informally shall be subject to binding arbitration administered by a mutually agreed arbitration provider, conducted in Spartanburg County, South Carolina. The arbitrator's decision shall be final and binding. Class action lawsuits and class-wide arbitration are not permitted.</p>
+            <p><strong>Exception:</strong> Either party may seek injunctive or other equitable relief in a court of competent jurisdiction in Spartanburg County, South Carolina to prevent irreparable harm.</p>
+        </div>
+
+        <div class="section" id="changes">
+            <h2>15. Changes to These Terms</h2>
+            <p>We may update these Terms from time to time to reflect changes in our business, applicable law, or platform features. When we make material changes, we will update the "Effective Date" at the top of this page and notify registered users by email at least 14 days before the changes take effect.</p>
+            <p>Your continued use of UrbanFix after the effective date of updated Terms constitutes your acceptance of those changes. If you do not agree to the updated Terms, you must stop using the platform before the effective date.</p>
+        </div>
+
+        <div class="section" id="contact">
+            <h2>16. Contact Us</h2>
+            <p>Questions about these Terms? Reach out:</p>
+            <ul>
+                <li><strong>Email:</strong> <a href="mailto:support@urbanfixsc.com">support@urbanfixsc.com</a></li>
+                <li><strong>Mail:</strong> UrbanFix LLC, Spartanburg, SC</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <footer>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="tos.html">Terms of Service</a>
+            <a href="mailto:support@urbanfixsc.com">Contact</a>
+        </div>
+        <p style="font-size:0.8rem;">© 2026 UrbanFix LLC. Spartanburg, SC · All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

@@ -568,7 +568,7 @@
     ];
 
     /* ---------- Helpers ---------- */
-    const TODAY = new Date(2026, 4, 20); // May 20, 2026
+    const TODAY = new Date();
     const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 
     function buildDays() {
@@ -881,6 +881,7 @@
               urgency:       lead.urgency    || null,
               property_type: lead.propertyType || null,
               zip_code:      zip,
+              availability:  lead.availability || null,
             }),
           });
           const data = await res.json();
