@@ -11,7 +11,7 @@ const Busboy = require('busboy');
 const rateLimit = require('express-rate-limit');
 
 const jwt = require('jsonwebtoken');
-const { sendMagicLink, buildMagicLinkUrl } = require('./lib/email');
+const { sendMagicLink, buildMagicLinkUrl, sendPasswordReset, buildPasswordResetUrl } = require('./lib/email');
 
 // ── Firebase Init ─────────────────────────────────────────────────────────────
 const parseFirebaseServiceAccount = (raw) => {
@@ -300,6 +300,7 @@ app.post('/api/auth/forgot-password', authLimiter, async (req, res) => {
         const snap = await db.collection('users').where('email', '==', normalizedEmail).get();
         if (!snap.empty) {
             const userDoc = snap.docs[0];
+            const user = userDoc.data();
             const token = crypto.randomBytes(32).toString('hex');
             const expiresAt = Date.now() + 3600000;
             await db.collection('password_resets').add({
@@ -308,8 +309,11 @@ app.post('/api/auth/forgot-password', authLimiter, async (req, res) => {
                 userId: userDoc.id,
                 expiresAt
             });
-            const baseUrl = process.env.FRONTEND_URL || 'http://localhost:3000';
-            console.log(`PASSWORD RESET LINK: ${baseUrl}/reset-password?token=${token}`);
+            const resetUrl = buildPasswordResetUrl(token);
+            const result = await sendPasswordReset({ to: normalizedEmail, name: user.name, resetUrl, token });
+            if (!result.ok) {
+                console.error('Password reset email failed:', result);
+            }
         }
         res.json({ message: 'If that email exists, a reset link has been sent.' });
     } catch (err) {
