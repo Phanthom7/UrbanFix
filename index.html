@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+    <link rel="stylesheet" href="animations.css">
     <style>
         :root {
             --orange: #C85A2A;
@@ -281,6 +282,13 @@
         }
         .toast.show { opacity: 1; transform: translateY(0); }
 
+        /* Scroll-reveal: prep elements as invisible; observer adds .uf-animate-in */
+        .uf-reveal { opacity: 0; }
+        .uf-reveal.uf-animate-in { opacity: 1; }
+
+        /* Hero trade-pick gets its own JS-driven stagger; pre-hide so the animation has somewhere to come from */
+        .trade-picker .trade-pick { opacity: 0; }
+
         /* Responsive */
         @media (max-width: 1024px) {
             .hero-content { grid-template-columns: 1fr; gap: 40px; }
@@ -348,38 +356,38 @@
     <section id="services" class="section services" style="scroll-margin-top: 72px;">
         <div class="container">
             <div class="section-label">What we cover</div>
-            <h2 class="section-title">Every trade, one platform.</h2>
+            <h2 class="section-title uf-reveal">Every trade, one platform.</h2>
             <p class="section-sub">Whether it's an emergency fix or a long-planned renovation, we've got pros ready.</p>
             <div class="services-grid">
-                <a class="service-card" href="intake-funnel.html?trade=Plumbing">
+                <a class="service-card uf-reveal" href="intake-funnel.html?trade=Plumbing">
                     <div class="service-icon"><i class="ti ti-droplet"></i></div>
                     <div class="service-name">Plumbing</div>
                 </a>
-                <a class="service-card" href="intake-funnel.html?trade=Electrical">
+                <a class="service-card uf-reveal" href="intake-funnel.html?trade=Electrical">
                     <div class="service-icon"><i class="ti ti-bolt"></i></div>
                     <div class="service-name">Electrical</div>
                 </a>
-                <a class="service-card" href="intake-funnel.html?trade=HVAC">
+                <a class="service-card uf-reveal" href="intake-funnel.html?trade=HVAC">
                     <div class="service-icon"><i class="ti ti-wind"></i></div>
                     <div class="service-name">HVAC</div>
                 </a>
-                <a class="service-card" href="intake-funnel.html?trade=Carpentry">
+                <a class="service-card uf-reveal" href="intake-funnel.html?trade=Carpentry">
                     <div class="service-icon"><i class="ti ti-hammer"></i></div>
                     <div class="service-name">Carpentry</div>
                 </a>
-                <a class="service-card" href="intake-funnel.html?trade=Painting">
+                <a class="service-card uf-reveal" href="intake-funnel.html?trade=Painting">
                     <div class="service-icon"><i class="ti ti-brush"></i></div>
                     <div class="service-name">Painting</div>
                 </a>
-                <a class="service-card" href="intake-funnel.html?trade=Landscaping">
+                <a class="service-card uf-reveal" href="intake-funnel.html?trade=Landscaping">
                     <div class="service-icon"><i class="ti ti-plant"></i></div>
                     <div class="service-name">Landscaping</div>
                 </a>
-                <a class="service-card" href="intake-funnel.html?trade=Cleaning">
+                <a class="service-card uf-reveal" href="intake-funnel.html?trade=Cleaning">
                     <div class="service-icon"><i class="ti ti-sparkles"></i></div>
                     <div class="service-name">Cleaning</div>
                 </a>
-                <a class="service-card" href="intake-funnel.html?trade=General">
+                <a class="service-card uf-reveal" href="intake-funnel.html?trade=General">
                     <div class="service-icon"><i class="ti ti-tool"></i></div>
                     <div class="service-name">General</div>
                 </a>
@@ -391,19 +399,19 @@
     <section id="how" class="section how" style="scroll-margin-top: 72px;">
         <div class="container">
             <div class="section-label">Simple process</div>
-            <h2 class="section-title">From request to fix in three steps.</h2>
+            <h2 class="section-title uf-reveal">From request to fix in three steps.</h2>
             <div class="steps">
-                <div class="step">
+                <div class="step uf-reveal">
                     <div class="step-num">1</div>
                     <h3>Describe the job</h3>
                     <p>Tell us what needs fixing — the more detail you give, the more accurate your quotes will be. Takes about 2 minutes.</p>
                 </div>
-                <div class="step">
+                <div class="step uf-reveal">
                     <div class="step-num">2</div>
                     <h3>Get matched</h3>
                     <p>We connect your request to vetted local contractors who specialize in exactly what you need. No cold calls, no spam.</p>
                 </div>
-                <div class="step">
+                <div class="step uf-reveal">
                     <div class="step-num">3</div>
                     <h3>Pick your pro</h3>
                     <p>Review quotes, read ratings, and choose the contractor you're most comfortable with. You're in control the whole time.</p>
@@ -416,7 +424,7 @@
     <!-- CTA -->
     <section class="section cta-banner">
         <div class="container">
-            <div class="cta-inner">
+            <div class="cta-inner uf-reveal">
                 <div class="cta-text">
                     <h2>Ready to get it done?</h2>
                     <p>Free quotes. No account needed. Just describe what you need.</p>
@@ -441,6 +449,42 @@
             <p style="font-size:0.8rem;">© 2026 UrbanFix LLC. Spartanburg, SC · All rights reserved. &nbsp;·&nbsp; <a href="privacy.html" style="color:inherit;">Privacy Policy</a> &nbsp;·&nbsp; <a href="tos.html" style="color:inherit;">Terms of Service</a></p>
         </div>
     </footer>
+
+    <script>
+      // ── Scroll-reveal: as elements scroll into view, add uf-animate-in
+      (function () {
+        const targets = document.querySelectorAll('.uf-reveal');
+        if (!('IntersectionObserver' in window) || !targets.length) {
+          // Fallback: just reveal everything
+          targets.forEach(el => el.classList.add('uf-animate-in'));
+          return;
+        }
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            // Stagger siblings within the same parent for a nicer cascade
+            const el = entry.target;
+            const siblings = Array.from(el.parentElement ? el.parentElement.children : [])
+              .filter(n => n.classList && n.classList.contains('uf-reveal'));
+            const idx = siblings.indexOf(el);
+            if (idx > 0 && idx <= 5) {
+              el.classList.add('uf-animate-in-delay-' + idx);
+            }
+            el.classList.add('uf-animate-in');
+            io.unobserve(el);
+          });
+        }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
+        targets.forEach(el => io.observe(el));
+      })();
+
+      // ── Hero trade-pick stagger on initial load
+      (function () {
+        const cards = document.querySelectorAll('.trade-picker .trade-pick');
+        cards.forEach((card, i) => {
+          card.style.animation = `uf-fadeUp 0.38s cubic-bezier(0.22,1,0.36,1) ${0.12 + i * 0.06}s both`;
+        });
+      })();
+    </script>
 
 </body>
 </html>

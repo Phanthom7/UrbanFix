@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
   <title>UrbanFix — Get a Contractor</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
+  <link rel="stylesheet" href="animations.css" />
   <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
@@ -172,7 +173,209 @@
 
     .section { margin-bottom: 18px; }
 
-    /* Day grid */
+    /* ── Availability Calendar Picker ── */
+    .avail-picker {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      user-select: none;
+    }
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .cal-month-label {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+    }
+    .cal-nav {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+      color: var(--text);
+      transition: background 0.15s, border-color 0.15s;
+      font-size: 14px;
+      min-width: 44px;
+      min-height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cal-nav:hover:not(:disabled) {
+      background: #F5F7FB;
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+    .cal-nav:disabled { opacity: 0.3; cursor: not-allowed; }
+    .cal-dow-row {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      margin-bottom: 4px;
+    }
+    .cal-dow {
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      padding: 4px 0;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+      animation: slideInRight 0.22s ease-out;
+    }
+    .cal-cell {
+      position: relative;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border: 1.5px solid transparent;
+      background: none;
+      cursor: pointer;
+      transition: background 0.14s, border-color 0.14s, transform 0.14s;
+      color: var(--text);
+      min-height: 40px;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .cal-cell:hover:not(.cal-past):not(.cal-blank):not(:disabled) {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+      transform: scale(1.08);
+    }
+    .cal-cell:active:not(.cal-past):not(:disabled) { transform: scale(0.94); }
+    .cal-cell.cal-past { color: #C5CBD8; cursor: not-allowed; }
+    .cal-cell.cal-blank { cursor: default; }
+    .cal-cell.cal-today { font-weight: 700; border-color: #C5CBD8; }
+    .cal-cell.cal-today::after {
+      content: '';
+      position: absolute;
+      bottom: 5px;
+      left: 50%; transform: translateX(-50%);
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: var(--brand);
+    }
+    .cal-cell.cal-selected {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+      font-weight: 700;
+      animation: uf-pop 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .cal-cell.cal-selected:hover { background: var(--brand-hover); }
+    .cal-cell.cal-selected.cal-today::after { background: #fff; }
+    .cal-check {
+      position: absolute;
+      top: 2px; right: 4px;
+      font-size: 8px;
+      opacity: 0.85;
+    }
+    .cal-selection-summary {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: var(--brand-soft);
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--brand);
+    }
+    .cal-clear {
+      margin-left: auto;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.78rem;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 0;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .cal-clear:hover { color: var(--brand); }
+
+    /* Time slots */
+    .time-slot-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .time-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 12px 8px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, transform 0.15s;
+      font-family: 'DM Sans', sans-serif;
+      min-height: 64px;
+    }
+    .time-slot:hover {
+      border-color: var(--brand);
+      background: #FFF8F5;
+      transform: translateY(-2px);
+    }
+    .time-slot.selected {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+    }
+    .time-slot-icon { font-size: 1.4rem; line-height: 1; color: var(--text); }
+    .time-slot.selected .time-slot-icon { color: var(--brand); }
+    .time-slot-label { font-size: 0.72rem; font-weight: 600; color: var(--text); text-align: center; }
+    .time-slot.selected .time-slot-label { color: var(--brand); }
+
+    /* Flexible toggle */
+    .flexible-toggle {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .flexible-toggle input { display: none; }
+    .flex-track {
+      position: relative;
+      width: 40px; height: 22px;
+      background: #E5E7EB;
+      border-radius: 11px;
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+    .flexible-toggle input:checked + .flex-track { background: var(--brand); }
+    .flex-thumb {
+      position: absolute;
+      top: 3px; left: 3px;
+      width: 16px; height: 16px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.18);
+    }
+    .flexible-toggle input:checked + .flex-track .flex-thumb { transform: translateX(18px); }
+    .flex-label { font-size: 0.85rem; color: var(--text); font-weight: 500; }
+
+    /* Day grid (legacy — still referenced by some helpers) */
     .day-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
     .day-card {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -337,15 +540,43 @@
 
     /* Slide animations */
     @keyframes slideInRight {
-      from { transform: translateX(32px); opacity: 0; }
-      to { transform: translateX(0); opacity: 1; }
+      from { transform: translateX(36px); opacity: 0; }
+      to   { transform: translateX(0);    opacity: 1; }
     }
     @keyframes slideInLeft {
-      from { transform: translateX(-32px); opacity: 0; }
-      to { transform: translateX(0); opacity: 1; }
+      from { transform: translateX(-36px); opacity: 0; }
+      to   { transform: translateX(0);     opacity: 1; }
     }
-    .step-wrap.forward { animation: slideInRight 0.28s ease-out; }
-    .step-wrap.back { animation: slideInLeft 0.28s ease-out; }
+    .step-wrap.forward { animation: slideInRight 0.30s cubic-bezier(0.22,1,0.36,1); }
+    .step-wrap.back    { animation: slideInLeft  0.30s cubic-bezier(0.22,1,0.36,1); }
+
+    /* Global top-of-page progress bar */
+    #intake-progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 4px;
+      width: 0%;
+      background: var(--brand);
+      box-shadow: 2px 0 8px var(--brand);
+      z-index: 200;
+      transition: width 0.4s cubic-bezier(0.22,1,0.36,1);
+      pointer-events: none;
+    }
+
+    /* Trade picker hover lift + selection pop */
+    .trade-card {
+      transition: transform 0.18s cubic-bezier(0.34,1.56,0.64,1),
+                  box-shadow 0.18s ease,
+                  border-color 0.18s ease,
+                  background 0.15s ease;
+    }
+    .trade-card:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 12px 28px rgba(200,90,42,0.15);
+      border-color: var(--brand);
+    }
+    .trade-card:active,
+    .trade-card.pressing { transform: translateY(0) scale(0.97); }
 
     /* Dashboard */
     .dash-header {
@@ -513,6 +744,7 @@
   </style>
 </head>
 <body>
+  <div id="intake-progress-bar"></div>
   <div id="root"></div>
 
   <script type="text/babel" data-presets="env,react">
@@ -619,6 +851,157 @@
 
     /* ---------- Sub-components ---------- */
 
+    function AvailabilityPicker({ value, onChange }) {
+      const today = new Date();
+      today.setHours(0,0,0,0);
+
+      const [viewYear,  setViewYear]  = useState(today.getFullYear());
+      const [viewMonth, setViewMonth] = useState(today.getMonth());
+
+      const MONTH_NAMES = ['January','February','March','April','May','June',
+                           'July','August','September','October','November','December'];
+      const DAY_LABELS  = ['Su','Mo','Tu','We','Th','Fr','Sa'];
+      const TIME_SLOTS  = ['Morning (8–12)', 'Afternoon (12–5)', 'Evening (5–8)'];
+      const TIME_KEYS   = ['Morning', 'Afternoon', 'Evening'];
+      const TIME_ICONS  = ['ti-sunrise', 'ti-sun', 'ti-sunset'];
+
+      function buildGrid() {
+        const first = new Date(viewYear, viewMonth, 1);
+        const last  = new Date(viewYear, viewMonth + 1, 0);
+        const cells = [];
+        for (let i = 0; i < first.getDay(); i++) cells.push(null);
+        for (let d = 1; d <= last.getDate(); d++) cells.push(new Date(viewYear, viewMonth, d));
+        while (cells.length % 7 !== 0) cells.push(null);
+        return cells;
+      }
+
+      function toKey(d) {
+        if (!d) return null;
+        return d.getFullYear() + '-' +
+               String(d.getMonth()+1).padStart(2,'0') + '-' +
+               String(d.getDate()).padStart(2,'0');
+      }
+
+      function isPast(d) { return d < today; }
+      function isSelected(d) { return d && value.days.includes(toKey(d)); }
+
+      function toggleDay(d) {
+        if (!d || isPast(d)) return;
+        const k = toKey(d);
+        const next = value.days.includes(k)
+          ? value.days.filter(x => x !== k)
+          : [...value.days, k];
+        onChange({ ...value, days: next });
+      }
+
+      function toggleTime(key) {
+        if (value.flexible) return;
+        const next = value.times.includes(key)
+          ? value.times.filter(t => t !== key)
+          : [...value.times, key];
+        onChange({ ...value, times: next });
+      }
+
+      function toggleFlexible(checked) {
+        onChange({ ...value, flexible: checked, times: checked ? [] : value.times });
+      }
+
+      function prevMonth() {
+        if (viewMonth === 0) { setViewMonth(11); setViewYear(y => y-1); }
+        else setViewMonth(m => m-1);
+      }
+      function nextMonth() {
+        if (viewMonth === 11) { setViewMonth(0); setViewYear(y => y+1); }
+        else setViewMonth(m => m+1);
+      }
+
+      const atMinMonth = viewYear === today.getFullYear() && viewMonth === today.getMonth();
+      const cells = buildGrid();
+
+      return (
+        <div className="avail-picker">
+          <div className="cal-header">
+            <button type="button" className="cal-nav" onClick={prevMonth} disabled={atMinMonth} aria-label="Previous month">
+              <i className="ti ti-chevron-left" />
+            </button>
+            <span className="cal-month-label">{MONTH_NAMES[viewMonth]} {viewYear}</span>
+            <button type="button" className="cal-nav" onClick={nextMonth} aria-label="Next month">
+              <i className="ti ti-chevron-right" />
+            </button>
+          </div>
+
+          <div className="cal-dow-row">
+            {DAY_LABELS.map(l => <div key={l} className="cal-dow">{l}</div>)}
+          </div>
+
+          <div className="cal-grid" key={`${viewYear}-${viewMonth}`}>
+            {cells.map((d, i) => {
+              if (!d) return <div key={`blank-${i}`} className="cal-cell cal-blank" />;
+              const past     = isPast(d);
+              const selected = isSelected(d);
+              const isToday  = toKey(d) === toKey(today);
+              return (
+                <button
+                  type="button"
+                  key={toKey(d)}
+                  className={
+                    'cal-cell' +
+                    (past     ? ' cal-past'     : '') +
+                    (selected ? ' cal-selected' : '') +
+                    (isToday  ? ' cal-today'    : '')
+                  }
+                  onClick={() => toggleDay(d)}
+                  disabled={past}
+                  aria-label={d.toDateString()}
+                  aria-pressed={selected}
+                >
+                  {d.getDate()}
+                  {selected && <span className="cal-check">✓</span>}
+                </button>
+              );
+            })}
+          </div>
+
+          {value.days.length > 0 && (
+            <div className="cal-selection-summary">
+              <i className="ti ti-calendar-check" />
+              {value.days.length === 1 ? '1 day selected' : `${value.days.length} days selected`}
+              <button type="button" className="cal-clear" onClick={() => onChange({ ...value, days: [] })}>Clear</button>
+            </div>
+          )}
+
+          <p className="field-label" style={{ marginTop: 20 }}>Preferred time of day</p>
+          <div className="time-slot-row">
+            {TIME_SLOTS.map((label, i) => (
+              <button
+                type="button"
+                key={TIME_KEYS[i]}
+                className={'time-slot' + (value.times.includes(TIME_KEYS[i]) ? ' selected' : '')}
+                onClick={() => toggleTime(TIME_KEYS[i])}
+                disabled={value.flexible}
+                style={value.flexible ? { opacity: 0.45, cursor: 'not-allowed' } : null}
+              >
+                <i className={'ti ' + TIME_ICONS[i] + ' time-slot-icon'} />
+                <span className="time-slot-label">{label}</span>
+              </button>
+            ))}
+          </div>
+
+          <label className="flexible-toggle">
+            <input
+              type="checkbox"
+              checked={value.flexible}
+              onChange={e => toggleFlexible(e.target.checked)}
+            />
+            <span className="flex-track">
+              <span className="flex-thumb" />
+            </span>
+            <span className="flex-label">I'm flexible — any time works</span>
+          </label>
+        </div>
+      );
+    }
+
     function ProgressBar({ step }) {
       return (
         <div className="progress-track">
@@ -647,7 +1030,7 @@
             {TRADES.map(t => (
               <div
                 key={t.key}
-                className={'trade-card' + (pressed === t.key ? ' pressing' : '')}
+                className={'trade-card' + (pressed === t.key ? ' pressing uf-pop' : '')}
                 onClick={() => {
                   setPressed(t.key);
                   setTimeout(() => onPick(t.key), 110);
@@ -706,25 +1089,8 @@
       );
     }
 
-    function Step4({ lead, setLead, onContinue, onBack }) {
-      const days = useMemo(buildDays, []);
+    function Step4({ lead, setLead, onContinue, onBack, submitting, submitError, ctaLabel }) {
       const a = lead.availability || { days: [], times: [], flexible: false };
-
-      const toggleDay = (k) => {
-        const set = new Set(a.days);
-        if (set.has(k)) set.delete(k); else set.add(k);
-        setLead({ ...lead, availability: { ...a, days: Array.from(set) } });
-      };
-      const toggleTime = (k) => {
-        if (a.flexible) return;
-        const set = new Set(a.times);
-        if (set.has(k)) set.delete(k); else set.add(k);
-        setLead({ ...lead, availability: { ...a, times: Array.from(set) } });
-      };
-      const toggleFlex = () => {
-        const next = !a.flexible;
-        setLead({ ...lead, availability: { ...a, flexible: next, times: next ? [] : a.times } });
-      };
 
       const anyChoice = (a.days?.length || a.times?.length || a.flexible);
       const summary = anyChoice ? (() => {
@@ -777,64 +1143,27 @@
           <div className="section">
             <p className="field-label">When are you available for a visit?</p>
             <p className="field-sub">Contractors will only reach out at times that work for you</p>
-            <div className="day-grid">
-              {days.map(d => (
-                <div
-                  key={d.key}
-                  className={
-                    'day-card' +
-                    (a.days.includes(d.key) ? ' selected' : '') +
-                    (d.isToday ? ' today' : '') +
-                    (d.faded ? ' faded' : '')
-                  }
-                  onClick={() => !d.faded && toggleDay(d.key)}
-                >
-                  <span className="dow">{d.isToday ? 'Today' : d.dow}</span>
-                  <span className="dnum">{d.dnum}</span>
-                  {d.isToday && <span className="dot" />}
-                </div>
-              ))}
-            </div>
+            <AvailabilityPicker
+              value={a}
+              onChange={(next) => setLead({ ...lead, availability: next })}
+            />
           </div>
-
-          <div className="section">
-            <p className="field-label">Preferred time of day</p>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              {TIMES.map(t => (
-                <button
-                  key={t.key}
-                  className={'time-chip' + (a.times.includes(t.key) ? ' selected' : '')}
-                  onClick={() => toggleTime(t.key)}
-                >
-                  <i className={'ti ' + t.icon} />
-                  <span>{t.label}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <button
-            className={'flex-toggle' + (a.flexible ? ' active' : '')}
-            onClick={toggleFlex}
-          >
-            <span className="left">
-              <i className="ti ti-clock" />
-              I'm flexible — any time works
-            </span>
-            {a.flexible && <i className="ti ti-check" />}
-          </button>
 
           {anyChoice && (
             <div className="summary-pill">{summary}</div>
           )}
 
           <div style={{ height: 16 }} />
+          {submitError && (
+            <div className="err-msg" style={{ textAlign: 'center', marginBottom: 8 }}>{submitError}</div>
+          )}
           <button
             className="btn-primary"
-            disabled={!lead.urgency}
+            disabled={!lead.urgency || submitting}
             onClick={onContinue}
           >
-            Continue
+            {submitting && <span className="spinner" />}
+            <span>{ctaLabel || 'Continue'}</span>
           </button>
         </div>
       );
@@ -1048,8 +1377,17 @@
         return TRADES.some(t => t.key === p) ? p : null;
       })();
 
+      // Logged-in homeowner reusing the funnel from their dashboard — skip the
+      // account-creation step at the end and post the lead under their existing
+      // userId.
+      const authToken = localStorage.getItem('urbanfix_token');
+      const authRole  = localStorage.getItem('urbanfix_role');
+      const isAuthedHomeowner = !!authToken && authRole === 'homeowner';
+
       const [currentStep, setCurrentStep] = useState(initialTrade ? 2 : 1);
       const [direction, setDirection] = useState('forward');
+      const [submitting, setSubmitting] = useState(false);
+      const [submitError, setSubmitError] = useState('');
       const [lead, setLead] = useState({
         trade: initialTrade,
         problem: null,
@@ -1061,6 +1399,12 @@
         phone: '',
         zip: '',
       });
+
+      const TOTAL_STEPS = isAuthedHomeowner ? 4 : 5;
+      useEffect(() => {
+        const bar = document.getElementById('intake-progress-bar');
+        if (bar) bar.style.width = ((currentStep / TOTAL_STEPS) * 100) + '%';
+      }, [currentStep, TOTAL_STEPS]);
 
       const advance = (to) => { setDirection('forward'); setCurrentStep(to); };
       const back = (to) => { setDirection('back'); setCurrentStep(to); };
@@ -1086,12 +1430,66 @@
         back(hasDetail ? 3 : 2);
       };
 
+      const submitAsAuthedHomeowner = async () => {
+        if (submitting) return;
+        setSubmitting(true);
+        setSubmitError('');
+        try {
+          const res = await fetch('/api/leads', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': 'Bearer ' + authToken
+            },
+            body: JSON.stringify({
+              service:       lead.trade,
+              job_title:     lead.problem || null,
+              description:   lead.detail || null,
+              urgency:       lead.urgency || null,
+              property_type: lead.propertyType || null,
+              availability:  lead.availability || null,
+            }),
+          });
+          if (res.status === 401) {
+            localStorage.clear();
+            window.location.href = 'login.html?session=expired';
+            return;
+          }
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            setSubmitError(data.error || 'Could not submit your request. Please try again.');
+            setSubmitting(false);
+            return;
+          }
+          window.location.href = 'homeowner-dashboard.html?newJob=1';
+        } catch (err) {
+          setSubmitError('Could not connect. Please try again.');
+          setSubmitting(false);
+        }
+      };
+
+      const handleStep4Continue = () => {
+        if (isAuthedHomeowner) {
+          submitAsAuthedHomeowner();
+        } else {
+          advance(5);
+        }
+      };
+
       const stepEl = (() => {
         switch (currentStep) {
           case 1: return <Step1 onPick={pickTrade} />;
           case 2: return <Step2 trade={lead.trade} onPick={pickProblem} onBack={() => back(1)} />;
           case 3: return <Step3 problem={lead.problem} onPick={pickDetail} onBack={() => back(2)} />;
-          case 4: return <Step4 lead={lead} setLead={setLead} onContinue={() => advance(5)} onBack={backFrom4} />;
+          case 4: return <Step4
+                            lead={lead}
+                            setLead={setLead}
+                            onContinue={handleStep4Continue}
+                            onBack={backFrom4}
+                            submitting={submitting}
+                            submitError={submitError}
+                            ctaLabel={isAuthedHomeowner ? (submitting ? 'Submitting…' : 'Submit request') : 'Continue'}
+                          />;
           case 5: return <Step5 lead={lead} setLead={setLead} onSubmit={() => { window.location.href = 'homeowner-dashboard.html?newJob=1'; }} onBack={() => back(4)} />;
           default: return null;
         }

@@ -10,6 +10,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap"
         rel="stylesheet">
+    <link rel="stylesheet" href="animations.css" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 
     <style>
@@ -1218,6 +1219,90 @@
         ::-webkit-scrollbar-thumb:hover {
             background: var(--muted);
         }
+
+        /* ── UI UPGRADE: notifications, leads, kanban, skeletons ── */
+
+        /* Notification bell badge pulse */
+        #notif-dot.has-unread {
+            animation: uf-ring 1.8s ease-out infinite;
+        }
+        #notif-dot.has-unread::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            border: 2px solid rgba(231, 76, 60, 0.45);
+            animation: uf-ring 2s ease-out infinite;
+        }
+
+        /* Notification popup slide-in */
+        #notif-popup {
+            transform-origin: top right;
+            transform: scale(0.92) translateY(-8px);
+            opacity: 0;
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        opacity 0.18s ease;
+            pointer-events: none;
+        }
+        #notif-popup.open {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Lead card: urgency indicator + entrance */
+        .lead-card {
+            position: relative;
+            opacity: 0;
+        }
+        .lead-card.uf-animate-in { opacity: 1; }
+        .lead-card[data-urgency="Today"],
+        .lead-card[data-urgency="ASAP"],
+        .lead-card[data-urgency="Emergency (today)"] {
+            border-left: 3px solid #E74C3C;
+        }
+        .lead-card[data-urgency="Today"]::before,
+        .lead-card[data-urgency="ASAP"]::before,
+        .lead-card[data-urgency="Emergency (today)"]::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; bottom: 0; width: 3px;
+            background: #E74C3C;
+            animation: uf-ring 2s ease-out infinite;
+            border-radius: 3px;
+        }
+
+        /* Kanban — drag polish */
+        .job-card[draggable="true"]:active,
+        .job-card.dragging {
+            opacity: 0.55;
+            transform: rotate(2deg) scale(1.03);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.25);
+            cursor: grabbing;
+        }
+        .column-body.drag-over,
+        .kanban-column.drag-over .column-body {
+            background: var(--orange-tint);
+            outline: 2px dashed var(--orange);
+            outline-offset: -4px;
+            border-radius: var(--radius-sm);
+        }
+
+        /* Skeleton card variants */
+        .skel-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .skel-row { display: flex; gap: 10px; }
+
+        /* Stat value tabular figures so width doesn't jump while counting */
+        .stat-value { font-variant-numeric: tabular-nums; }
     </style>
 </head>
 
@@ -1874,6 +1959,28 @@
             return tr;
         }
 
+        // Animate a number from its current displayed value up to `target`.
+        // Smooths over rapid updates by storing the last animated value on the element.
+        function animateCount(el, target, prefix, suffix, duration) {
+            if (!el) return;
+            prefix   = prefix   || '';
+            suffix   = suffix   || '';
+            duration = duration || 900;
+            const start = Number(el.dataset.countTo) || 0;
+            const end   = Number(target) || 0;
+            if (start === end) { el.textContent = prefix + end.toLocaleString() + suffix; el.dataset.countTo = end; return; }
+            const t0 = performance.now();
+            function step(now) {
+                const p = Math.min((now - t0) / duration, 1);
+                const ease = 1 - Math.pow(1 - p, 3);
+                const cur = Math.round(start + (end - start) * ease);
+                el.textContent = prefix + cur.toLocaleString() + suffix;
+                if (p < 1) requestAnimationFrame(step);
+                else el.dataset.countTo = end;
+            }
+            requestAnimationFrame(step);
+        }
+
         function updateDashboardOverview() {
             // Update Revenue & Unpaid Invoices
             let revenue = 0;
@@ -1904,11 +2011,8 @@
                     }
                 });
             }
-            const revEl = document.getElementById('ov-revenue');
-            if (revEl) revEl.textContent = '$' + revenue.toLocaleString();
-
-            const unpaidEl = document.getElementById('ov-unpaid');
-            if (unpaidEl) unpaidEl.textContent = '$' + unpaid.toLocaleString();
+            animateCount(document.getElementById('ov-revenue'), revenue, '$');
+            animateCount(document.getElementById('ov-unpaid'),  unpaid,  '$');
             
             const unpaidSubEl = document.getElementById('ov-unpaid-sub');
             if (unpaidSubEl) unpaidSubEl.textContent = unpaidCount + ' invoices outstanding';
@@ -1984,7 +2088,15 @@
             }
         }
 
+        function jobsSkeletonRowsHTML() {
+            const cell = (w) => `<td style="padding:14px 12px;"><div class="uf-skeleton" style="width:${w}; height:14px;"></div></td>`;
+            const row = `<tr>${cell('70%')}${cell('60%')}${cell('40%')}${cell('50%')}${cell('40%')}</tr>`;
+            return row + row + row;
+        }
+
         async function loadJobs() {
+            const container = document.getElementById('jobs-list-container');
+            if (!window.currentJobs && container) container.innerHTML = jobsSkeletonRowsHTML();
             try {
                 const res = await authFetch('/api/jobs');
                 if (!res) return;
@@ -2004,7 +2116,7 @@
                     }
                 }
 
-                document.getElementById('ov-jobs').textContent = jobs.length;
+                animateCount(document.getElementById('ov-jobs'), jobs.length);
 
             } catch {
                 toast('Failed to load jobs.', 'error');
@@ -2316,9 +2428,13 @@
             return { buckets, unspecified };
         }
 
-        function buildLeadCard(lead, tone) {
+        function buildLeadCard(lead, tone, indexInBucket) {
             const card = document.createElement('div');
             card.className = 'lead-card' + (tone === 'emergency' ? ' lead-card--emergency' : '');
+            // Stagger entrance via uf-animate-in + delay class
+            const delayN = Math.min((indexInBucket || 0) + 1, 5);
+            card.classList.add('uf-animate-in', 'uf-animate-in-delay-' + delayN);
+            if (lead.urgency) card.dataset.urgency = lead.urgency;
             const budget = lead.budget_range ? escHtml(lead.budget_range) : 'TBD';
             const zip = lead.zip_code ? escHtml(lead.zip_code) : 'Unknown';
             const desc = lead.description || 'No description provided.';
@@ -2326,13 +2442,15 @@
             const availabilityRow = availability
                 ? `<div class="lead-availability"><span class="lead-availability-label">Available</span><span>${escHtml(availability)}</span></div>`
                 : '';
+            const pinIcon = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>';
+            const dollarIcon = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>';
             card.innerHTML = `
                 <div class="lead-body">
                     <div class="lead-service">${escHtml(lead.service)}</div>
                     <div class="lead-title">${escHtml(lead.job_title || lead.service)}</div>
                     <div class="lead-meta">
-                        <span>📍 ${zip}</span>
-                        <span>💰 ${budget}</span>
+                        <span>${pinIcon} ${zip}</span>
+                        <span>${dollarIcon} ${budget}</span>
                     </div>
                     <div class="lead-desc">${escHtml(desc)}</div>
                     ${availabilityRow}
@@ -2384,14 +2502,31 @@
             if (!isEmpty) {
                 const body = document.createElement('div');
                 body.className = 'urgency-section-body';
-                leads.forEach(lead => body.appendChild(buildLeadCard(lead, bucket.tone)));
+                leads.forEach((lead, i) => body.appendChild(buildLeadCard(lead, bucket.tone, i)));
                 wrap.appendChild(body);
             }
             return wrap;
         }
 
+        function leadsSkeletonHTML() {
+            const row = `
+                <div class="skel-card">
+                  <div class="uf-skeleton" style="width:30%; height:10px;"></div>
+                  <div class="uf-skeleton" style="width:65%; height:18px;"></div>
+                  <div class="skel-row">
+                    <div class="uf-skeleton" style="width:60px; height:12px;"></div>
+                    <div class="uf-skeleton" style="width:80px; height:12px;"></div>
+                  </div>
+                  <div class="uf-skeleton" style="width:90%; height:12px;"></div>
+                  <div class="uf-skeleton" style="width:70%; height:12px;"></div>
+                </div>`;
+            return row + row + row;
+        }
+
         async function loadLeads() {
             const container = document.getElementById('leads-list-container');
+            // Skeleton on first load (no cached leads yet)
+            if (!window.currentLeads && container) container.innerHTML = leadsSkeletonHTML();
             try {
                 const res = await authFetch('/api/leads');
                 if (!res) return;
@@ -2407,7 +2542,7 @@
                 } else {
                     badge.style.display = 'none';
                 }
-                document.getElementById('ov-leads').textContent = leads.length;
+                animateCount(document.getElementById('ov-leads'), leads.length);
 
                 container.innerHTML = '';
 
@@ -2816,10 +2951,22 @@
         /* ══ NOTIFICATIONS POPUP ══ */
         function toggleNotifPopup() {
             const pop = document.getElementById('notif-popup');
-            const isOpening = pop.style.display === 'none' || !pop.style.display;
-            pop.style.display = isOpening ? 'block' : 'none';
+            const isOpening = !pop.classList.contains('open');
             document.getElementById('btn-notifications').setAttribute('aria-expanded', String(isOpening));
-            if (isOpening) loadNotifications();
+            if (isOpening) {
+                pop.style.display = 'block';
+                // Force reflow so the transition plays from initial state
+                // eslint-disable-next-line no-unused-expressions
+                pop.offsetHeight;
+                pop.classList.add('open');
+                loadNotifications();
+            } else {
+                pop.classList.remove('open');
+                clearTimeout(toggleNotifPopup._t);
+                toggleNotifPopup._t = setTimeout(() => {
+                    if (!pop.classList.contains('open')) pop.style.display = 'none';
+                }, 220);
+            }
         }
 
         function notifTimeLabel(ts) {
@@ -2860,10 +3007,24 @@
             return match ? match.id : null;
         }
 
+        function applyNotifBadgeState(count) {
+            const badge = document.getElementById('notif-badge');
+            const dot   = document.getElementById('notif-dot');
+            if (!badge || !dot) return;
+            if (count > 0) {
+                badge.textContent = count + ' New';
+                badge.style.display = 'inline-block';
+                dot.style.display = 'block';
+                dot.classList.add('has-unread');
+            } else {
+                badge.style.display = 'none';
+                dot.style.display = 'none';
+                dot.classList.remove('has-unread');
+            }
+        }
+
         async function loadNotifications() {
             const listEl = document.getElementById('notif-list');
-            const badge  = document.getElementById('notif-badge');
-            const dot    = document.getElementById('notif-dot');
             try {
                 const res = await authFetch('/api/contractor/notifications');
                 if (!res) return;
@@ -2872,15 +3033,7 @@
                     return;
                 }
                 const data = await res.json();
-                const count = data.unread_count || 0;
-                if (count > 0) {
-                    badge.textContent = count + ' New';
-                    badge.style.display = 'inline-block';
-                    dot.style.display = 'block';
-                } else {
-                    badge.style.display = 'none';
-                    dot.style.display = 'none';
-                }
+                applyNotifBadgeState(data.unread_count || 0);
                 if (!data.items || !data.items.length) {
                     listEl.innerHTML = `<div style="padding: 28px 16px; text-align: center; color: var(--muted); font-size: 0.85rem;">You're all caught up.</div>`;
                     return;
@@ -2910,10 +3063,13 @@
         document.addEventListener('click', (e) => {
             const pop = document.getElementById('notif-popup');
             const btn = document.getElementById('btn-notifications');
-            if (!pop || pop.style.display === 'none') return;
+            if (!pop || !pop.classList.contains('open')) return;
             if (pop.contains(e.target) || btn.contains(e.target)) return;
-            pop.style.display = 'none';
+            pop.classList.remove('open');
             btn.setAttribute('aria-expanded', 'false');
+            setTimeout(() => {
+                if (!pop.classList.contains('open')) pop.style.display = 'none';
+            }, 220);
         });
 
         // Background poll to keep the badge fresh (every 60s).
@@ -2922,11 +3078,7 @@
                 const res = await authFetch('/api/contractor/notifications');
                 if (!res || !res.ok) return;
                 const data = await res.json();
-                const count = data.unread_count || 0;
-                const badge = document.getElementById('notif-badge');
-                const dot   = document.getElementById('notif-dot');
-                if (count > 0) { badge.textContent = count + ' New'; badge.style.display = 'inline-block'; dot.style.display = 'block'; }
-                else { badge.style.display = 'none'; dot.style.display = 'none'; }
+                applyNotifBadgeState(data.unread_count || 0);
             } catch { /* silent */ }
         }, 60_000);
 

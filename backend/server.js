@@ -61,18 +61,29 @@ try {
     process.exit(1);
 }
  
+// Default to the Firebase project's storage bucket so uploads work without
+// an explicit env var. Older Firebase projects use "<project-id>.appspot.com";
+// projects created since late 2024 use "<project-id>.firebasestorage.app".
+// .appspot.com works for both, so it's the safer default.
+const defaultBucketName = serviceAccount.project_id
+    ? `${serviceAccount.project_id}.appspot.com`
+    : null;
+const bucketName = process.env.FIREBASE_STORAGE_BUCKET || defaultBucketName;
+
 const firebaseConfig = { credential: admin.credential.cert(serviceAccount) };
-if (process.env.FIREBASE_STORAGE_BUCKET) {
-    firebaseConfig.storageBucket = process.env.FIREBASE_STORAGE_BUCKET;
+if (bucketName) {
+    firebaseConfig.storageBucket = bucketName;
 }
 admin.initializeApp(firebaseConfig);
 
 
 const db = admin.firestore();
-// FIREBASE_STORAGE_BUCKET format: '<your-project-id>.appspot.com'
-const bucket = process.env.FIREBASE_STORAGE_BUCKET
-    ? admin.storage().bucket(process.env.FIREBASE_STORAGE_BUCKET)
-    : null;
+const bucket = bucketName ? admin.storage().bucket(bucketName) : null;
+if (bucket) {
+    console.log('✅ Storage bucket:', bucketName);
+} else {
+    console.warn('⚠ No Firebase storage bucket configured — chat attachments and document uploads will return 503.');
+}
 
 const app  = express();
 const port = process.env.PORT || 3000;
@@ -496,10 +507,7 @@ app.post('/api/messages', requireAuth, async (req, res) => {
             if (!docSnap.exists) return res.status(400).json({ error: 'Attached photo not found.' });
             const docData = docSnap.data();
             if (docData.lead_id !== lead_id) {
-                return res.status(403).json({ error: 'Attached photo does not belong to this conversation.' });
-            }
-            if (!String(docData.mime || '').startsWith('image/')) {
-                return res.status(400).json({ error: 'Chat attachments must be images.' });
+                return res.status(403).json({ error: 'Attachment does not belong to this conversation.' });
             }
             attachmentDocId = attachment_doc_id;
         }
@@ -590,6 +598,56 @@ async function createClientAndJobFromLead(leadId, leadData, contractorUserId) {
 
     return { clientId, jobId: jobRef.id };
 }
+
+// ── LEADS: HOMEOWNER CREATES A NEW REQUEST ───────────────────────────────────
+// Used by an already-signed-in homeowner from the dashboard. The intake-funnel
+// uses /api/auth/register/homeowner for fresh signups; this is the equivalent
+// path when the account already exists.
+app.post('/api/leads', requireAuth, async (req, res) => {
+    if (req.user.role !== 'homeowner') {
+        return res.status(403).json({ error: 'Only homeowners can submit new requests.' });
+    }
+    const {
+        service, job_title, description, urgency, property_type,
+        home_size, budget_range, zip_code, photo_url, availability,
+        phone
+    } = req.body || {};
+
+    if (!service) {
+        return res.status(400).json({ error: 'Service is required.' });
+    }
+
+    try {
+        const userDoc = await db.collection('users').doc(req.user.userId).get();
+        if (!userDoc.exists) return res.status(404).json({ error: 'Account not found.' });
+        const user = userDoc.data();
+
+        const leadRef = await db.collection('leads').add({
+            userId: req.user.userId,
+            name: user.name,
+            email: user.email,
+            phone: phone || user.phone || null,
+            service,
+            job_title: job_title || null,
+            description: description || null,
+            urgency: urgency || null,
+            property_type: property_type || null,
+            home_size: home_size || null,
+            budget_range: budget_range || null,
+            zip_code: zip_code || null,
+            photo_url: photo_url || null,
+            availability: availability || null,
+            status: 'New',
+            assigned_contractor_id: null,
+            createdAt: admin.firestore.FieldValue.serverTimestamp()
+        });
+
+        res.status(201).json({ message: 'Request submitted!', leadId: leadRef.id });
+    } catch (err) {
+        console.error('Create lead error:', err);
+        res.status(500).json({ error: 'Failed to submit request.' });
+    }
+});
 
 // ── LEADS: GET ALL OPEN (contractor browse) ───────────────────────────────────
 app.get('/api/leads', requireAuth, async (req, res) => {
@@ -1298,13 +1356,17 @@ app.get('/api/subscriptions/:userId', requireAuth, async (req, res) => {
 // ── SHARED DOCUMENTS (per job) ────────────────────────────────────────────────
 const ALLOWED_DOC_MIMES = new Set([
     'application/pdf',
-    'image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'image/heic', 'image/gif'
+    'application/msword',
+    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    'application/vnd.ms-excel',
+    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    'text/plain', 'text/csv',
+    'image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'image/heic', 'image/heif', 'image/gif'
 ]);
 const MAX_DOC_BYTES = 15 * 1024 * 1024;
 const DOC_CATEGORIES = ['Receipt', 'Invoice', 'Permit', 'Photo', 'Other'];
-// Homeowners can only share photos. Tightens the mime allowlist when the uploader's
-// role is 'homeowner', so a malformed client can't sneak a PDF in.
-const HOMEOWNER_ALLOWED_MIMES = new Set(['image/jpeg', 'image/jpg', 'image/png', 'image/heic']);
+// Homeowners can share the same file types as contractors via chat.
+const HOMEOWNER_ALLOWED_MIMES = ALLOWED_DOC_MIMES;
 
 async function getJobForParticipant(jobId, userId) {
     const jobDoc = await db.collection('jobs').doc(jobId).get();

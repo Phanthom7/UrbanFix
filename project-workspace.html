@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>UrbanFix — Project Workspace</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="animations.css" />
   <style>
     :root {
       --orange: #C85A2A;
@@ -141,6 +142,40 @@
       border: 1px solid var(--border);
     }
     .chat-bubble.sent .chat-photo { border-color: var(--orange); }
+    .chat-file {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--ink);
+      max-width: 280px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .chat-file:hover { border-color: var(--orange); background: #FFFBF6; }
+    .chat-bubble.sent .chat-file {
+      background: rgba(255,255,255,0.15);
+      border-color: rgba(255,255,255,0.4);
+      color: #fff;
+    }
+    .chat-bubble.sent .chat-file:hover { background: rgba(255,255,255,0.25); }
+    .chat-file-icon {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      background: var(--cream); color: var(--orange);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.5px;
+    }
+    .chat-bubble.sent .chat-file-icon { background: rgba(255,255,255,0.25); color: #fff; }
+    .chat-file-meta { min-width: 0; }
+    .chat-file-name {
+      font-size: 0.85rem; font-weight: 600;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      max-width: 200px;
+    }
+    .chat-file-sub { font-size: 0.7rem; opacity: 0.7; margin-top: 2px; }
     .chat-system {
       align-self: center; max-width: 80%;
       background: var(--cream);
@@ -201,6 +236,108 @@
       padding: 0 18px 6px;
       background: var(--cream);
     }
+
+    /* ── Chat appointment cards (system messages rendered as cards) ── */
+    .chat-appt-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      align-self: center;
+      width: min(360px, 92%);
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      animation: uf-fadeUp 0.3s cubic-bezier(0.22,1,0.36,1);
+    }
+    .chat-appt-card.confirmed { border-color: var(--green); background: var(--green-light); }
+    .chat-appt-card.proposed  { border-color: #F59E0B; background: #FFFBEB; }
+    .chat-appt-card.declined,
+    .chat-appt-card.cancelled { border-color: #E74C3C; background: #FEF2F2; opacity: 0.78; }
+    .appt-card-icon {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      color: var(--ink);
+    }
+    .chat-appt-card.confirmed .appt-card-icon { background: #BBF7D0; color: var(--green); }
+    .chat-appt-card.proposed  .appt-card-icon { background: #FEF3C7; color: #B45309; }
+    .chat-appt-card.declined  .appt-card-icon,
+    .chat-appt-card.cancelled .appt-card-icon { background: #FEE2E2; color: #B91C1C; }
+    .appt-card-body { flex: 1; min-width: 0; }
+    .appt-card-title { font-weight: 700; font-size: 0.88rem; color: var(--ink); }
+    .appt-card-when {
+      font-size: 0.8rem; color: var(--muted); margin-top: 2px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .appt-card-open {
+      flex-shrink: 0;
+      padding: 6px 12px;
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
+      font-family: inherit;
+    }
+    .appt-card-open:hover { border-color: var(--orange); color: var(--orange); background: #fff; }
+
+    /* ── Sent-message delivery ticks ── */
+    .msg-tick {
+      display: inline-block;
+      margin-left: 4px;
+      letter-spacing: -2px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .msg-tick.delivered { color: #B0AAA0; }
+    .msg-tick.read      { color: var(--orange); }
+
+    /* ── New-message pill ── */
+    .new-msg-pill {
+      position: absolute;
+      bottom: 78px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      padding: 8px 16px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: none;
+      z-index: 10;
+      gap: 6px;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      font-family: inherit;
+    }
+    .new-msg-pill.visible { display: inline-flex; animation: uf-fadeUp 0.2s ease-out; }
+
+    /* Chat shell needs to be relatively positioned for the floating pill */
+    .chat-shell { position: relative; }
+
+    /* Typing indicator sits inside the chat-list flow */
+    .uf-typing { margin-top: 4px; }
+
+    /* ── Skeleton bubbles ── */
+    .skel-bubble {
+      max-width: 78%;
+      display: flex; flex-direction: column;
+      gap: 6px;
+    }
+    .skel-bubble.recv { align-self: flex-start; }
+    .skel-bubble.sent { align-self: flex-end;   align-items: flex-end; }
+
+    /* ── Tab panel fade ── */
+    .ws-panel.active { animation: uf-fadeUp 0.28s cubic-bezier(0.22,1,0.36,1); }
 
     /* ── DOCUMENTS ── */
     .docs-toolbar {
@@ -652,12 +789,19 @@
       <div class="chat-list" id="chat-list">
         <div class="empty">Loading messages…</div>
       </div>
+      <div id="typing-indicator" class="uf-typing" style="display:none; margin: 0 18px 4px 18px;">
+        <span></span><span></span><span></span>
+      </div>
+      <button type="button" class="new-msg-pill" id="new-msg-pill" onclick="scrollChatToBottom(true); hideNewMsgPill();">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+        New message
+      </button>
       <div class="chat-upload-status" id="chat-upload-status" hidden></div>
       <div class="chat-notice" id="chat-notice" hidden></div>
       <div class="chat-compose">
-        <label class="chat-attach-btn" title="Attach a photo" aria-label="Attach a photo">
+        <label class="chat-attach-btn" title="Attach a photo or file" aria-label="Attach a photo or file">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg>
-          <input type="file" id="chat-photo-input" accept="image/jpeg,image/png,image/heic" hidden>
+          <input type="file" id="chat-photo-input" accept="image/*,application/pdf,.doc,.docx,.xls,.xlsx,.txt,.csv" hidden>
         </label>
         <input type="text" id="chat-text-input" class="chat-input" placeholder="Type a message…" autocomplete="off" />
         <button class="chat-send-btn" id="chat-send-btn" onclick="sendChat()">Send</button>
@@ -814,7 +958,7 @@
     const main = document.querySelector('.ws-main');
     main.innerHTML = `
       <div class="ws-card" style="padding: 28px; text-align: center;">
-        <div style="font-size: 2rem; margin-bottom: 10px;">⚠️</div>
+        <div style="margin-bottom: 10px;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#C85A2A" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
         <div style="font-weight: 600; font-size: 1.05rem; margin-bottom: 6px;">${escHtml(headline)}</div>
         <div style="color: var(--muted); font-size: 0.92rem; line-height: 1.5; margin-bottom: 16px;">${escHtml(sub)}</div>
         ${details ? `<details style="text-align: left; background: var(--cream); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 16px;">
@@ -860,6 +1004,7 @@
     renderProjectHeader();
     revealRoleSpecificControls();
     switchTab('messages');
+    startMessagePolling();
   }
 
   function renderProjectHeader() {
@@ -892,13 +1037,17 @@
       b.classList.toggle('active', b.dataset.tab === tab);
     });
     document.querySelectorAll('.ws-panel').forEach(p => p.classList.remove('active'));
-    document.getElementById('panel-' + tab).classList.add('active');
-
-    if (pollInterval) { clearInterval(pollInterval); pollInterval = null; }
+    const panel = document.getElementById('panel-' + tab);
+    panel.classList.add('active');
+    // Re-trigger fade animation
+    panel.style.animation = 'none';
+    // eslint-disable-next-line no-unused-expressions
+    panel.offsetHeight;
+    panel.style.animation = '';
 
     if (tab === 'messages') {
+      if (!_msgsLoadedOnce) showChatSkeleton();
       loadMessages();
-      pollInterval = setInterval(loadMessages, 30000);
     } else if (tab === 'documents') {
       loadDocs();
     } else if (tab === 'timeline') {
@@ -907,6 +1056,22 @@
       loadAppointments();
     }
   }
+
+  // Poll messages continuously regardless of which tab is open, so a reply
+  // arriving while the user is on Documents/Timeline/Scheduling still surfaces
+  // the moment they switch back. Pause when the tab is hidden, fire one immediate
+  // refresh when it becomes visible again.
+  function startMessagePolling() {
+    if (pollInterval) clearInterval(pollInterval);
+    pollInterval = setInterval(() => {
+      if (document.hidden) return;
+      loadMessages();
+    }, 2500);
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) loadMessages();
+  });
+  window.addEventListener('focus', () => loadMessages());
 
   /* ══ MESSAGES ══ */
   function containsPhoneNumber(text) {
@@ -918,24 +1083,146 @@
     return false;
   }
 
+  // Chat state for diff-aware UX (smooth scroll, typing, new-msg pill)
+  let _msgsLoadedOnce = false;
+  let _lastMsgCount = 0;
+  let _lastMsgId = null;
+
+  function isNearChatBottom() {
+    const list = document.getElementById('chat-list');
+    if (!list) return true;
+    return (list.scrollHeight - list.scrollTop - list.clientHeight) < 60;
+  }
+
+  function scrollChatToBottom(smooth) {
+    const list = document.getElementById('chat-list');
+    if (!list) return;
+    if (smooth) list.scrollTo({ top: list.scrollHeight, behavior: 'smooth' });
+    else        list.scrollTop = list.scrollHeight;
+  }
+
+  function showTypingIndicator(durationMs) {
+    const el = document.getElementById('typing-indicator');
+    if (!el) return;
+    el.style.display = 'inline-flex';
+    scrollChatToBottom(true);
+    clearTimeout(showTypingIndicator._t);
+    showTypingIndicator._t = setTimeout(() => { el.style.display = 'none'; }, durationMs || 600);
+  }
+
+  function showNewMsgPill() {
+    const pill = document.getElementById('new-msg-pill');
+    if (pill) pill.classList.add('visible');
+  }
+  function hideNewMsgPill() {
+    const pill = document.getElementById('new-msg-pill');
+    if (pill) pill.classList.remove('visible');
+  }
+
+  function showChatSkeleton() {
+    const list = document.getElementById('chat-list');
+    if (!list) return;
+    list.innerHTML = `
+      <div class="skel-bubble recv">
+        <div class="uf-skeleton" style="width:60%; height:18px;"></div>
+        <div class="uf-skeleton" style="width:35%; height:12px;"></div>
+      </div>
+      <div class="skel-bubble sent">
+        <div class="uf-skeleton" style="width:45%; height:18px;"></div>
+      </div>
+      <div class="skel-bubble recv">
+        <div class="uf-skeleton" style="width:75%; height:18px;"></div>
+      </div>`;
+  }
+
+  // Detect appointment system messages and parse status + date string
+  function parseApptSystemMessage(body) {
+    if (!body) return null;
+    const text = String(body);
+    // "Visit confirmed for ..." / "Visit declined for ..." / "Visit cancelled for ..."
+    const finalMatch = text.match(/^Visit\s+(confirmed|declined|cancelled)\s+for\s+(.+?)\.?$/i);
+    if (finalMatch) {
+      const status = finalMatch[1].toLowerCase();
+      return {
+        status,
+        title: 'Visit ' + status.charAt(0).toUpperCase() + status.slice(1),
+        when: finalMatch[2].trim(),
+      };
+    }
+    // "{name} proposed a {label} for {date}." → single slot
+    const proposedSingle = text.match(/proposed a [a-z ]+ for (.+?)\.?$/i);
+    if (proposedSingle && !text.includes('\n')) {
+      return { status: 'proposed', title: 'Visit Proposed', when: proposedSingle[1].trim() };
+    }
+    // Multi-slot proposal: "{name} proposed N candidate times — pick the one that works:\n• ..."
+    if (/proposed \d+ candidate times/i.test(text)) {
+      const slots = text.split('\n').filter(l => l.trim().startsWith('•')).length;
+      return { status: 'proposed', title: 'Visit Proposed', when: slots + ' candidate times' };
+    }
+    return null;
+  }
+
+  function renderApptCard(appt) {
+    const iconSvg = {
+      confirmed: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>',
+      proposed:  '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+      declined:  '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+      cancelled: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+    }[appt.status] || '';
+    return `<div class="chat-appt-card ${appt.status}">
+      <div class="appt-card-icon">${iconSvg}</div>
+      <div class="appt-card-body">
+        <div class="appt-card-title">${escHtml(appt.title)}</div>
+        <div class="appt-card-when">${escHtml(appt.when)}</div>
+      </div>
+      <button type="button" class="appt-card-open" onclick="switchTab('scheduling')">Open</button>
+    </div>`;
+  }
+
   async function loadMessages() {
     if (!project || !project.lead_id) return;
     try {
       const res = await api('/api/messages/' + encodeURIComponent(project.lead_id));
       if (!res || !res.ok) return;
       const msgs = await res.json();
+
+      // Detect new incoming message arriving via polling — show typing indicator briefly
+      const latest = msgs.length ? msgs[msgs.length - 1] : null;
+      const latestId = latest && latest.id ? String(latest.id) : null;
+      const isNewArrival = _msgsLoadedOnce && latestId && latestId !== _lastMsgId && msgs.length > _lastMsgCount;
+      const fromOther    = latest && String(latest.sender_id) !== String(userId) && !latest.is_system;
+      if (isNewArrival && fromOther) {
+        const wasAtBottom = isNearChatBottom();
+        showTypingIndicator(500);
+        setTimeout(() => {
+          renderMessages(msgs);
+          if (wasAtBottom) scrollChatToBottom(true);
+          else             showNewMsgPill();
+        }, 500);
+        _lastMsgCount = msgs.length;
+        _lastMsgId    = latestId;
+        _msgsLoadedOnce = true;
+        return;
+      }
+
       renderMessages(msgs);
+      _lastMsgCount = msgs.length;
+      _lastMsgId    = latestId;
+      _msgsLoadedOnce = true;
     } catch { /* swallow polling errors */ }
   }
 
   function renderMessages(msgs) {
     const list = document.getElementById('chat-list');
     if (!msgs.length) {
-      list.innerHTML = `<div class="empty"><div class="icon">💬</div>${project.role === 'homeowner' ? "Say hello to your contractor — share a photo, ask a question, anything." : "No messages yet. Reach out to your customer to confirm details."}</div>`;
+      list.innerHTML = `<div class="empty">${project.role === 'homeowner' ? "Say hello to your contractor — share a photo, ask a question, anything." : "No messages yet. Reach out to your customer to confirm details."}</div>`;
       return;
     }
+    const wasAtBottom = isNearChatBottom();
     list.innerHTML = msgs.map(m => {
       if (m.is_system || m.sender_id === 'system') {
+        const appt = parseApptSystemMessage(m.body);
+        if (appt) return renderApptCard(appt);
         return `<div class="chat-system">${escHtml(m.body)}</div>`;
       }
       const isMine = String(m.sender_id) === String(userId);
@@ -944,15 +1231,29 @@
       let content = '';
       if (m.attachment_url) {
         const safe = escHtml(m.attachment_url);
-        content += `<a href="${safe}" target="_blank" rel="noopener"><img class="chat-photo" src="${safe}" alt="${escHtml(m.attachment_name || 'Photo')}"></a>`;
+        const mime = String(m.attachment_mime || '');
+        const name = m.attachment_name || (mime.startsWith('image/') ? 'Photo' : 'File');
+        if (mime.startsWith('image/')) {
+          content += `<a href="${safe}" target="_blank" rel="noopener"><img class="chat-photo" src="${safe}" alt="${escHtml(name)}"></a>`;
+        } else {
+          const ext = (name.split('.').pop() || 'FILE').slice(0, 4).toUpperCase();
+          content += `<a class="chat-file" href="${safe}" target="_blank" rel="noopener" download="${escHtml(name)}">
+            <div class="chat-file-icon">${escHtml(ext)}</div>
+            <div class="chat-file-meta">
+              <div class="chat-file-name">${escHtml(name)}</div>
+              <div class="chat-file-sub">Tap to open</div>
+            </div>
+          </a>`;
+        }
       }
       if (m.body) {
         content += `<div class="chat-text" ${m.attachment_url ? 'style="margin-top:6px;"' : ''}>${escHtml(m.body)}</div>`;
       }
       const who = isMine ? 'You' : (project.role === 'contractor' ? (project.homeowner_name || 'Customer') : (project.contractor_name || 'Contractor'));
-      return `<div class="chat-bubble ${side}">${content}<div class="chat-meta">${escHtml(who)} · ${escHtml(time)}</div></div>`;
+      const tick = isMine ? '<span class="msg-tick delivered">✓✓</span>' : '';
+      return `<div class="chat-bubble ${side}">${content}<div class="chat-meta">${escHtml(who)} · ${escHtml(time)}${tick}</div></div>`;
     }).join('');
-    list.scrollTop = list.scrollHeight;
+    if (wasAtBottom) scrollChatToBottom(false);
   }
 
   // Chat composer events
@@ -966,13 +1267,8 @@
   document.getElementById('chat-photo-input').addEventListener('change', async (e) => {
     const file = e.target.files && e.target.files[0];
     if (!file) return;
-    if (!file.type.startsWith('image/')) {
-      showToast('Photos only — JPG, PNG, or HEIC.', 'error');
-      e.target.value = '';
-      return;
-    }
     if (file.size > 15 * 1024 * 1024) {
-      showToast('That photo is over 15MB. Try a smaller one.', 'error');
+      showToast('That file is over 15MB. Try a smaller one.', 'error');
       e.target.value = '';
       return;
     }
@@ -1023,20 +1319,21 @@
   async function uploadAndSendPhoto(file) {
     const sendBtn = document.getElementById('chat-send-btn');
     const attachBtn = document.querySelector('.chat-attach-btn');
+    const isImage = (file.type || '').startsWith('image/');
+    const noun = isImage ? 'photo' : 'file';
 
     if (isLikelyTooBig(file)) {
-      showToast(`That photo is ${(file.size / 1024 / 1024).toFixed(1)} MB — under ${VERCEL_BODY_LIMIT_MB} MB only. Try a smaller version.`, 'error');
+      showToast(`That ${noun} is ${(file.size / 1024 / 1024).toFixed(1)} MB — under ${VERCEL_BODY_LIMIT_MB} MB only. Try a smaller version.`, 'error');
       return;
     }
 
     sendBtn.disabled = true;
     attachBtn.style.pointerEvents = 'none';
-    setChatUploadStatus('Uploading photo…');
+    setChatUploadStatus(`Uploading ${noun}…`);
     try {
-      // 1) Upload to /api/jobs/:jobId/documents (existing endpoint, accepts photos for homeowner)
       const fd = new FormData();
       fd.append('document', file);
-      fd.append('category', 'Photo');
+      fd.append('category', isImage ? 'Photo' : 'Other');
       const upRes = await api('/api/jobs/' + encodeURIComponent(projectId) + '/documents', { method: 'POST', body: fd });
       if (!upRes) return;
       if (!upRes.ok) {
@@ -1047,7 +1344,6 @@
       }
       const docRow = await upRes.json();
 
-      // 2) Post a message that references the doc.
       const msgRes = await api('/api/messages', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -1056,7 +1352,7 @@
       if (!msgRes) return;
       if (!msgRes.ok) {
         const data = await msgRes.json().catch(() => ({}));
-        showToast(data.error || 'Photo uploaded but message failed.', 'error');
+        showToast(data.error || `${noun[0].toUpperCase()}${noun.slice(1)} uploaded but message failed.`, 'error');
         return;
       }
       setChatUploadStatus('');
@@ -1070,6 +1366,23 @@
     }
   }
 
+  function appendOptimisticBubble(body) {
+    const list = document.getElementById('chat-list');
+    if (!list) return null;
+    // Clear any "empty" placeholder
+    const empty = list.querySelector('.empty');
+    if (empty) empty.remove();
+    const wrap = document.createElement('div');
+    wrap.className = 'chat-bubble sent';
+    wrap.dataset.optimistic = '1';
+    wrap.innerHTML = `
+      <div class="chat-text">${escHtml(body)}</div>
+      <div class="chat-meta">You · sending…<span class="msg-tick">✓</span></div>`;
+    list.appendChild(wrap);
+    scrollChatToBottom(true);
+    return wrap;
+  }
+
   async function sendChat() {
     const input = document.getElementById('chat-text-input');
     const body = input.value.trim();
@@ -1080,15 +1393,20 @@
     }
     const btn = document.getElementById('chat-send-btn');
     btn.disabled = true;
+    // Optimistic: show bubble with single tick immediately
+    const optimisticEl = appendOptimisticBubble(body);
+    input.value = '';
     try {
       const res = await api('/api/messages', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ lead_id: project.lead_id, body })
       });
-      if (!res) return;
+      if (!res) { if (optimisticEl) optimisticEl.remove(); input.value = body; return; }
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
+        if (optimisticEl) optimisticEl.remove();
+        input.value = body;
         if (data.error === 'PHONE_BLOCKED') {
           showChatNotice(data.message);
         } else {
@@ -1096,15 +1414,33 @@
         }
         return;
       }
-      input.value = '';
+      // Upgrade tick to double / delivered before refresh
+      if (optimisticEl) {
+        const tick = optimisticEl.querySelector('.msg-tick');
+        if (tick) { tick.textContent = '✓✓'; tick.classList.add('delivered'); }
+      }
       document.getElementById('chat-notice').hidden = true;
+      // Brief typing indicator simulates server roundtrip → final state
+      showTypingIndicator(250);
       await loadMessages();
     } catch {
+      if (optimisticEl) optimisticEl.remove();
+      input.value = body;
       showToast('Server error.', 'error');
     } finally {
       btn.disabled = false;
     }
   }
+
+  // Hide new-msg pill once the user scrolls back to the bottom
+  document.addEventListener('DOMContentLoaded', () => {
+    const list = document.getElementById('chat-list');
+    if (list) {
+      list.addEventListener('scroll', () => {
+        if (isNearChatBottom()) hideNewMsgPill();
+      });
+    }
+  });
 
   /* ══ DOCUMENTS ══ */
   const DOC_LABELS = { 'application/pdf':'PDF','image/jpeg':'JPG','image/jpg':'JPG','image/png':'PNG','image/webp':'WEBP','image/heic':'HEIC','image/gif':'GIF' };
@@ -1126,7 +1462,7 @@
       }
       const docs = await res.json();
       if (!docs.length) {
-        wrap.innerHTML = `<div class="empty"><div class="icon">📂</div>No files yet. ${project.role === 'contractor' ? 'Upload receipts, invoices, or permits with the button above. Photos shared in chat will also appear here.' : 'Photos you share in chat will appear here.'}</div>`;
+        wrap.innerHTML = `<div class="empty"><div class="icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg></div>No files yet. ${project.role === 'contractor' ? 'Upload receipts, invoices, or permits with the button above. Photos shared in chat will also appear here.' : 'Photos and files you share in chat will appear here.'}</div>`;
         return;
       }
       wrap.innerHTML = docs.map(d => {
@@ -1227,7 +1563,7 @@
   function renderTimeline() {
     const wrap = document.getElementById('tl-list');
     if (!timelineItems.length) {
-      wrap.innerHTML = `<div class="empty"><div class="icon">🗓️</div>${project.role === 'contractor' ? "No milestones yet. Add the first step — your customer will see it here." : "Your contractor hasn't shared a plan yet."}</div>`;
+      wrap.innerHTML = `<div class="empty"><div class="icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>${project.role === 'contractor' ? "No milestones yet. Add the first step — your customer will see it here." : "Your contractor hasn't shared a plan yet."}</div>`;
       return;
     }
     const canEdit = project.role === 'contractor';
@@ -1255,7 +1591,7 @@
               <span class="tl-badge">${escHtml(TL_LABELS[status] || 'Upcoming')}</span>
             </div>
             <div class="tl-date">${escHtml(dateLabel)}</div>
-            ${m.homeowner_note ? `<div class="tl-note">📝 ${escHtml(m.homeowner_note)}</div>` : ''}
+            ${m.homeowner_note ? `<div class="tl-note">${escHtml(m.homeowner_note)}</div>` : ''}
             ${editRow}
           </div>
         </li>`;
@@ -1545,7 +1881,7 @@
           <div class="cal-appt ${a.status === 'confirmed' ? 'confirmed' : ''}">
             <div class="cal-appt-time">${escHtml(timeStr)}</div>
             <div class="cal-appt-status">${escHtml(statusLabel)}</div>
-            ${a.notes ? `<div class="cal-appt-notes">📝 ${escHtml(a.notes)}</div>` : ''}
+            ${a.notes ? `<div class="cal-appt-notes">${escHtml(a.notes)}</div>` : ''}
             <div class="cal-appt-actions">${actions}</div>
           </div>
         `;
