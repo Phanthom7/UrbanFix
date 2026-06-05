@@ -307,9 +307,18 @@ app.post('/api/auth/forgot-password', authLimiter, async (req, res) => {
         return res.status(400).json({ error: 'Email is required.' });
     }
     const normalizedEmail = email.toLowerCase().trim();
+    // Diagnostic: indicate Resend config visibility at runtime. Logs only that the key is present, never its value.
+    console.log('[forgot-password] start', {
+        email: normalizedEmail,
+        hasResendKey: !!process.env.RESEND_API_KEY,
+        emailFrom: process.env.EMAIL_FROM || '(unset, default)',
+        frontendUrl: process.env.FRONTEND_URL || '(unset, default)'
+    });
     try {
         const snap = await db.collection('users').where('email', '==', normalizedEmail).get();
-        if (!snap.empty) {
+        if (snap.empty) {
+            console.log('[forgot-password] no user matched, returning generic 200');
+        } else {
             const userDoc = snap.docs[0];
             const user = userDoc.data();
             const token = crypto.randomBytes(32).toString('hex');
@@ -321,9 +330,14 @@ app.post('/api/auth/forgot-password', authLimiter, async (req, res) => {
                 expiresAt
             });
             const resetUrl = buildPasswordResetUrl(token);
+            console.log('[forgot-password] user matched, attempting send', { userId: userDoc.id, resetUrlHost: resetUrl.split('?')[0] });
             const result = await sendPasswordReset({ to: normalizedEmail, name: user.name, resetUrl, token });
             if (!result.ok) {
-                console.error('Password reset email failed:', result);
+                console.error('[forgot-password] send failed:', result);
+            } else if (result.stubbed) {
+                console.warn('[forgot-password] send went through STUB path (RESEND_API_KEY not set in this deploy)');
+            } else {
+                console.log('[forgot-password] send ok, resend id:', result.id);
             }
         }
         res.json({ message: 'If that email exists, a reset link has been sent.' });
