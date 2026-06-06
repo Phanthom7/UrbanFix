@@ -180,9 +180,10 @@
             margin-right: 4px; color: var(--muted);
         }
 
-        /* ── Lead card entrance ── */
-        .lead-card { opacity: 0; }
-        .lead-card.uf-animate-in { opacity: 1; }
+        /* ── Lead card entrance ──
+           Default visible so cards still appear if animations.css is missing or JS fails.
+           The uf-animate-in class (added in animations.css) plays the entrance flourish. */
+        .lead-card { opacity: 1; }
 
         /* ── Success banner ── */
         .success-banner {

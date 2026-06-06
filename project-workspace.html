@@ -739,6 +739,149 @@
       cursor: pointer;
     }
 
+    /* ── PLAN TAB ── */
+    .plan-action-bar {
+      display: flex; justify-content: flex-end; align-items: center;
+      margin-bottom: 12px;
+    }
+    .plan-new-wrap { position: relative; }
+    .plan-new-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 14px;
+    }
+    .plan-new-menu {
+      position: absolute; top: calc(100% + 6px); right: 0;
+      min-width: 220px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+      padding: 6px;
+      z-index: 30;
+      display: flex; flex-direction: column;
+    }
+    .plan-new-menu button {
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 10px;
+      background: none; border: none;
+      border-radius: 6px;
+      font: inherit; font-size: 0.9rem; color: var(--ink);
+      text-align: left; cursor: pointer;
+    }
+    .plan-new-menu button:hover { background: var(--cream); color: var(--orange); }
+    .plan-new-menu svg { color: var(--orange); flex-shrink: 0; }
+
+    .plan-section { margin-bottom: 14px; }
+    .plan-section-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 12px;
+    }
+    .plan-section-title {
+      font-family: var(--font-head);
+      font-size: 1.05rem; font-weight: 600;
+      margin: 0; color: var(--ink);
+    }
+    .plan-cal-hint { font-size: 0.78rem; color: var(--muted); }
+
+    /* Collapsible calendar */
+    .plan-cal-details summary {
+      list-style: none;
+      cursor: pointer;
+      user-select: none;
+    }
+    .plan-cal-details summary::-webkit-details-marker { display: none; }
+    .plan-cal-details summary::after {
+      content: '';
+      width: 9px; height: 9px;
+      border-right: 2px solid var(--muted);
+      border-bottom: 2px solid var(--muted);
+      transform: rotate(45deg);
+      transition: transform 0.2s ease;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+    .plan-cal-details[open] summary::after { transform: rotate(-135deg); margin-bottom: -4px; }
+    .plan-cal-details[open] .plan-section-head { margin-bottom: 8px; }
+
+    /* Upcoming-visit cards */
+    .plan-visit {
+      display: flex; gap: 14px; align-items: flex-start;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--orange);
+      border-radius: 10px;
+      background: #fff;
+      margin-bottom: 10px;
+    }
+    .plan-visit:last-child { margin-bottom: 0; }
+    .plan-visit.confirmed { border-left-color: var(--green, #1F9D5C); }
+    .plan-visit-when {
+      display: flex; flex-direction: column; align-items: center;
+      min-width: 56px;
+      padding: 6px 4px;
+      background: var(--cream);
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+    .plan-visit-when .month {
+      font-size: 0.65rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--orange);
+    }
+    .plan-visit-when .day {
+      font-family: var(--font-head);
+      font-size: 1.4rem; font-weight: 700;
+      line-height: 1;
+      color: var(--ink);
+    }
+    .plan-visit-body { flex: 1; min-width: 0; }
+    .plan-visit-time {
+      font-weight: 600; font-size: 0.95rem;
+    }
+    .plan-visit-status {
+      font-size: 0.78rem; color: var(--muted);
+      margin-top: 2px;
+    }
+    .plan-visit-status.confirmed { color: var(--green, #1F9D5C); font-weight: 600; }
+    .plan-visit-notes {
+      margin-top: 8px;
+      font-size: 0.85rem; color: #4A4641;
+    }
+    .plan-visit-actions {
+      display: flex; gap: 6px; flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .plan-visit-actions button {
+      padding: 6px 11px;
+      border-radius: 7px;
+      font-size: 0.8rem; font-weight: 600;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+    }
+    .plan-visit-actions .confirm { background: var(--orange); color: #fff; border-color: var(--orange); }
+    .plan-visit-actions .confirm:hover { background: var(--orange-hover); }
+    .plan-visit-actions .danger { color: #B91C1C; }
+    .plan-visit-actions button:hover { border-color: var(--orange); }
+
+    /* Modal helpers for the schedule-visit modal */
+    .ws-modal-sub {
+      font-size: 0.85rem; color: var(--muted);
+      margin: -8px 0 14px;
+    }
+    .ws-field { display: flex; flex-direction: column; gap: 4px; }
+    .ws-field-label {
+      font-size: 0.78rem; font-weight: 600;
+      color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .ws-field-optional {
+      font-weight: 500; text-transform: none; letter-spacing: 0;
+      color: var(--muted); opacity: 0.7; margin-left: 4px;
+    }
+
+    /* Schedule button in chat composer reuses .chat-attach-btn but keeps spacing */
+    #chat-schedule-btn { margin-left: 0; }
+
     /* ── TOASTS ── */
     #ws-toast { position: fixed; bottom: 22px; right: 22px; z-index: 500; display: flex; flex-direction: column; gap: 8px; }
     .ws-toast {
@@ -778,8 +921,7 @@
 <nav class="ws-tabs">
   <button class="ws-tab active" data-tab="messages" onclick="switchTab('messages')">Messages</button>
   <button class="ws-tab" data-tab="documents" onclick="switchTab('documents')">Documents</button>
-  <button class="ws-tab" data-tab="timeline" onclick="switchTab('timeline')">Timeline</button>
-  <button class="ws-tab" data-tab="scheduling" onclick="switchTab('scheduling')">Scheduling</button>
+  <button class="ws-tab" data-tab="plan" onclick="switchTab('plan')">Plan</button>
 </nav>
 
 <main class="ws-main">
@@ -803,6 +945,9 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg>
           <input type="file" id="chat-photo-input" accept="image/*,application/pdf,.doc,.docx,.xls,.xlsx,.txt,.csv" hidden>
         </label>
+        <button type="button" class="chat-attach-btn" id="chat-schedule-btn" title="Propose a visit time" aria-label="Propose a visit time" onclick="openScheduleVisit()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </button>
         <input type="text" id="chat-text-input" class="chat-input" placeholder="Type a message…" autocomplete="off" />
         <button class="chat-send-btn" id="chat-send-btn" onclick="sendChat()">Send</button>
       </div>
@@ -826,22 +971,50 @@
     </div>
   </section>
 
-  <!-- ── TIMELINE ── -->
-  <section class="ws-panel" id="panel-timeline">
-    <div class="ws-card">
-      <div class="timeline-toolbar">
-        <span class="docs-toolbar-title">Project plan</span>
-        <button class="timeline-add-btn" id="tl-add-btn" onclick="openAddMilestone()" style="display: none;">+ Add milestone</button>
-      </div>
-      <div id="tl-list">
-        <div class="empty">Loading…</div>
+  <!-- ── PLAN (Upcoming visits + Project plan + Calendar overview) ── -->
+  <section class="ws-panel" id="panel-plan">
+    <!-- Plan-wide action bar -->
+    <div class="plan-action-bar" id="plan-action-bar" style="display: none;">
+      <div class="plan-new-wrap">
+        <button type="button" class="docs-upload-btn plan-new-btn" id="plan-new-btn" onclick="togglePlanNew(event)">
+          + New
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="plan-new-menu" id="plan-new-menu" hidden>
+          <button type="button" onclick="closePlanNew(); openScheduleVisit();">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span>Schedule a visit</span>
+          </button>
+          <button type="button" onclick="closePlanNew(); openAddMilestone();">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>Add a milestone</span>
+          </button>
+        </div>
       </div>
     </div>
-  </section>
 
-  <!-- ── SCHEDULING (monthly calendar) ── -->
-  <section class="ws-panel" id="panel-scheduling">
-    <div class="ws-card">
+    <!-- Upcoming visits -->
+    <div class="ws-card plan-section">
+      <div class="plan-section-head">
+        <h4 class="plan-section-title">Upcoming visits</h4>
+      </div>
+      <div id="plan-visits"><div class="empty">Loading…</div></div>
+    </div>
+
+    <!-- Project plan / milestones -->
+    <div class="ws-card plan-section">
+      <div class="plan-section-head">
+        <h4 class="plan-section-title">Project plan</h4>
+      </div>
+      <div id="tl-list"><div class="empty">Loading…</div></div>
+    </div>
+
+    <!-- Calendar overview (collapsible) -->
+    <details class="ws-card plan-section plan-cal-details" id="plan-cal-details">
+      <summary class="plan-section-head">
+        <h4 class="plan-section-title">Calendar overview</h4>
+        <span class="plan-cal-hint">Tap a day to see meetings</span>
+      </summary>
       <div class="cal-toolbar">
         <button class="cal-nav-btn" onclick="changeMonth(-1)" aria-label="Previous month">‹</button>
         <div class="cal-month-label" id="cal-month-label">—</div>
@@ -853,7 +1026,7 @@
       </div>
       <div class="cal-grid" id="cal-grid"></div>
       <div class="cal-day-detail" id="cal-day-detail" hidden></div>
-    </div>
+    </details>
   </section>
 </main>
 
@@ -874,6 +1047,32 @@
     <div class="ws-modal-actions">
       <button class="btn-ghost" onclick="closeAddMilestone()">Cancel</button>
       <button class="btn-primary" onclick="submitNewMilestone()">Add</button>
+    </div>
+  </div>
+</div>
+
+<!-- Schedule visit modal -->
+<div class="ws-modal-backdrop" id="schedule-visit-modal" onclick="if(event.target===this)closeScheduleVisit()">
+  <div class="ws-modal">
+    <h3>Propose a visit</h3>
+    <p class="ws-modal-sub">Pick a date and time. The other party will get a notification to confirm.</p>
+    <div class="ws-modal-form">
+      <label class="ws-field">
+        <span class="ws-field-label">Date</span>
+        <input type="date" id="sv-date">
+      </label>
+      <label class="ws-field">
+        <span class="ws-field-label">Time</span>
+        <input type="time" id="sv-time" step="900">
+      </label>
+      <label class="ws-field">
+        <span class="ws-field-label">Notes <span class="ws-field-optional">(optional)</span></span>
+        <textarea id="sv-notes" maxlength="300" placeholder="E.g. bring the dogs inside, leave the gate open"></textarea>
+      </label>
+    </div>
+    <div class="ws-modal-actions">
+      <button class="btn-ghost" onclick="closeScheduleVisit()">Cancel</button>
+      <button class="btn-primary" id="sv-submit-btn" onclick="submitScheduleVisit()">Send proposal</button>
     </div>
   </div>
 </div>
@@ -1022,11 +1221,24 @@
   }
 
   function revealRoleSpecificControls() {
-    // Contractor: can upload files (any type), add milestones.
-    // Homeowner: photo upload happens via chat composer; can't post documents directly.
+    // Contractor: can upload files (any type), add milestones, schedule visits.
+    // Homeowner: photo upload via chat composer, can also propose visits.
     if (project.role === 'contractor') {
       document.getElementById('docs-upload-control').style.display = 'inline-flex';
-      document.getElementById('tl-add-btn').style.display = 'inline-flex';
+    }
+    // Both roles get the action bar; we hide the milestone option for homeowners.
+    const planBar = document.getElementById('plan-action-bar');
+    if (planBar) planBar.style.display = 'flex';
+    if (project.role !== 'contractor') {
+      const menu = document.getElementById('plan-new-menu');
+      // Last button in menu is "Add a milestone" — hide for non-contractors.
+      const btns = menu ? menu.querySelectorAll('button') : [];
+      if (btns.length >= 2) btns[btns.length - 1].style.display = 'none';
+    }
+    // Calendar starts open on desktop, closed on narrow screens.
+    const calDetails = document.getElementById('plan-cal-details');
+    if (calDetails && window.matchMedia('(min-width: 700px)').matches) {
+      calDetails.open = true;
     }
   }
 
@@ -1038,24 +1250,41 @@
     });
     document.querySelectorAll('.ws-panel').forEach(p => p.classList.remove('active'));
     const panel = document.getElementById('panel-' + tab);
+    if (!panel) return;
     panel.classList.add('active');
     // Re-trigger fade animation
     panel.style.animation = 'none';
     // eslint-disable-next-line no-unused-expressions
     panel.offsetHeight;
     panel.style.animation = '';
+    closePlanNew();
 
     if (tab === 'messages') {
       if (!_msgsLoadedOnce) showChatSkeleton();
       loadMessages();
     } else if (tab === 'documents') {
       loadDocs();
-    } else if (tab === 'timeline') {
-      loadTimeline();
-    } else if (tab === 'scheduling') {
-      loadAppointments();
+    } else if (tab === 'plan') {
+      loadPlan();
     }
   }
+
+  /* ══ +NEW MENU ══ */
+  function togglePlanNew(e) {
+    if (e) e.stopPropagation();
+    const menu = document.getElementById('plan-new-menu');
+    if (!menu) return;
+    menu.hidden = !menu.hidden;
+  }
+  function closePlanNew() {
+    const menu = document.getElementById('plan-new-menu');
+    if (menu) menu.hidden = true;
+  }
+  document.addEventListener('click', (e) => {
+    const wrap = document.querySelector('.plan-new-wrap');
+    if (!wrap || wrap.contains(e.target)) return;
+    closePlanNew();
+  });
 
   // Poll messages continuously regardless of which tab is open, so a reply
   // arriving while the user is on Documents/Timeline/Scheduling still surfaces
@@ -1288,32 +1517,68 @@
     el.hidden = !text;
   }
 
-  // Vercel rejects request bodies over 4.5 MB before they reach our handler,
-  // returning a non-JSON 413. Detect that early so we can show a clear message.
-  const VERCEL_BODY_LIMIT_MB = 4.5;
+  // 15 MB end-to-end cap (matches backend MAX_DOC_BYTES). We no longer hit the
+  // 4.5 MB Vercel body limit because uploads go straight to Storage via signed URL.
+  const MAX_UPLOAD_MB = 15;
 
-  async function explainUploadFailure(res, file) {
-    // Read body once; try JSON, fall back to text for diagnostics.
-    let raw = '';
-    try { raw = await res.text(); } catch {}
-    let json = null;
-    try { json = raw ? JSON.parse(raw) : null; } catch {}
-
-    console.warn('[upload] failed', { status: res.status, url: res.url, raw, file: { name: file?.name, size: file?.size, type: file?.type } });
-
-    if (res.status === 413) {
-      return `That file is too large for this server. Try one under ${VERCEL_BODY_LIMIT_MB} MB.`;
-    }
-    if (res.status === 503) {
-      return json?.error || 'File storage isn\'t configured on the server yet.';
-    }
-    if (json?.error) return json.error;
-    if (res.status === 0 || res.status >= 500) return `Server error (${res.status}). Try again in a moment.`;
-    return `Upload failed (HTTP ${res.status}).`;
+  function isTooBig(file) {
+    return file && file.size > MAX_UPLOAD_MB * 1024 * 1024;
   }
 
-  function isLikelyTooBig(file) {
-    return file && file.size > VERCEL_BODY_LIMIT_MB * 1024 * 1024;
+  // ── Signed-URL upload ──
+  // Three steps: mint URL → PUT to GCS → tell backend "done".
+  // The PUT goes directly to Google Cloud Storage, bypassing the Vercel function
+  // entirely, so the 4.5 MB serverless body limit no longer applies.
+  async function uploadViaSignedUrl(file, { category } = {}) {
+    // 1) Mint URL
+    const mintRes = await api('/api/jobs/' + encodeURIComponent(projectId) + '/documents/upload-url', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        filename: file.name,
+        mime: file.type || 'application/octet-stream',
+        size: file.size,
+        category: category || (file.type.startsWith('image/') ? 'Photo' : 'Other'),
+      }),
+    });
+    if (!mintRes) throw new Error("Couldn't reach server to start upload.");
+    if (!mintRes.ok) {
+      const data = await mintRes.json().catch(() => ({}));
+      if (mintRes.status === 503) throw new Error(data.error || 'File storage isn\'t configured yet.');
+      throw new Error(data.error || `Couldn't start upload (HTTP ${mintRes.status}).`);
+    }
+    const mint = await mintRes.json();
+
+    // 2) PUT direct to Storage
+    let putRes;
+    try {
+      putRes = await fetch(mint.uploadUrl, {
+        method: mint.method || 'PUT',
+        headers: mint.headers || { 'Content-Type': file.type },
+        body: file,
+      });
+    } catch (err) {
+      console.warn('[upload] PUT to Storage failed', err);
+      throw new Error('Upload interrupted — check your connection and try again.');
+    }
+    if (!putRes.ok) {
+      const txt = await putRes.text().catch(() => '');
+      console.warn('[upload] PUT non-2xx', putRes.status, txt);
+      throw new Error(`Upload rejected by Storage (HTTP ${putRes.status}).`);
+    }
+
+    // 3) Tell backend we're done; get back the read URL.
+    const doneRes = await api(
+      '/api/jobs/' + encodeURIComponent(projectId) +
+      '/documents/' + encodeURIComponent(mint.id) + '/complete',
+      { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }
+    );
+    if (!doneRes) throw new Error("Upload finished but couldn't reach server to confirm. Try again.");
+    if (!doneRes.ok) {
+      const data = await doneRes.json().catch(() => ({}));
+      throw new Error(data.error || 'Server rejected the finished upload.');
+    }
+    return await doneRes.json();
   }
 
   async function uploadAndSendPhoto(file) {
@@ -1322,8 +1587,8 @@
     const isImage = (file.type || '').startsWith('image/');
     const noun = isImage ? 'photo' : 'file';
 
-    if (isLikelyTooBig(file)) {
-      showToast(`That ${noun} is ${(file.size / 1024 / 1024).toFixed(1)} MB — under ${VERCEL_BODY_LIMIT_MB} MB only. Try a smaller version.`, 'error');
+    if (isTooBig(file)) {
+      showToast(`That ${noun} is ${(file.size / 1024 / 1024).toFixed(1)} MB — max ${MAX_UPLOAD_MB} MB.`, 'error');
       return;
     }
 
@@ -1331,19 +1596,7 @@
     attachBtn.style.pointerEvents = 'none';
     setChatUploadStatus(`Uploading ${noun}…`);
     try {
-      const fd = new FormData();
-      fd.append('document', file);
-      fd.append('category', isImage ? 'Photo' : 'Other');
-      const upRes = await api('/api/jobs/' + encodeURIComponent(projectId) + '/documents', { method: 'POST', body: fd });
-      if (!upRes) return;
-      if (!upRes.ok) {
-        const msg = await explainUploadFailure(upRes, file);
-        setChatUploadStatus('');
-        showToast(msg, 'error');
-        return;
-      }
-      const docRow = await upRes.json();
-
+      const docRow = await uploadViaSignedUrl(file, { category: isImage ? 'Photo' : 'Other' });
       const msgRes = await api('/api/messages', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -1357,8 +1610,9 @@
       }
       setChatUploadStatus('');
       await loadMessages();
-    } catch {
-      showToast('Server error.', 'error');
+    } catch (err) {
+      console.warn('[upload] photo flow failed', err);
+      showToast(err.message || 'Upload failed.', 'error');
     } finally {
       sendBtn.disabled = false;
       attachBtn.style.pointerEvents = '';
@@ -1501,33 +1755,153 @@
   document.getElementById('docs-file-input').addEventListener('change', async (e) => {
     const file = e.target.files && e.target.files[0];
     if (!file) return;
-    if (isLikelyTooBig(file)) {
-      showToast(`That file is ${(file.size / 1024 / 1024).toFixed(1)} MB — under ${VERCEL_BODY_LIMIT_MB} MB only. Compress it or split it up.`, 'error');
+    if (isTooBig(file)) {
+      showToast(`That file is ${(file.size / 1024 / 1024).toFixed(1)} MB — max ${MAX_UPLOAD_MB} MB.`, 'error');
       e.target.value = '';
       return;
     }
-    const fd = new FormData();
-    fd.append('document', file);
-    // Auto-categorize by mime
     const cat = file.type.startsWith('image/') ? 'Photo' : 'Other';
-    fd.append('category', cat);
     showToast('Uploading…');
     try {
-      const res = await api('/api/jobs/' + encodeURIComponent(projectId) + '/documents', { method: 'POST', body: fd });
-      if (!res) return;
-      if (!res.ok) {
-        const msg = await explainUploadFailure(res, file);
-        showToast(msg, 'error');
-        return;
-      }
+      await uploadViaSignedUrl(file, { category: cat });
       showToast('Uploaded.', 'success');
       e.target.value = '';
       loadDocs();
     } catch (err) {
-      console.error('[upload] network error', err);
-      showToast('Network error — check your connection and try again.', 'error');
+      console.warn('[upload] doc tab failed', err);
+      showToast(err.message || 'Upload failed.', 'error');
+      e.target.value = '';
     }
   });
+
+  /* ══ PLAN TAB ══ */
+  async function loadPlan() {
+    // All three sections load in parallel; failures are isolated to their own card.
+    await Promise.all([
+      loadAppointments().then(renderUpcomingVisits).catch(() => {}),
+      loadTimeline().catch(() => {}),
+    ]);
+  }
+
+  function renderUpcomingVisits() {
+    const wrap = document.getElementById('plan-visits');
+    if (!wrap) return;
+    if (!calAppts || !calAppts.length) {
+      const ctaBtn = project.role === 'contractor'
+        ? `<button class="docs-upload-btn" style="margin-top: 14px;" onclick="openScheduleVisit()">Schedule a visit</button>`
+        : '';
+      wrap.innerHTML = `<div class="empty">
+        <div class="icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+        No visits scheduled yet.
+        ${ctaBtn}
+      </div>`;
+      return;
+    }
+    const now = Date.now();
+    const upcoming = calAppts
+      .filter(a => a.status === 'proposed' || a.status === 'confirmed')
+      .filter(a => {
+        const d = parseDate(a.scheduled_at);
+        return d && d.getTime() >= now - 60 * 60 * 1000; // include things starting within the last hour
+      })
+      .sort((a, b) => (parseDate(a.scheduled_at)?.getTime() || 0) - (parseDate(b.scheduled_at)?.getTime() || 0))
+      .slice(0, 3);
+
+    if (!upcoming.length) {
+      wrap.innerHTML = `<div class="empty">No upcoming visits.</div>`;
+      return;
+    }
+
+    const MONTH_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    wrap.innerHTML = upcoming.map(a => {
+      const d = parseDate(a.scheduled_at);
+      const isConfirmed = a.status === 'confirmed';
+      const proposedByMe = String(a.proposed_by) === String(userId);
+      const timeStr = d ? d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : 'Time TBD';
+      const dayLabel = d ? d.toLocaleDateString([], { weekday: 'long' }) : '';
+      let actions = '';
+      if (a.status === 'proposed') {
+        if (proposedByMe) {
+          actions = `<button class="danger" onclick="patchAppt('${escHtml(a.id)}', 'cancelled')">Withdraw</button>`;
+        } else {
+          actions = `
+            <button class="confirm" onclick="patchAppt('${escHtml(a.id)}', 'confirmed')">Confirm</button>
+            <button class="danger" onclick="patchAppt('${escHtml(a.id)}', 'declined')">Decline</button>`;
+        }
+      } else if (isConfirmed) {
+        actions = `<button class="danger" onclick="patchAppt('${escHtml(a.id)}', 'cancelled')">Cancel</button>`;
+      }
+      const statusLabel = isConfirmed
+        ? 'Confirmed'
+        : (proposedByMe ? 'Waiting on the other party' : 'Awaiting your confirmation');
+      return `
+        <div class="plan-visit ${isConfirmed ? 'confirmed' : ''}">
+          <div class="plan-visit-when">
+            <span class="month">${d ? MONTH_SHORT[d.getMonth()] : '—'}</span>
+            <span class="day">${d ? d.getDate() : '?'}</span>
+          </div>
+          <div class="plan-visit-body">
+            <div class="plan-visit-time">${escHtml(dayLabel)}${dayLabel ? ' · ' : ''}${escHtml(timeStr)}</div>
+            <div class="plan-visit-status ${isConfirmed ? 'confirmed' : ''}">${escHtml(statusLabel)}</div>
+            ${a.notes ? `<div class="plan-visit-notes">${escHtml(a.notes)}</div>` : ''}
+            <div class="plan-visit-actions">${actions}</div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  /* ══ SCHEDULE-VISIT MODAL ══ */
+  function openScheduleVisit(prefilledDateKey) {
+    const modal = document.getElementById('schedule-visit-modal');
+    if (!modal) return;
+    const dateEl = document.getElementById('sv-date');
+    const timeEl = document.getElementById('sv-time');
+    const notesEl = document.getElementById('sv-notes');
+    const today = new Date();
+    const defaultDate = prefilledDateKey || (today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0'));
+    dateEl.value = defaultDate;
+    dateEl.min = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+    timeEl.value = '10:00';
+    notesEl.value = '';
+    modal.classList.add('is-open');
+    setTimeout(() => dateEl.focus(), 50);
+  }
+  function closeScheduleVisit() {
+    const modal = document.getElementById('schedule-visit-modal');
+    if (modal) modal.classList.remove('is-open');
+  }
+  async function submitScheduleVisit() {
+    const date = document.getElementById('sv-date').value;
+    const time = document.getElementById('sv-time').value;
+    const notes = document.getElementById('sv-notes').value.trim() || null;
+    if (!date || !time) { showToast('Pick a date and time.', 'error'); return; }
+    const when = new Date(date + 'T' + time);
+    if (Number.isNaN(when.getTime())) { showToast('That time is invalid.', 'error'); return; }
+    if (when.getTime() < Date.now()) { showToast('Pick a time in the future.', 'error'); return; }
+    const btn = document.getElementById('sv-submit-btn');
+    btn.disabled = true; btn.textContent = 'Sending…';
+    try {
+      const res = await api('/api/appointments', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ lead_id: project.lead_id, scheduled_at: when.toISOString(), duration_minutes: 60, type: 'site_visit', notes })
+      });
+      if (!res) return;
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        showToast(data.error || 'Could not schedule.', 'error');
+        return;
+      }
+      showToast('Visit proposed.', 'success');
+      closeScheduleVisit();
+      // Refresh both the appointments + plan view, and surface the system message in chat.
+      await loadAppointments();
+      renderUpcomingVisits();
+      loadMessages();
+    } finally {
+      btn.disabled = false; btn.textContent = 'Send proposal';
+    }
+  }
 
   /* ══ TIMELINE ══ */
   const TL_LABELS = { upcoming: 'Upcoming', in_progress: 'In progress', completed: 'Done' };
@@ -1888,18 +2262,13 @@
       }).join('');
     }
 
+    // Either party can propose a visit; the modal handles all the input.
     if (!isPast) {
-      const defaultTime = events.length ? '' : '10:00';
       html += `
         <div class="cal-new-meeting">
-          <div class="cal-new-meeting-head">Add a meeting on this day</div>
-          <div class="cal-new-meeting-row">
-            <input type="time" id="cal-new-time" value="${defaultTime}">
-          </div>
-          <textarea id="cal-new-notes" placeholder="Optional notes for the homeowner (e.g. bring the dogs inside, leave the gate open)" maxlength="300"></textarea>
-          <div class="cal-new-meeting-actions">
-            <button class="docs-upload-btn" onclick="submitCalProposal('${escHtml(key)}')">Schedule visit</button>
-          </div>
+          <button class="docs-upload-btn" onclick="openScheduleVisit('${escHtml(key)}')" style="width: 100%;">
+            Propose a visit on this day
+          </button>
         </div>
       `;
     }
@@ -1945,6 +2314,7 @@
       return;
     }
     await loadAppointments();
+    renderUpcomingVisits();
     loadMessages();
   }
 

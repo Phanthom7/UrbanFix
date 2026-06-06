@@ -61,29 +61,57 @@ try {
     process.exit(1);
 }
  
-// Default to the Firebase project's storage bucket so uploads work without
-// an explicit env var. Older Firebase projects use "<project-id>.appspot.com";
-// projects created since late 2024 use "<project-id>.firebasestorage.app".
-// .appspot.com works for both, so it's the safer default.
-const defaultBucketName = serviceAccount.project_id
-    ? `${serviceAccount.project_id}.appspot.com`
-    : null;
-const bucketName = process.env.FIREBASE_STORAGE_BUCKET || defaultBucketName;
+// Firebase Storage bucket autodetect.
+// - Honors FIREBASE_STORAGE_BUCKET if set.
+// - Otherwise tries "<project-id>.firebasestorage.app" (the naming used for projects
+//   created since Oct 2024) first, then falls back to "<project-id>.appspot.com" for
+//   older projects. The first one that responds to a metadata probe wins.
+const candidateBuckets = (() => {
+    if (process.env.FIREBASE_STORAGE_BUCKET) return [process.env.FIREBASE_STORAGE_BUCKET];
+    if (!serviceAccount.project_id) return [];
+    return [
+        `${serviceAccount.project_id}.firebasestorage.app`,
+        `${serviceAccount.project_id}.appspot.com`,
+    ];
+})();
 
-const firebaseConfig = { credential: admin.credential.cert(serviceAccount) };
-if (bucketName) {
-    firebaseConfig.storageBucket = bucketName;
-}
-admin.initializeApp(firebaseConfig);
-
+admin.initializeApp({
+    credential: admin.credential.cert(serviceAccount),
+    storageBucket: candidateBuckets[0] || undefined,
+});
 
 const db = admin.firestore();
-const bucket = bucketName ? admin.storage().bucket(bucketName) : null;
-if (bucket) {
-    console.log('✅ Storage bucket:', bucketName);
-} else {
-    console.warn('⚠ No Firebase storage bucket configured — chat attachments and document uploads will return 503.');
+
+// Resolved at boot. Initialized to the first candidate so handlers can run before
+// the probe finishes; the probe swaps it out if a later candidate is the real one.
+let bucket = candidateBuckets.length ? admin.storage().bucket(candidateBuckets[0]) : null;
+let bucketStatus = { ok: false, name: bucket ? bucket.name : null, reason: bucket ? 'probing' : 'not_configured' };
+
+async function probeBuckets() {
+    for (const name of candidateBuckets) {
+        const candidate = admin.storage().bucket(name);
+        try {
+            const [exists] = await candidate.exists();
+            if (exists) {
+                bucket = candidate;
+                bucketStatus = { ok: true, name, reason: 'ok' };
+                console.log('✅ Storage bucket:', name);
+                return;
+            }
+        } catch (err) {
+            console.warn(`⚠ Storage probe failed for ${name}:`, err.code || err.message);
+        }
+    }
+    bucket = null;
+    bucketStatus = {
+        ok: false,
+        name: null,
+        reason: candidateBuckets.length ? 'no_bucket_found' : 'not_configured',
+        tried: candidateBuckets,
+    };
+    console.warn('⚠ No reachable Firebase Storage bucket found. Uploads will return 503.');
 }
+probeBuckets();
 
 const app  = express();
 const port = process.env.PORT || 3000;
@@ -522,6 +550,11 @@ app.post('/api/messages', requireAuth, async (req, res) => {
             const docData = docSnap.data();
             if (docData.lead_id !== lead_id) {
                 return res.status(403).json({ error: 'Attachment does not belong to this conversation.' });
+            }
+            // Block pending uploads — the /complete handshake must run first so we
+            // know the bytes actually landed in Storage.
+            if (docData.status === 'pending') {
+                return res.status(409).json({ error: 'Upload is still finishing — try again in a moment.' });
             }
             attachmentDocId = attachment_doc_id;
         }
@@ -1421,12 +1454,210 @@ async function attachSignedUrls(docs, ttlMs = 60 * 60 * 1000) {
     }));
 }
 
+// ── DIAGNOSTICS: STORAGE ─────────────────────────────────────────────────────
+// Auth-required, contractor-only. Returns the bucket probe result + a live write/read
+// round-trip so we can tell instantly whether uploads are broken because storage isn't
+// configured, the bucket doesn't exist, the service account lacks permission, or
+// something else. Call once and read the JSON to diagnose upload issues.
+app.get('/api/diagnostics/storage', requireAuth, async (req, res) => {
+    if (req.user.role !== 'contractor') return res.status(403).json({ error: 'Forbidden' });
+    const result = {
+        configured: !!bucket,
+        bucket: bucketStatus,
+        candidates: candidateBuckets,
+    };
+    if (!bucket) return res.json({ ...result, ok: false });
+    const probePath = `diagnostics/${Date.now()}-${Math.random().toString(36).slice(2)}.txt`;
+    try {
+        await bucket.file(probePath).save(Buffer.from('ok'), { contentType: 'text/plain', resumable: false });
+        const [url] = await bucket.file(probePath).getSignedUrl({
+            action: 'read',
+            expires: Date.now() + 60 * 1000,
+        });
+        // Clean up but don't fail the diagnostic if delete throws.
+        bucket.file(probePath).delete().catch(() => {});
+        return res.json({ ...result, ok: true, canWrite: true, canSign: !!url });
+    } catch (err) {
+        return res.json({
+            ...result,
+            ok: false,
+            canWrite: false,
+            error: err.code || err.message || 'unknown',
+        });
+    }
+});
+
+// ── SIGNED-URL UPLOAD: MINT ──────────────────────────────────────────────────
+// Step 1 of the direct-to-Storage upload flow. The browser sends the file name,
+// MIME, and size; we authorize, create a pending job_documents row, and return a
+// V4 PUT URL the browser can upload to directly. This bypasses Vercel's 4.5 MB
+// request-body ceiling and the serverless streaming-through-busboy fragility.
+app.post('/api/jobs/:jobId/documents/upload-url', requireAuth, async (req, res) => {
+    if (!bucket) {
+        return res.status(503).json({
+            error: 'Document storage is not configured yet.',
+            detail: bucketStatus,
+        });
+    }
+    const { filename, mime, size, category } = req.body || {};
+    const cleanName = String(filename || 'document').trim();
+    const cleanMime = String(mime || '').toLowerCase();
+    const fileSize  = Number(size) || 0;
+
+    if (!cleanName || !cleanMime) {
+        return res.status(400).json({ error: 'filename and mime are required.' });
+    }
+    if (fileSize <= 0 || fileSize > MAX_DOC_BYTES) {
+        return res.status(400).json({ error: `File size must be between 1 byte and ${MAX_DOC_BYTES / 1024 / 1024} MB.` });
+    }
+
+    let participant;
+    try {
+        participant = await getJobForParticipant(req.params.jobId, req.user.userId);
+    } catch (err) {
+        if (err.status) return res.status(err.status).json({ error: err.message });
+        return res.status(500).json({ error: 'Authorization failed.' });
+    }
+
+    const isHomeownerUpload = participant.role === 'homeowner';
+    const allowed = isHomeownerUpload ? HOMEOWNER_ALLOWED_MIMES : ALLOWED_DOC_MIMES;
+    if (!allowed.has(cleanMime)) {
+        return res.status(400).json({
+            error: isHomeownerUpload
+                ? 'Only photos and common document types are accepted.'
+                : 'File type not supported.'
+        });
+    }
+
+    const safeName = cleanName.replace(/[^a-zA-Z0-9._-]/g, '_').slice(-60);
+    const storagePath = `job-documents/${participant.jobId}/${Date.now()}-${Math.random().toString(36).slice(2)}-${safeName}`;
+
+    // Resolve category. Homeowner uploads are always 'Photo' regardless of input.
+    let resolvedCategory;
+    if (isHomeownerUpload) {
+        resolvedCategory = 'Photo';
+    } else {
+        resolvedCategory = DOC_CATEGORIES.includes(category) ? category : 'Other';
+    }
+
+    try {
+        let uploaderName;
+        if (isHomeownerUpload) {
+            const userDoc = await db.collection('users').doc(req.user.userId).get();
+            uploaderName = userDoc.exists ? userDoc.data().name : 'Homeowner';
+        } else {
+            uploaderName = (await getContractorName(req.user.userId)) || 'Contractor';
+        }
+
+        // Pending row — the /complete call below flips it to ready.
+        const docRef = await db.collection('job_documents').add({
+            job_id: participant.jobId,
+            lead_id: participant.job.lead_id || null,
+            uploader_id: req.user.userId,
+            uploader_role: participant.role,
+            uploader_name: uploaderName,
+            original_name: cleanName,
+            mime: cleanMime,
+            size: fileSize,
+            storage_path: storagePath,
+            category: resolvedCategory,
+            status: 'pending',
+            createdAt: admin.firestore.FieldValue.serverTimestamp()
+        });
+
+        const [uploadUrl] = await bucket.file(storagePath).getSignedUrl({
+            version: 'v4',
+            action: 'write',
+            expires: Date.now() + 15 * 60 * 1000, // 15 min
+            contentType: cleanMime,
+        });
+
+        res.status(201).json({
+            id:           docRef.id,
+            uploadUrl,
+            method:       'PUT',
+            headers:      { 'Content-Type': cleanMime },
+            storage_path: storagePath,
+            category:     resolvedCategory,
+            expiresIn:    15 * 60,
+        });
+    } catch (err) {
+        console.error('upload-url mint error:', err);
+        res.status(500).json({ error: 'Could not prepare upload.' });
+    }
+});
+
+// ── SIGNED-URL UPLOAD: COMPLETE ──────────────────────────────────────────────
+// Step 2: the browser tells us the PUT to GCS finished. We verify the object
+// exists, flip the doc row to ready, and return a fresh read URL the UI can
+// render straight away.
+app.post('/api/jobs/:jobId/documents/:docId/complete', requireAuth, async (req, res) => {
+    if (!bucket) return res.status(503).json({ error: 'Document storage is not configured yet.' });
+
+    let participant;
+    try {
+        participant = await getJobForParticipant(req.params.jobId, req.user.userId);
+    } catch (err) {
+        if (err.status) return res.status(err.status).json({ error: err.message });
+        return res.status(500).json({ error: 'Authorization failed.' });
+    }
+
+    const docRef = db.collection('job_documents').doc(req.params.docId);
+    const docSnap = await docRef.get();
+    if (!docSnap.exists) return res.status(404).json({ error: 'Pending document not found.' });
+    const docData = docSnap.data();
+    if (docData.job_id !== participant.jobId) return res.status(404).json({ error: 'Document not found.' });
+    if (docData.uploader_id !== req.user.userId) return res.status(403).json({ error: 'Not your upload.' });
+
+    try {
+        const file = bucket.file(docData.storage_path);
+        const [exists] = await file.exists();
+        if (!exists) {
+            // Garbage-collect the pending row so the user can retry cleanly.
+            await docRef.delete().catch(() => {});
+            return res.status(409).json({ error: 'Upload didn\'t finish. Please try again.' });
+        }
+        const [meta] = await file.getMetadata();
+        const actualSize = Number(meta.size) || 0;
+
+        await docRef.update({
+            status: 'ready',
+            size: actualSize,
+            uploadedAt: admin.firestore.FieldValue.serverTimestamp(),
+        });
+
+        const [downloadUrl] = await file.getSignedUrl({
+            action: 'read',
+            expires: Date.now() + 60 * 60 * 1000,
+        });
+
+        res.json({
+            id:           docRef.id,
+            job_id:       participant.jobId,
+            uploader_id:  req.user.userId,
+            uploader_name: docData.uploader_name,
+            uploader_role: participant.role,
+            original_name: docData.original_name,
+            category:     docData.category,
+            size:         actualSize,
+            mime:         docData.mime,
+            download_url: downloadUrl,
+        });
+    } catch (err) {
+        console.error('upload complete error:', err);
+        res.status(500).json({ error: 'Could not finalize upload.' });
+    }
+});
+
 app.get('/api/jobs/:jobId/documents', requireAuth, async (req, res) => {
     if (!bucket) return res.status(503).json({ error: 'Document storage is not configured yet.' });
     try {
         const { jobId } = await getJobForParticipant(req.params.jobId, req.user.userId);
         const snap = await db.collection('job_documents').where('job_id', '==', jobId).get();
-        const docs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        const docs = snap.docs
+            .map(d => ({ id: d.id, ...d.data() }))
+            // Pending docs are mid-upload; hide them from the list view until /complete fires.
+            .filter(d => d.status !== 'pending');
         docs.sort((a, b) => {
             const am = a.createdAt?.toMillis?.() || (a.createdAt?._seconds || 0) * 1000;
             const bm = b.createdAt?.toMillis?.() || (b.createdAt?._seconds || 0) * 1000;
