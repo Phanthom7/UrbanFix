@@ -15,7 +15,7 @@
             --font-heading: 'Playfair Display', serif; --font-body: 'DM Sans', sans-serif;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: var(--font-body); background: #F0EBE0; color: var(--ink); min-height: 100vh; }
+        body { font-family: var(--font-body); background: #F0EBE0; color: var(--ink); min-height: 100vh; min-height: 100dvh; }
 
         /* ── TOP BAR ── */
         .topbar {
@@ -260,6 +260,20 @@
             color: var(--orange);
             animation: uf-float 3s ease-in-out infinite;
             margin-bottom: 12px;
+        }
+
+        /* ── MOBILE ── */
+        @media (max-width: 720px) {
+            .topbar { padding: 0 16px; }
+            .main { padding: 24px 16px 64px; }
+            .page-header h1 { font-size: 1.6rem; }
+            .lead-card { padding: 18px 16px; }
+            .lead-card-header { flex-wrap: wrap; gap: 8px; }
+            .lead-meta { gap: 10px; }
+            .lead-actions { flex-wrap: wrap; justify-content: stretch; }
+            .status-step { font-size: 0.62rem; }
+            #toast-container { left: 16px; right: 16px; bottom: 16px; }
+            .toast { max-width: none; }
         }
     </style>
 </head>

@@ -61,7 +61,8 @@
             background: var(--bg);
             color: var(--ink);
             display: flex;
-            height: 100vh;
+            height: 100vh; height: 100dvh;
+            height: 100dvh;
             overflow: hidden;
             font-size: 14px;
             line-height: 1.5;
@@ -587,7 +588,7 @@
             min-width: 272px;
             display: flex;
             flex-direction: column;
-            max-height: calc(100vh - var(--topbar-h) - 96px);
+            max-height: calc(100vh - var(--topbar-h) - 96px); max-height: calc(100dvh - var(--topbar-h) - 96px);
         }
 
         .column-header {
@@ -1303,6 +1304,109 @@
 
         /* Stat value tabular figures so width doesn't jump while counting */
         .stat-value { font-variant-numeric: tabular-nums; }
+        /* ── MOBILE NAV DRAWER ── */
+        .nav-burger {
+            display: none;
+            width: 38px;
+            height: 38px;
+            align-items: center;
+            justify-content: center;
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--ink);
+            cursor: pointer;
+            position: relative;
+            flex-shrink: 0;
+            padding: 0;
+        }
+
+        .nav-burger svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .nav-burger .burger-dot {
+            display: none;
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 8px;
+            height: 8px;
+            background: var(--orange);
+            border-radius: 50%;
+            border: 2px solid var(--surface);
+        }
+
+        .nav-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 18, 16, 0.45);
+            z-index: 150;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s var(--ease);
+            border: none;
+            padding: 0;
+        }
+
+        @media (max-width: 768px) {
+            .nav-burger {
+                display: inline-flex;
+            }
+
+            .nav-overlay {
+                display: block;
+            }
+
+            body.nav-open .nav-overlay {
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            .sidebar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                width: min(82vw, 300px);
+                z-index: 200;
+                transform: translateX(-100%);
+                transition: transform 0.25s var(--ease);
+            }
+
+            body.nav-open .sidebar {
+                transform: none;
+                box-shadow: 12px 0 40px rgba(20, 18, 16, 0.35);
+            }
+
+            .sidebar .nav-item {
+                min-height: 48px;
+            }
+
+            .topbar {
+                padding: 0 14px;
+                gap: 10px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* schedule card has inline overflow:hidden — let the week scroll sideways instead */
+            #view-schedule .card {
+                overflow-x: auto !important;
+            }
+
+            #schedule-grid {
+                min-width: 980px;
+            }
+        }
     </style>
 </head>
 
@@ -1382,8 +1486,18 @@
     </aside>
 
     <!-- ══ MAIN ══ -->
+    <button class="nav-overlay" id="nav-overlay" onclick="closeNav()" aria-hidden="true" tabindex="-1"></button>
+
     <main class="main-wrapper">
         <header class="topbar">
+            <button class="nav-burger" id="nav-burger" onclick="toggleNav()" aria-label="Menu" aria-expanded="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <line x1="3" y1="12" x2="21" y2="12" />
+                    <line x1="3" y1="18" x2="21" y2="18" />
+                </svg>
+                <span class="burger-dot" id="burger-dot"></span>
+            </button>
             <h1 class="page-title" id="pageTitle">Overview</h1>
             <div class="topbar-right">
                 <div style="position: relative; display: inline-block;">
@@ -1413,16 +1527,6 @@
                         </div>
                     </div>
                 </div>
-                <button class="btn btn-ghost btn-sm" onclick="toast('Feature coming soon.')">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="11" cy="11" r="8" />
-                        <path d="m21 21-4.35-4.35" />
-                    </svg>
-                    Search
-                </button>
-                <button class="btn btn-primary btn-sm" onclick="toast('New job form coming soon.')">
-                    + New Job
-                </button>
             </div>
         </header>
 
@@ -1533,7 +1637,7 @@
             <div id="leadModal"
                 style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 10000; align-items: center; justify-content: center;">
                 <div class="card"
-                    style="width: 100%; max-width: 680px; max-height: calc(100vh - 40px); overflow: auto; position: relative; margin: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.2);">
+                    style="width: 100%; max-width: 680px; max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); overflow: auto; position: relative; margin: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.2);">
                     <button class="btn btn-ghost btn-sm"
                         style="position: absolute; top: 12px; right: 12px; padding: 6px;" onclick="closeLeadModal()">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -1811,7 +1915,23 @@
             schedule: 'Schedule',
         };
 
+        function toggleNav() {
+            const open = document.body.classList.toggle('nav-open');
+            document.getElementById('nav-burger').setAttribute('aria-expanded', String(open));
+        }
+
+        function closeNav() {
+            document.body.classList.remove('nav-open');
+            const burger = document.getElementById('nav-burger');
+            if (burger) burger.setAttribute('aria-expanded', 'false');
+        }
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') closeNav();
+        });
+
         function switchView(viewId) {
+            closeNav();
             document.querySelectorAll('.nav-item').forEach(el => {
                 el.classList.toggle('active', el.dataset.view === viewId);
                 el.setAttribute('aria-current', el.dataset.view === viewId ? 'page' : 'false');
@@ -2518,6 +2638,8 @@
                 } else {
                     badge.style.display = 'none';
                 }
+                const burgerDot = document.getElementById('burger-dot');
+                if (burgerDot) burgerDot.style.display = leads.length > 0 ? 'block' : 'none';
                 animateCount(document.getElementById('ov-leads'), leads.length);
 
                 container.innerHTML = '';
