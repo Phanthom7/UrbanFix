@@ -72,12 +72,13 @@
 
         /* ── LEAD CARDS ── */
         .lead-card {
-            background: #fff; border: 1px solid var(--border);
+            background: #fff;
             border-left: 4px solid var(--orange); border-radius: 12px;
             padding: 22px 24px; margin-bottom: 14px;
+            box-shadow: var(--uf-shadow-sm);
             transition: box-shadow 0.18s;
         }
-        .lead-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.07); }
+        .lead-card:hover { box-shadow: var(--uf-shadow-md); }
         .lead-card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
         .lead-service { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--orange); margin-bottom: 4px; }
         .lead-title { font-family: var(--font-heading); font-size: 1.1rem; font-weight: 600; }

@@ -41,7 +41,8 @@
             background-color: #fff;
             padding: 48px;
             border-radius: 16px;
-            box-shadow: 0 10px 40px rgba(20, 18, 16, 0.08);
+            border: 1px solid var(--uf-border-soft);
+            box-shadow: 0 1px 2px rgba(20, 18, 16, 0.05), 0 18px 48px -16px rgba(20, 18, 16, 0.18);
             width: 100%;
         }
 
@@ -97,6 +98,7 @@
             outline: none;
             border-color: var(--orange);
             background-color: #fff;
+            box-shadow: 0 0 0 3px var(--uf-brand-tint);
         }
 
         .forgot-link {
@@ -180,6 +182,7 @@
         .toast.error {
             border-left: 4px solid #E74C3C;
         }
+        .btn:active { transform: scale(0.98); }
     </style>
 </head>
 <body>

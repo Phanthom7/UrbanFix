@@ -152,6 +152,7 @@
             cursor: pointer; transition: var(--transition); margin-top: 8px;
         }
         .quote-btn:hover { background: var(--orange-hover); transform: translateY(-2px); }
+        .quote-btn:active, .nav-btn:active, .btn-light:active, .btn-orange:active { transform: scale(0.98); }
 
         .trade-picker { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
         .trade-pick {
@@ -198,8 +199,9 @@
         .section { padding: 96px 40px; }
         .container { max-width: 1100px; margin: 0 auto; }
         .section-label {
-            font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
-            letter-spacing: 2px; color: var(--orange); margin-bottom: 12px;
+            font-family: var(--font-heading); font-style: italic;
+            font-size: 1.05rem; font-weight: 600;
+            color: var(--orange); margin-bottom: 12px;
         }
         .section-title {
             font-family: var(--font-heading); font-size: 2.8rem;
@@ -410,7 +412,7 @@
     </nav>
 
     <!-- Hero -->
-    <section class="hero">
+    <section class="hero uf-grain">
         <div class="hero-content">
             <div class="hero-text">
                 <div class="hero-eyebrow"><i class="ti ti-map-pin"></i> Spartanburg, SC &amp; Surrounding Areas</div>
@@ -572,7 +574,7 @@
 
 
     <!-- CTA -->
-    <section class="section cta-banner">
+    <section class="section cta-banner uf-grain">
         <svg class="cta-map" viewBox="0 0 340 220" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
             <path d="M20,190 C100,160 200,80 320,30" fill="none" stroke="#C85A2A" stroke-width="2" stroke-dasharray="7 7" stroke-linecap="round"/>
             <circle cx="320" cy="30" r="9" fill="rgba(200,90,42,0.25)"/>

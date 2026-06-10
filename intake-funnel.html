@@ -69,8 +69,8 @@
     }
     .progress-fill {
       height: 100%;
-      background: var(--brand);
-      transition: width 0.4s ease;
+      background: linear-gradient(90deg, var(--brand), #E07B4C);
+      transition: width 0.4s var(--uf-ease, ease);
     }
 
     .card-body { padding: 24px; padding-top: 28px; }
@@ -133,6 +133,12 @@
 
     /* MCQ chips */
     .chip-list { display: flex; flex-direction: column; gap: 8px; }
+    .chip-list .chip { animation: uf-fadeUp 0.3s var(--uf-ease, ease) both; }
+    .chip-list .chip:nth-child(2) { animation-delay: 0.04s; }
+    .chip-list .chip:nth-child(3) { animation-delay: 0.08s; }
+    .chip-list .chip:nth-child(4) { animation-delay: 0.12s; }
+    .chip-list .chip:nth-child(5) { animation-delay: 0.16s; }
+    .chip-list .chip:nth-child(6) { animation-delay: 0.20s; }
     .chip {
       display: flex; align-items: center; justify-content: space-between;
       width: 100%;

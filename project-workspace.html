@@ -83,6 +83,7 @@
       border-bottom: 2px solid transparent;
       white-space: nowrap;
       min-height: 48px;
+      transition: color 0.2s ease, border-color 0.2s ease;
     }
     .ws-tab:hover { color: var(--ink); }
     .ws-tab.active { color: var(--orange); border-bottom-color: var(--orange); }
@@ -124,7 +125,7 @@
       padding: 18px 18px 8px;
       display: flex; flex-direction: column; gap: 10px;
     }
-    .chat-bubble { max-width: 78%; }
+    .chat-bubble { max-width: 78%; animation: uf-fadeUp 0.25s var(--uf-ease, ease) both; }
     .chat-bubble.sent { align-self: flex-end; }
     .chat-bubble.recv { align-self: flex-start; }
     .chat-text {

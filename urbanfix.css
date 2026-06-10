@@ -67,3 +67,31 @@
     --uf-dur-fast: 0.2s;
     --uf-dur: 0.3s;
 }
+
+/* ═══ Shared polish utilities ═══ */
+
+/* Headings never orphan a single word; body text breaks evenly. */
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+/* Consistent keyboard focus ring everywhere. */
+:focus-visible {
+    outline: 2px solid var(--uf-brand);
+    outline-offset: 2px;
+}
+
+/* Tabular figures for stats and money. */
+.uf-tnum { font-variant-numeric: tabular-nums; }
+
+/* Film-grain overlay for large dark surfaces — breaks flat-vector sterility.
+   Parent needs position: relative (the class sets it). Positioned children
+   with a z-index already sit above the grain. */
+.uf-grain { position: relative; }
+.uf-grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.04;
+}

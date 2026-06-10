@@ -317,9 +317,13 @@
             font-size: 0.85rem;
             cursor: pointer;
             border: 1px solid transparent;
-            transition: background 0.15s var(--ease), border-color 0.15s, color 0.15s, box-shadow 0.15s;
+            transition: background 0.15s var(--ease), border-color 0.15s, color 0.15s, box-shadow 0.15s, transform 0.1s;
             white-space: nowrap;
             text-decoration: none;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
         }
 
         .btn-primary {
@@ -424,6 +428,12 @@
             box-shadow: var(--shadow-sm);
             position: relative;
             overflow: hidden;
+            transition: box-shadow 0.2s var(--ease), transform 0.2s var(--ease);
+        }
+
+        .stat-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-1px);
         }
 
         .stat-card::before {
