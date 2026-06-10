@@ -13,39 +13,41 @@
     <link rel="stylesheet" href="animations.css" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 
+    <link rel="stylesheet" href="urbanfix.css">
+
     <style>
         /* ── TOKENS ── */
         :root {
-            --orange: #C85A2A;
-            --orange-dim: #A34821;
-            --orange-tint: rgba(200, 90, 42, 0.08);
-            --ink: #141210;
-            --ink-80: rgba(20, 18, 16, 0.80);
-            --ink-40: rgba(20, 18, 16, 0.40);
-            --cream: #F5F0E8;
-            --bg: #F8F6F2;
-            --surface: #FFFFFF;
-            --border: #E4DDD4;
-            --border-soft: #EDE8E0;
-            --muted: #8C867D;
-            --green: #059669;
-            --green-tint: #D1FAE5;
-            --green-text: #065F46;
-            --amber-tint: #FEF3C7;
-            --amber-text: #92400E;
-            --blue-tint: #DBEAFE;
-            --blue-text: #1E40AF;
+            --orange: var(--uf-brand);
+            --orange-dim: var(--uf-brand-dim);
+            --orange-tint: var(--uf-brand-tint);
+            --ink: var(--uf-ink);
+            --ink-80: var(--uf-ink-80);
+            --ink-40: var(--uf-ink-40);
+            --cream: var(--uf-cream);
+            --bg: var(--uf-bg);
+            --surface: var(--uf-surface);
+            --border: var(--uf-border);
+            --border-soft: var(--uf-border-soft);
+            --muted: var(--uf-muted);
+            --green: var(--uf-green);
+            --green-tint: var(--uf-green-tint);
+            --green-text: var(--uf-green-text);
+            --amber-tint: var(--uf-amber-tint);
+            --amber-text: var(--uf-amber-text);
+            --blue-tint: var(--uf-blue-tint);
+            --blue-text: var(--uf-blue-text);
 
-            --font-head: 'Playfair Display', Georgia, serif;
-            --font-body: 'DM Sans', system-ui, sans-serif;
+            --font-head: var(--uf-font-head);
+            --font-body: var(--uf-font-body);
 
             --sidebar-w: 232px;
             --topbar-h: 58px;
-            --radius: 10px;
-            --radius-sm: 6px;
-            --shadow-sm: 0 1px 4px rgba(20, 18, 16, 0.06);
-            --shadow-md: 0 4px 16px rgba(20, 18, 16, 0.08);
-            --ease: cubic-bezier(0.4, 0, 0.2, 1);
+            --radius: var(--uf-r-md);
+            --radius-sm: var(--uf-r-sm);
+            --shadow-sm: var(--uf-shadow-sm);
+            --shadow-md: var(--uf-shadow-md);
+            --ease: var(--uf-ease);
         }
 
         *,

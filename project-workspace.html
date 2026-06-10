@@ -6,21 +6,22 @@
   <title>UrbanFix — Project Workspace</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="animations.css" />
+  <link rel="stylesheet" href="urbanfix.css">
   <style>
     :root {
-      --orange: #C85A2A;
-      --orange-hover: #A34821;
-      --orange-light: #F6EAE2;
-      --ink: #141210;
-      --muted: #8C867D;
-      --cream: #FAFAF7;
-      --bg: #F5F0E8;
-      --border: #E0D9CE;
-      --border-soft: #EDE5D8;
-      --green: #047857;
-      --green-light: #D1FAE5;
-      --font-body: 'DM Sans', system-ui, sans-serif;
-      --font-head: 'Playfair Display', serif;
+      --orange: var(--uf-brand);
+      --orange-hover: var(--uf-brand-dim);
+      --orange-light: var(--uf-brand-soft);
+      --ink: var(--uf-ink);
+      --muted: var(--uf-muted);
+      --cream: var(--uf-bg-marketing);
+      --bg: var(--uf-cream);
+      --border: var(--uf-border);
+      --border-soft: var(--uf-border-soft);
+      --green: var(--uf-green);
+      --green-light: var(--uf-green-tint);
+      --font-body: var(--uf-font-body);
+      --font-head: var(--uf-font-head);
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; }

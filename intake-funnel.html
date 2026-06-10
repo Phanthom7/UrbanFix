@@ -4,26 +4,28 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
   <title>UrbanFix — Get a Contractor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
   <link rel="stylesheet" href="animations.css" />
   <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <link rel="stylesheet" href="urbanfix.css">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,600&family=DM+Sans:wght@400;500;700&display=swap');
-
     :root {
-      --brand: #C85A2A;
-      --brand-hover: #A34821;
-      --brand-soft: #F6EAE2;
-      --success: #00C48C;
-      --success-soft: #E6F9F2;
-      --error: #EF4444;
-      --page-bg: #F5F0E8;
-      --card-bg: #FFFFFF;
-      --border: #E0D9CE;
-      --text: #141210;
-      --muted: #8C867D;
+      --brand: var(--uf-brand);
+      --brand-hover: var(--uf-brand-dim);
+      --brand-soft: var(--uf-brand-soft);
+      --success: var(--uf-green);
+      --success-soft: var(--uf-green-tint);
+      --error: var(--uf-red);
+      --page-bg: var(--uf-cream);
+      --card-bg: var(--uf-surface);
+      --border: var(--uf-border);
+      --text: var(--uf-ink);
+      --muted: var(--uf-muted);
     }
 
     * { box-sizing: border-box; }

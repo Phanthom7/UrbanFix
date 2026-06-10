@@ -1,0 +1,69 @@
+/* ═══════════════════════════════════════════════════════════════
+   UrbanFix Design Tokens — urbanfix.css
+   Single source of truth for color, type, radius, shadow, motion.
+
+   Pages keep their historical local variable names ( --orange,
+   --brand, --ink, --text … ) but alias them to these --uf-* tokens
+   in their own :root block. Never hardcode a hex that exists here.
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+    /* ── Brand ── */
+    --uf-brand: #C85A2A;            /* terracotta — the only accent */
+    --uf-brand-dim: #A34821;        /* hover / pressed */
+    --uf-brand-soft: #F6EAE2;       /* tinted fills, selected chips */
+    --uf-brand-tint: rgba(200, 90, 42, 0.08);
+
+    /* ── Ink (warm near-black) ── */
+    --uf-ink: #141210;
+    --uf-ink-80: rgba(20, 18, 16, 0.80);
+    --uf-ink-40: rgba(20, 18, 16, 0.40);
+    --uf-ink-deep: #0D0B09;         /* footer / deepest surface */
+
+    /* ── Surfaces (warm neutrals only — no cool grays) ── */
+    --uf-cream: #F5F0E8;            /* primary tinted surface */
+    --uf-cream-dark: #EDE8DF;
+    --uf-bg: #F8F6F2;               /* app page background */
+    --uf-bg-marketing: #FAFAF8;     /* marketing page background */
+    --uf-surface: #FFFFFF;
+
+    /* ── Lines ── */
+    --uf-border: #E4DDD4;
+    --uf-border-soft: #EDE8E0;
+
+    /* ── Text ── */
+    --uf-muted: #8C867D;            /* secondary text */
+    --uf-muted-dark: #A09B94;       /* secondary text on dark */
+    --uf-faint: #6E6862;            /* footer / tertiary on dark */
+
+    /* ── Semantic ── */
+    --uf-green: #1F9D5C;
+    --uf-green-tint: #D1FAE5;
+    --uf-green-text: #065F46;
+    --uf-amber-tint: #FEF3C7;
+    --uf-amber-text: #92400E;
+    --uf-blue-tint: #DBEAFE;
+    --uf-blue-text: #1E40AF;
+    --uf-red: #E74C3C;
+    --uf-red-tint: #FEE2E2;
+    --uf-red-text: #B91C1C;
+
+    /* ── Type ── */
+    --uf-font-head: 'Playfair Display', Georgia, serif;
+    --uf-font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+
+    /* ── Radius scale ── */
+    --uf-r-sm: 6px;                 /* inputs, small buttons, chips */
+    --uf-r-md: 10px;                /* buttons, cards’ inner elements */
+    --uf-r-lg: 16px;                /* cards, panels, modals */
+
+    /* ── Shadows (warm ink-tinted, light from above) ── */
+    --uf-shadow-sm: 0 1px 4px rgba(20, 18, 16, 0.06);
+    --uf-shadow-md: 0 4px 16px rgba(20, 18, 16, 0.08);
+    --uf-shadow-lg: 0 20px 50px -12px rgba(20, 18, 16, 0.25);
+
+    /* ── Motion ── */
+    --uf-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --uf-dur-fast: 0.2s;
+    --uf-dur: 0.3s;
+}
