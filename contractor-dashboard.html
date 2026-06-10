@@ -1367,27 +1367,14 @@
                 </svg>
                 Crew
             </button>
-            <button class="nav-item" data-view="reviews" onclick="switchView('reviews')">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                    <polygon
-                        points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" />
-                </svg>
-                Reviews
-            </button>
-            <button class="nav-item" data-view="analytics" onclick="switchView('analytics')">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                    <polyline points="22,12 18,12 15,21 9,3 6,12 2,12" />
-                </svg>
-                Earnings
-            </button>
         </nav>
 
         <div class="sidebar-footer">
             <div class="user-profile">
-                <div class="avatar" id="userInitials" aria-hidden="true">MR</div>
+                <div class="avatar" id="userInitials" aria-hidden="true"></div>
                 <div class="user-info">
-                    <div class="user-name" id="userName">Mike Reynolds</div>
-                    <div class="user-plan" id="userPlan">Starter Plan</div>
+                    <div class="user-name" id="userName"><span class="uf-skeleton" style="display:inline-block;width:96px;height:12px;"></span></div>
+                    <div class="user-plan" id="userPlan"><span class="uf-skeleton" style="display:inline-block;width:64px;height:10px;"></span></div>
                 </div>
             </div>
             <button class="sign-out-btn" onclick="logout()">Sign out</button>
@@ -1821,12 +1808,8 @@
             leads: 'New Leads',
             clients: 'Clients',
             crew: 'Crew',
-            analytics: 'Earnings & Analytics',
             schedule: 'Schedule',
-            reviews: 'Reviews',
         };
-
-        let chartsRendered = false;
 
         function switchView(viewId) {
             document.querySelectorAll('.nav-item').forEach(el => {
@@ -1838,14 +1821,6 @@
             if (panel) panel.classList.add('active');
             document.getElementById('pageTitle').textContent = PAGE_TITLES[viewId] || viewId;
 
-            if (viewId === 'analytics' && !chartsRendered) {
-                ['revenueChart', 'serviceChart'].forEach(id => {
-                    const existing = Chart.getChart(id);
-                    if (existing) existing.destroy();
-                });
-                renderCharts();
-                chartsRendered = true;
-            }
             if (viewId === 'schedule') renderSchedule();
             if (viewId === 'pipeline') loadPendingAppts();
             if (viewId === 'crew') loadCrew();
@@ -1999,9 +1974,10 @@
                         
                         // Add to chart data based on day of week
                         // Sunday is 0, Monday is 1... We want Mon=0, Tue=1... Sun=6
-                        let date = job.createdAt ? new Date(job.createdAt) : new Date();
-                        let day = date.getDay(); 
-                        let chartIdx = day === 0 ? 6 : day - 1; 
+                        let date = parseDate(job.createdAt);
+                        if (!date || Number.isNaN(date.getTime())) date = new Date();
+                        let day = date.getDay();
+                        let chartIdx = day === 0 ? 6 : day - 1;
                         dailyEarnings[chartIdx] += val;
                     }
                     
@@ -2031,7 +2007,7 @@
             if (window.currentLeads) {
                 window.currentLeads.forEach(lead => {
                     activities.push({
-                        timeVal: lead.createdAt ? new Date(lead.createdAt).getTime() : Date.now(),
+                        timeVal: (parseDate(lead.createdAt) || new Date()).getTime(),
                         html: `
                             <div class="activity-item">
                                 <div class="activity-dot dot-orange"></div>
@@ -2052,7 +2028,7 @@
                     if (job.stage === 'Invoiced') { dot = 'dot-green'; text = `<strong>Invoice sent</strong> for ${escHtml(job.title)}.`; }
 
                     activities.push({
-                        timeVal: job.createdAt ? new Date(job.createdAt).getTime() : (Date.now() - 86400000), 
+                        timeVal: (parseDate(job.createdAt) || new Date(Date.now() - 86400000)).getTime(), 
                         html: `
                             <div class="activity-item">
                                 <div class="activity-dot ${dot}"></div>
