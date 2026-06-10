@@ -2279,6 +2279,14 @@ app.get('/:page', (req, res, next) => {
     res.sendFile(pagePath);
 });
 
+// Final 404 — Express 5: plain middleware, no '*' route string.
+app.use((req, res) => {
+    if (req.path.startsWith('/api/')) {
+        return res.status(404).json({ error: 'Not found.' });
+    }
+    res.status(404).sendFile(path.join(frontendRoot, '404.html'));
+});
+
 // ── START ─────────────────────────────────────────────────────────────────────
 if (process.env.NODE_ENV !== 'production') {
     app.listen(port, () => console.log(`🚀 Server running on port ${port}`));

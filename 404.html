@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta name="robots" content="noindex">
+    <title>Page not found — UrbanFix</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/urbanfix.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: var(--uf-font-body);
+            background: var(--uf-cream);
+            color: var(--uf-ink);
+            min-height: 100vh; min-height: 100dvh;
+            display: flex; align-items: center; justify-content: center;
+            padding: 24px;
+        }
+        .card {
+            max-width: 460px; width: 100%;
+            background: var(--uf-surface);
+            border: 1px solid var(--uf-border-soft);
+            border-radius: var(--uf-r-lg);
+            padding: 48px 36px;
+            text-align: center;
+            box-shadow: 0 1px 2px rgba(20, 18, 16, 0.05), 0 18px 48px -16px rgba(20, 18, 16, 0.18);
+        }
+        .logo {
+            font-family: var(--uf-font-head);
+            font-size: 1.9rem; font-weight: 700;
+            color: var(--uf-ink); text-decoration: none;
+            display: inline-block; margin-bottom: 20px;
+        }
+        .logo .r { color: var(--uf-brand); font-style: italic; }
+        .code {
+            font-family: var(--uf-font-head); font-style: italic;
+            font-size: 4.5rem; font-weight: 700; line-height: 1;
+            color: var(--uf-brand);
+            margin-bottom: 12px;
+        }
+        h1 { font-family: var(--uf-font-head); font-size: 1.4rem; font-weight: 600; margin-bottom: 8px; }
+        p { color: var(--uf-muted); font-size: 0.95rem; line-height: 1.55; margin-bottom: 24px; }
+        .btn {
+            display: inline-block;
+            background: var(--uf-brand); color: #fff;
+            padding: 13px 26px;
+            border-radius: var(--uf-r-md);
+            text-decoration: none; font-weight: 600; font-size: 0.95rem;
+            transition: background var(--uf-dur-fast) var(--uf-ease), transform 0.1s;
+        }
+        .btn:hover { background: var(--uf-brand-dim); }
+        .btn:active { transform: scale(0.98); }
+        .muted-link { display: inline-block; margin-top: 16px; margin-left: 14px; color: var(--uf-muted); font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <main class="card">
+        <a href="/" class="logo">Urban<span class="r">Fix</span></a>
+        <div class="code">404</div>
+        <h1>This page doesn't exist</h1>
+        <p>The link may be old, or the address was mistyped. Everything that does exist is one click away.</p>
+        <a class="btn" href="/">Back to UrbanFix</a>
+        <a class="muted-link" href="/login">Sign in</a>
+    </main>
+</body>
+</html>
