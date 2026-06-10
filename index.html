@@ -73,17 +73,11 @@
             overflow: hidden;
             padding-top: var(--navbar-h);
         }
-        .hero-glow {
-            position: absolute; top: -20%; right: -10%;
-            width: 700px; height: 700px; border-radius: 50%;
-            background: radial-gradient(circle, rgba(200,90,42,0.18) 0%, transparent 70%);
-            pointer-events: none;
-        }
-        .hero-glow-2 {
-            position: absolute; bottom: -20%; left: -10%;
-            width: 500px; height: 500px; border-radius: 50%;
-            background: radial-gradient(circle, rgba(200,90,42,0.08) 0%, transparent 70%);
-            pointer-events: none;
+        .hero-map {
+            display: block;
+            width: min(420px, 100%);
+            margin-top: 44px;
+            opacity: 0.95;
         }
         .hero-content {
             position: relative; z-index: 2;
@@ -112,7 +106,8 @@
             font-size: 1.1rem; color: #A09B94; margin-bottom: 36px; line-height: 1.7;
         }
         .hero-trust {
-            display: flex; align-items: center; gap: 16px;
+            display: flex; align-items: center; gap: 10px 16px;
+            flex-wrap: wrap;
             font-size: 0.85rem; color: #6E6862;
         }
         .trust-dot { width: 4px; height: 4px; background: #555; border-radius: 50%; }
@@ -212,62 +207,119 @@
         }
         .section-sub { font-size: 1.05rem; color: var(--muted); max-width: 560px; }
 
+        /* ── TRUST STRIP ── */
+        .trust-strip {
+            background: var(--cream);
+            border-bottom: 1px solid var(--border);
+            padding: 18px 40px;
+        }
+        .trust-strip-inner {
+            max-width: 1100px; margin: 0 auto;
+            display: flex; justify-content: center;
+            gap: 48px; flex-wrap: wrap;
+        }
+        .trust-item {
+            display: inline-flex; align-items: center; gap: 10px;
+            font-size: 0.9rem; font-weight: 500; color: var(--ink);
+        }
+        .trust-item i { color: var(--orange); font-size: 1.15rem; }
+
         /* ── SERVICES ── */
         .services { background: var(--white); }
-        .services-grid {
-            display: grid; grid-template-columns: repeat(4, 1fr);
+        .services-featured {
+            display: grid; grid-template-columns: 1fr 1fr;
             gap: 16px; margin-top: 48px;
         }
-        .service-card {
+        .service-feature {
             display: block; text-decoration: none; color: inherit;
             background: var(--cream); border: 1px solid var(--border);
-            border-radius: 16px; padding: 28px 20px;
-            text-align: center; cursor: pointer;
+            border-radius: 16px; padding: 32px 28px;
+            position: relative; cursor: pointer;
             transition: var(--transition);
         }
-        .service-card:hover {
+        .service-feature:hover {
             border-color: var(--orange); background: #fff;
-            transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.06);
+            transform: translateY(-4px); box-shadow: var(--uf-shadow-md);
         }
-        .service-icon { font-size: 2.2rem; margin-bottom: 12px; color: var(--orange); line-height: 1; }
-        .service-name { font-weight: 600; font-size: 0.95rem; }
+        .service-feature .service-icon { font-size: 2.4rem; color: var(--orange); line-height: 1; }
+        .service-feature h3 { font-family: var(--font-heading); font-size: 1.4rem; margin: 12px 0 6px; }
+        .service-feature p { color: var(--muted); font-size: 0.92rem; line-height: 1.55; }
+        .service-feature .go {
+            position: absolute; top: 26px; right: 26px;
+            color: var(--orange); font-size: 1.25rem;
+            transition: transform 0.2s ease;
+        }
+        .service-feature:hover .go { transform: translateX(4px); }
+        .services-list {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 10px 16px; margin-top: 16px;
+        }
+        .service-row {
+            display: flex; align-items: center; gap: 12px;
+            padding: 14px 16px;
+            background: var(--cream); border: 1px solid var(--border);
+            border-radius: 12px;
+            text-decoration: none; color: inherit;
+            transition: var(--transition);
+        }
+        .service-row:hover { border-color: var(--orange); background: #fff; }
+        .service-row .trade { color: var(--orange); font-size: 1.2rem; line-height: 1; }
+        .service-row .name { font-weight: 600; font-size: 0.95rem; flex: 1; }
+        .service-row .chev { color: var(--muted); font-size: 1rem; }
 
-        /* ── HOW IT WORKS ── */
+        /* ── HOW IT WORKS (editorial timeline) ── */
         .how { background: var(--cream); }
         .steps {
-            display: grid; grid-template-columns: repeat(3, 1fr);
-            gap: 40px; margin-top: 56px; position: relative;
+            display: flex; flex-direction: column;
+            margin-top: 56px; max-width: 720px;
         }
-        .step { text-align: center; }
+        .step {
+            display: grid; grid-template-columns: 96px 1fr;
+            gap: 30px; align-items: start;
+            position: relative; padding-bottom: 52px;
+            text-align: left;
+        }
+        .step:last-child { padding-bottom: 0; }
+        .step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 78px; bottom: 10px; left: 107px;
+            border-left: 2px dashed rgba(200, 90, 42, 0.4);
+        }
         .step-num {
-            width: 52px; height: 52px; border-radius: 50%;
-            background: var(--orange); color: #fff;
-            font-family: var(--font-heading); font-size: 1.4rem; font-weight: 700;
-            display: flex; align-items: center; justify-content: center;
-            margin: 0 auto 20px;
+            font-family: var(--font-heading); font-style: italic;
+            font-size: 4.4rem; font-weight: 700; line-height: 0.9;
+            color: var(--orange); text-align: right;
         }
-        .step h3 { font-size: 1.2rem; margin-bottom: 10px; }
-        .step p { color: var(--muted); font-size: 0.95rem; }
+        .step h3 { font-size: 1.25rem; margin: 14px 0 8px; }
+        .step p { color: var(--muted); font-size: 0.95rem; max-width: 480px; }
 
-        /* ── TESTIMONIALS ── */
-        .testimonials { background: var(--white); }
-        .testimonials-grid {
-            display: grid; grid-template-columns: repeat(3, 1fr);
-            gap: 24px; margin-top: 48px;
+        /* ── RECENT WORK (enable when photos land in assets/work/) ── */
+        .work { background: var(--white); }
+        .work-grid {
+            display: grid; grid-template-columns: 1.2fr 0.8fr;
+            gap: 16px; margin-top: 48px;
         }
-        .testimonial-card {
-            background: var(--cream); border: 1px solid var(--border);
-            border-radius: 16px; padding: 28px;
+        .work-grid figure {
+            margin: 0; border-radius: 16px; overflow: hidden;
+            border: 1px solid var(--border); background: var(--cream);
         }
-        .stars { display: inline-flex; gap: 3px; color: var(--orange); font-size: 1rem; margin-bottom: 14px; }
-        .testimonial-text { font-size: 0.95rem; color: var(--ink); margin-bottom: 20px; line-height: 1.7; font-style: italic; }
-        .testimonial-author { font-weight: 700; font-size: 0.9rem; }
-        .testimonial-location { font-size: 0.8rem; color: var(--muted); }
+        .work-grid img { width: 100%; height: 320px; object-fit: cover; display: block; }
+        .work-grid figcaption { padding: 14px 18px; font-size: 0.88rem; color: var(--muted); }
+        .work-grid figcaption strong { color: var(--ink); font-weight: 600; display: block; margin-bottom: 2px; }
 
         /* ── CTA BANNER ── */
-        .cta-banner { background: var(--ink); color: var(--cream); }
+        .cta-banner {
+            background: var(--ink); color: var(--cream);
+            position: relative; overflow: hidden;
+        }
+        .cta-map {
+            position: absolute; right: -30px; bottom: -46px;
+            width: 340px; opacity: 0.4; pointer-events: none;
+        }
         .cta-inner {
             display: flex; align-items: center; justify-content: space-between; gap: 40px;
+            position: relative; z-index: 1;
         }
         .cta-text h2 {
             font-family: var(--font-heading); font-size: 2.8rem;
@@ -320,23 +372,35 @@
         /* Responsive */
         @media (max-width: 1024px) {
             .hero-content { grid-template-columns: 1fr; gap: 40px; }
-            .services-grid { grid-template-columns: repeat(2, 1fr); }
-            .steps { grid-template-columns: 1fr; }
-            .testimonials-grid { grid-template-columns: 1fr; }
+            .services-featured { grid-template-columns: 1fr; }
+            .work-grid { grid-template-columns: 1fr; }
             .cta-inner { flex-direction: column; text-align: center; }
         }
         @media (max-width: 600px) {
+            .logo { font-size: 1.6rem; }
+            .nav-links { gap: 14px; }
+            .nav-link[href^="#"] { display: none; }
+            .nav-btn { padding: 9px 14px; font-size: 0.82rem; }
             .hero h1 { font-size: 2.8rem; }
+            .hero-content { padding: 64px 20px; }
+            .hero-content > * { min-width: 0; }
+            .quote-card { padding: 28px 22px; }
             .section { padding: 64px 20px; }
             nav { padding: 0 20px; }
-            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .trust-strip { padding: 16px 20px; }
+            .trust-strip-inner { flex-direction: column; align-items: flex-start; gap: 12px; }
+            .services-list { grid-template-columns: 1fr; }
+            .step { grid-template-columns: 64px 1fr; gap: 20px; }
+            .step-num { font-size: 3.2rem; }
+            .step:not(:last-child)::after { left: 73px; top: 64px; }
+            .cta-map { display: none; }
         }
     </style>
 </head>
 <body>
 
     <nav>
-        <a href="#" class="logo">Urban<span class="r">Fix</span></a>
+        <a href="/" class="logo">Urban<span class="r">Fix</span></a>
         <div class="nav-links">
             <a href="#services" class="nav-link">Services</a>
             <a href="#how" class="nav-link">How it Works</a>
@@ -347,13 +411,11 @@
 
     <!-- Hero -->
     <section class="hero">
-        <div class="hero-glow"></div>
-        <div class="hero-glow-2"></div>
         <div class="hero-content">
             <div class="hero-text">
                 <div class="hero-eyebrow"><i class="ti ti-map-pin"></i> Spartanburg, SC &amp; Surrounding Areas</div>
                 <h1>Get it fixed <span class="accent">right,</span> by someone you can trust.</h1>
-                <p class="hero-sub">UrbanFix connects you with vetted, local home service professionals — plumbers, electricians, painters, and more. Free quotes, no spam calls.</p>
+                <p class="hero-sub">UrbanFix connects you with local home service pros in the Upstate — plumbers, electricians, painters, and more. You choose who to hire and message them directly. Free quotes, no spam calls.</p>
                 <div class="hero-trust">
                     <span><i class="ti ti-check"></i> No signup required to browse</span>
                     <div class="trust-dot"></div>
@@ -361,6 +423,25 @@
                     <div class="trust-dot"></div>
                     <span>Local pros only</span>
                 </div>
+                <svg class="hero-map" viewBox="0 0 440 250" role="img"
+                     aria-label="Service area map: Spartanburg and Greenville, South Carolina, connected by the I-85 corridor"
+                     xmlns="http://www.w3.org/2000/svg" font-family="DM Sans, sans-serif">
+                    <path d="M30,40 C90,14 200,10 290,28 C370,44 420,90 426,150 C430,200 380,232 300,238 C200,246 90,238 48,200 C16,170 10,80 30,40 Z"
+                          fill="rgba(245,240,232,0.04)" stroke="rgba(245,240,232,0.12)" stroke-width="1"/>
+                    <path d="M52,212 C140,196 220,130 268,96 C310,66 352,52 396,44"
+                          fill="none" stroke="#C85A2A" stroke-width="2" stroke-dasharray="7 7" stroke-linecap="round" opacity="0.9"/>
+                    <text x="150" y="190" font-size="9" fill="#6E6862" letter-spacing="2" transform="rotate(-27 150 190)">I-85</text>
+                    <circle cx="150" cy="173" r="3" fill="#A09B94"/>
+                    <text x="162" y="170" font-size="9" fill="#A09B94" letter-spacing="1.5">GREER</text>
+                    <circle cx="240" cy="115" r="3" fill="#A09B94"/>
+                    <text x="252" y="112" font-size="9" fill="#A09B94" letter-spacing="1.5">DUNCAN</text>
+                    <circle cx="52" cy="212" r="6" fill="none" stroke="#F5F0E8" stroke-width="2"/>
+                    <circle cx="52" cy="212" r="2.5" fill="#F5F0E8"/>
+                    <text x="68" y="224" font-size="11" fill="#F5F0E8" letter-spacing="2" font-weight="600">GREENVILLE</text>
+                    <circle cx="396" cy="44" r="10" fill="rgba(200,90,42,0.25)"/>
+                    <circle cx="396" cy="44" r="6" fill="#C85A2A"/>
+                    <text x="272" y="26" font-size="11" fill="#F5F0E8" letter-spacing="2" font-weight="600">SPARTANBURG</text>
+                </svg>
             </div>
 
             <div class="quote-card">
@@ -380,44 +461,56 @@
         </div>
     </section>
 
+    <!-- Trust strip -->
+    <section class="trust-strip" aria-label="Why homeowners trust UrbanFix">
+        <div class="trust-strip-inner">
+            <span class="trust-item"><i class="ti ti-home-heart"></i> Locally owned — Spartanburg, SC</span>
+            <span class="trust-item"><i class="ti ti-map-2"></i> Serving Spartanburg &amp; Greenville counties</span>
+            <span class="trust-item"><i class="ti ti-phone-off"></i> No spam calls — you message pros directly</span>
+            <!-- TODO(trust): enable once license verification is real — never before:
+            <span class="trust-item"><i class="ti ti-certificate"></i> SC License #XXXXX — verified on every pro</span>
+            -->
+        </div>
+    </section>
+
     <!-- Services -->
     <section id="services" class="section services" style="scroll-margin-top: 72px;">
         <div class="container">
             <div class="section-label">What we cover</div>
             <h2 class="section-title uf-reveal">Every trade, one platform.</h2>
             <p class="section-sub">Whether it's an emergency fix or a long-planned renovation, we've got pros ready.</p>
-            <div class="services-grid">
-                <a class="service-card uf-reveal" href="intake-funnel.html?trade=Plumbing">
+            <div class="services-featured">
+                <a class="service-feature uf-reveal" href="intake-funnel.html?trade=Plumbing">
                     <div class="service-icon"><i class="ti ti-droplet"></i></div>
-                    <div class="service-name">Plumbing</div>
+                    <h3>Plumbing</h3>
+                    <p>Leaks, clogs, water heaters, new installs — from a dripping faucet to a full repipe.</p>
+                    <i class="ti ti-arrow-right go"></i>
                 </a>
-                <a class="service-card uf-reveal" href="intake-funnel.html?trade=Electrical">
+                <a class="service-feature uf-reveal" href="intake-funnel.html?trade=Electrical">
                     <div class="service-icon"><i class="ti ti-bolt"></i></div>
-                    <div class="service-name">Electrical</div>
+                    <h3>Electrical</h3>
+                    <p>Panels, outlets, lighting, fans — small repairs to whole-room rewires.</p>
+                    <i class="ti ti-arrow-right go"></i>
                 </a>
-                <a class="service-card uf-reveal" href="intake-funnel.html?trade=HVAC">
-                    <div class="service-icon"><i class="ti ti-wind"></i></div>
-                    <div class="service-name">HVAC</div>
+            </div>
+            <div class="services-list">
+                <a class="service-row uf-reveal" href="intake-funnel.html?trade=HVAC">
+                    <i class="ti ti-wind trade"></i><span class="name">HVAC</span><i class="ti ti-chevron-right chev"></i>
                 </a>
-                <a class="service-card uf-reveal" href="intake-funnel.html?trade=Carpentry">
-                    <div class="service-icon"><i class="ti ti-hammer"></i></div>
-                    <div class="service-name">Carpentry</div>
+                <a class="service-row uf-reveal" href="intake-funnel.html?trade=Carpentry">
+                    <i class="ti ti-hammer trade"></i><span class="name">Carpentry</span><i class="ti ti-chevron-right chev"></i>
                 </a>
-                <a class="service-card uf-reveal" href="intake-funnel.html?trade=Painting">
-                    <div class="service-icon"><i class="ti ti-brush"></i></div>
-                    <div class="service-name">Painting</div>
+                <a class="service-row uf-reveal" href="intake-funnel.html?trade=Painting">
+                    <i class="ti ti-brush trade"></i><span class="name">Painting</span><i class="ti ti-chevron-right chev"></i>
                 </a>
-                <a class="service-card uf-reveal" href="intake-funnel.html?trade=Landscaping">
-                    <div class="service-icon"><i class="ti ti-plant"></i></div>
-                    <div class="service-name">Landscaping</div>
+                <a class="service-row uf-reveal" href="intake-funnel.html?trade=Landscaping">
+                    <i class="ti ti-plant trade"></i><span class="name">Landscaping</span><i class="ti ti-chevron-right chev"></i>
                 </a>
-                <a class="service-card uf-reveal" href="intake-funnel.html?trade=Cleaning">
-                    <div class="service-icon"><i class="ti ti-sparkles"></i></div>
-                    <div class="service-name">Cleaning</div>
+                <a class="service-row uf-reveal" href="intake-funnel.html?trade=Cleaning">
+                    <i class="ti ti-sparkles trade"></i><span class="name">Cleaning</span><i class="ti ti-chevron-right chev"></i>
                 </a>
-                <a class="service-card uf-reveal" href="intake-funnel.html?trade=General">
-                    <div class="service-icon"><i class="ti ti-tool"></i></div>
-                    <div class="service-name">General</div>
+                <a class="service-row uf-reveal" href="intake-funnel.html?trade=General">
+                    <i class="ti ti-tool trade"></i><span class="name">General handyman</span><i class="ti ti-chevron-right chev"></i>
                 </a>
             </div>
         </div>
@@ -431,26 +524,61 @@
             <div class="steps">
                 <div class="step uf-reveal">
                     <div class="step-num">1</div>
-                    <h3>Describe the job</h3>
-                    <p>Tell us what needs fixing — the more detail you give, the more accurate your quotes will be. Takes about 2 minutes.</p>
+                    <div>
+                        <h3>Describe the job</h3>
+                        <p>Tell us what needs fixing — the more detail you give, the more accurate your quotes will be. Takes about 2 minutes.</p>
+                    </div>
                 </div>
                 <div class="step uf-reveal">
                     <div class="step-num">2</div>
-                    <h3>Get matched</h3>
-                    <p>We connect your request to vetted local contractors who specialize in exactly what you need. No cold calls, no spam.</p>
+                    <div>
+                        <h3>Get matched</h3>
+                        <p>Local contractors who work your trade see your request and respond. No cold calls, no spam — they only reach you here.</p>
+                    </div>
                 </div>
                 <div class="step uf-reveal">
                     <div class="step-num">3</div>
-                    <h3>Pick your pro</h3>
-                    <p>Review quotes, read ratings, and choose the contractor you're most comfortable with. You're in control the whole time.</p>
+                    <div>
+                        <h3>Pick your pro</h3>
+                        <p>Review quotes, compare, and choose the contractor you're most comfortable with. You're in control the whole time.</p>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- Recent work — HIDDEN until real photos exist. To enable:
+         1. Drop photos into assets/work/ (e.g. garage-spartanburg-01.jpg)
+         2. Update the captions with the real job and town
+         3. Remove this comment wrapper
+    <section id="work" class="section work">
+        <div class="container">
+            <div class="section-label">Recent work</div>
+            <h2 class="section-title uf-reveal">Real jobs, done nearby.</h2>
+            <div class="work-grid">
+                <figure class="uf-reveal">
+                    <img src="assets/work/garage-spartanburg-01.jpg" alt="Renovated garage interior">
+                    <figcaption><strong>Garage renovation</strong> Spartanburg, SC</figcaption>
+                </figure>
+                <figure class="uf-reveal">
+                    <img src="assets/work/job-02.jpg" alt="">
+                    <figcaption><strong>Job title</strong> Town, SC</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+    -->
+
+
 
     <!-- CTA -->
     <section class="section cta-banner">
+        <svg class="cta-map" viewBox="0 0 340 220" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20,190 C100,160 200,80 320,30" fill="none" stroke="#C85A2A" stroke-width="2" stroke-dasharray="7 7" stroke-linecap="round"/>
+            <circle cx="320" cy="30" r="9" fill="rgba(200,90,42,0.25)"/>
+            <circle cx="320" cy="30" r="5" fill="#C85A2A"/>
+            <circle cx="20" cy="190" r="5" fill="none" stroke="rgba(245,240,232,0.6)" stroke-width="2"/>
+        </svg>
         <div class="container">
             <div class="cta-inner uf-reveal">
                 <div class="cta-text">
@@ -467,7 +595,7 @@
 
     <footer>
         <div class="container">
-            <a href="#" class="footer-logo">Urban<span class="r">Fix</span></a>
+            <a href="/" class="footer-logo">Urban<span class="r">Fix</span></a>
             <div class="footer-links">
                 <a href="#services">Services</a>
                 <a href="#how">How It Works</a>
