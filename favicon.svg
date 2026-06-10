@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <rect width="64" height="64" rx="14" fill="#141210"/>
-  <text x="11" y="46" font-family="Georgia, 'Playfair Display', serif" font-size="36" font-weight="700" fill="#F5F0E8">U</text>
-  <text x="33" y="46" font-family="Georgia, 'Playfair Display', serif" font-size="36" font-weight="700" font-style="italic" fill="#C85A2A">F</text>
+  <text x="9" y="46" font-family="'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="800" fill="#F5F0E8">U</text>
+  <text x="34" y="46" font-family="'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="800" fill="#C85A2A">F</text>
 </svg>

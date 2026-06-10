@@ -6,10 +6,10 @@
   <circle cx="1140" cy="300" r="12" fill="#C85A2A"/>
   <circle cx="780" cy="560" r="11" fill="none" stroke="rgba(245,240,232,0.55)" stroke-width="4"/>
   <!-- wordmark -->
-  <text x="90" y="280" font-family="Georgia, serif" font-size="120" font-weight="700" fill="#F5F0E8">Urban<tspan font-style="italic" fill="#C85A2A">Fix</tspan></text>
+  <text x="90" y="280" font-family="'Helvetica Neue', Arial, sans-serif" font-size="112" font-weight="800" fill="#F5F0E8">Urban<tspan fill="#C85A2A">Fix</tspan></text>
   <!-- tagline -->
-  <text x="92" y="360" font-family="Helvetica, Arial, sans-serif" font-size="34" fill="#A09B94">Local home service pros, one platform.</text>
-  <text x="92" y="412" font-family="Helvetica, Arial, sans-serif" font-size="28" fill="#6E6862">Spartanburg &amp; Greenville, SC</text>
+  <text x="92" y="360" font-family="'Helvetica Neue', Arial, sans-serif" font-size="34" fill="#A09B94">Local home service pros, one platform.</text>
+  <text x="92" y="412" font-family="'Helvetica Neue', Arial, sans-serif" font-size="28" fill="#6E6862">Spartanburg &amp; Greenville, SC</text>
   <!-- trust line -->
-  <text x="92" y="540" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#C85A2A" letter-spacing="3">FREE QUOTES · NO SPAM CALLS · LOCAL ONLY</text>
+  <text x="92" y="540" font-family="'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="600" fill="#C85A2A" letter-spacing="3">FREE QUOTES · NO SPAM CALLS · LOCAL ONLY</text>
 </svg>
