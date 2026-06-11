@@ -62,6 +62,12 @@
     --uf-shadow-md: 0 4px 16px rgba(20, 18, 16, 0.08);
     --uf-shadow-lg: 0 20px 50px -12px rgba(20, 18, 16, 0.25);
 
+    /* ── Drenched brand surfaces (heroes, CTA bands — brand register only) ──
+       Deep ember → terracotta. Text on these surfaces is cream; the dark
+       end anchors the regions where copy sits so contrast stays ≥ AA. */
+    --uf-drench: linear-gradient(160deg, #6E2810 0%, #9C3E1A 55%, #C85A2A 100%);
+    --uf-drench-bloom: radial-gradient(ellipse 80% 60% at 78% 18%, rgba(232, 137, 90, 0.35), transparent 70%);
+
     /* ── Motion ── */
     --uf-ease: cubic-bezier(0.22, 1, 0.36, 1);
     --uf-dur-fast: 0.2s;
