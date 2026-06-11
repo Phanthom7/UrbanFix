@@ -70,6 +70,7 @@
             transition: var(--transition);
         }
         .nav-btn:hover { background: var(--orange-hover); transform: translateY(-1px); }
+        .nav-btn-short { display: none; }
 
         /* ── HERO ── */
         .hero {
@@ -239,48 +240,19 @@
         }
         .trust-item i { color: var(--orange); font-size: 1.15rem; }
 
-        /* ── SERVICES ── */
+        /* ── SERVICES (informational coverage strip — the hero card is the picker) ── */
         .services { background: var(--white); }
-        .services-featured {
-            display: grid; grid-template-columns: 1fr 1fr;
-            gap: 16px; margin-top: 48px;
+        .trade-strip {
+            display: flex; flex-wrap: wrap;
+            gap: 14px 32px; margin-top: 40px;
         }
-        .service-feature {
-            display: block; text-decoration: none; color: inherit;
-            background: var(--cream); border: 1px solid var(--border);
-            border-radius: 16px; padding: 32px 28px;
-            position: relative; cursor: pointer;
-            transition: var(--transition);
+        .trade-strip span {
+            display: inline-flex; align-items: center; gap: 10px;
+            font-weight: 600; font-size: 1rem; color: var(--ink);
         }
-        .service-feature:hover {
-            border-color: var(--orange); background: #fff;
-            transform: translateY(-4px); box-shadow: var(--uf-shadow-md);
-        }
-        .service-feature .service-icon { font-size: 2.4rem; color: var(--orange); line-height: 1; }
-        .service-feature h3 { font-family: var(--font-heading); font-size: 1.4rem; margin: 12px 0 6px; }
-        .service-feature p { color: var(--muted); font-size: 0.92rem; line-height: 1.55; }
-        .service-feature .go {
-            position: absolute; top: 26px; right: 26px;
-            color: var(--orange); font-size: 1.25rem;
-            transition: transform 0.2s ease;
-        }
-        .service-feature:hover .go { transform: translateX(4px); }
-        .services-list {
-            display: grid; grid-template-columns: 1fr 1fr;
-            gap: 10px 16px; margin-top: 16px;
-        }
-        .service-row {
-            display: flex; align-items: center; gap: 12px;
-            padding: 14px 16px;
-            background: var(--cream); border: 1px solid var(--border);
-            border-radius: 12px;
-            text-decoration: none; color: inherit;
-            transition: var(--transition);
-        }
-        .service-row:hover { border-color: var(--orange); background: #fff; }
-        .service-row .trade { color: var(--orange); font-size: 1.2rem; line-height: 1; }
-        .service-row .name { font-weight: 600; font-size: 0.95rem; flex: 1; }
-        .service-row .chev { color: var(--muted); font-size: 1rem; }
+        .trade-strip i { color: var(--orange); font-size: 1.3rem; line-height: 1; }
+        .services-note { margin-top: 28px; font-size: 0.92rem; color: var(--muted); }
+        .services-note a { color: var(--orange); font-weight: 600; }
 
         /* ── HOW IT WORKS (editorial timeline) ── */
         .how { background: var(--cream); }
@@ -387,15 +359,16 @@
         /* Responsive */
         @media (max-width: 1024px) {
             .hero-content { grid-template-columns: 1fr; gap: 40px; }
-            .services-featured { grid-template-columns: 1fr; }
             .work-grid { grid-template-columns: 1fr; }
             .cta-inner { flex-direction: column; text-align: center; }
         }
         @media (max-width: 600px) {
-            .logo { font-size: 1.6rem; }
-            .nav-links { gap: 14px; }
+            .logo { font-size: 1.5rem; }
+            .nav-links { gap: 10px; }
             .nav-link[href^="#"] { display: none; }
-            .nav-btn { padding: 9px 14px; font-size: 0.82rem; }
+            .nav-btn { padding: 12px 14px; font-size: 0.82rem; }
+            .nav-btn-full { display: none; }
+            .nav-btn-short { display: inline; }
             .hero h1 { font-size: 2.8rem; }
             .hero-content { padding: 64px 20px; }
             .hero-content > * { min-width: 0; }
@@ -404,7 +377,7 @@
             nav { padding: 0 20px; }
             .trust-strip { padding: 16px 20px; }
             .trust-strip-inner { flex-direction: column; align-items: flex-start; gap: 12px; }
-            .services-list { grid-template-columns: 1fr; }
+            .trade-strip { gap: 12px 22px; }
             .step { grid-template-columns: 64px 1fr; gap: 20px; }
             .step-num { font-size: 3.2rem; }
             .step:not(:last-child)::after { left: 73px; top: 64px; }
@@ -420,7 +393,7 @@
             <a href="#services" class="nav-link">Services</a>
             <a href="#how" class="nav-link">How it Works</a>
             <a href="login.html" class="nav-link">Sign In</a>
-            <a href="for-contractors.html" class="nav-btn">Are you a contractor?</a>
+            <a href="for-contractors.html" class="nav-btn"><span class="nav-btn-full">Are you a contractor?</span><span class="nav-btn-short">For contractors</span></a>
         </div>
     </nav>
 
@@ -495,40 +468,17 @@
             <div class="section-label">What we cover</div>
             <h2 class="section-title uf-reveal">Every trade, one platform.</h2>
             <p class="section-sub">Whether it's an emergency fix or a long-planned renovation, we've got pros ready.</p>
-            <div class="services-featured">
-                <a class="service-feature uf-reveal" href="intake-funnel.html?trade=Plumbing">
-                    <div class="service-icon"><i class="ti ti-droplet"></i></div>
-                    <h3>Plumbing</h3>
-                    <p>Leaks, clogs, water heaters, new installs — from a dripping faucet to a full repipe.</p>
-                    <i class="ti ti-arrow-right go"></i>
-                </a>
-                <a class="service-feature uf-reveal" href="intake-funnel.html?trade=Electrical">
-                    <div class="service-icon"><i class="ti ti-bolt"></i></div>
-                    <h3>Electrical</h3>
-                    <p>Panels, outlets, lighting, fans — small repairs to whole-room rewires.</p>
-                    <i class="ti ti-arrow-right go"></i>
-                </a>
+            <div class="trade-strip uf-reveal">
+                <span><i class="ti ti-droplet"></i>Plumbing</span>
+                <span><i class="ti ti-bolt"></i>Electrical</span>
+                <span><i class="ti ti-wind"></i>HVAC</span>
+                <span><i class="ti ti-hammer"></i>Carpentry</span>
+                <span><i class="ti ti-brush"></i>Painting</span>
+                <span><i class="ti ti-plant"></i>Landscaping</span>
+                <span><i class="ti ti-sparkles"></i>Cleaning</span>
+                <span><i class="ti ti-tool"></i>General handyman</span>
             </div>
-            <div class="services-list">
-                <a class="service-row uf-reveal" href="intake-funnel.html?trade=HVAC">
-                    <i class="ti ti-wind trade"></i><span class="name">HVAC</span><i class="ti ti-chevron-right chev"></i>
-                </a>
-                <a class="service-row uf-reveal" href="intake-funnel.html?trade=Carpentry">
-                    <i class="ti ti-hammer trade"></i><span class="name">Carpentry</span><i class="ti ti-chevron-right chev"></i>
-                </a>
-                <a class="service-row uf-reveal" href="intake-funnel.html?trade=Painting">
-                    <i class="ti ti-brush trade"></i><span class="name">Painting</span><i class="ti ti-chevron-right chev"></i>
-                </a>
-                <a class="service-row uf-reveal" href="intake-funnel.html?trade=Landscaping">
-                    <i class="ti ti-plant trade"></i><span class="name">Landscaping</span><i class="ti ti-chevron-right chev"></i>
-                </a>
-                <a class="service-row uf-reveal" href="intake-funnel.html?trade=Cleaning">
-                    <i class="ti ti-sparkles trade"></i><span class="name">Cleaning</span><i class="ti ti-chevron-right chev"></i>
-                </a>
-                <a class="service-row uf-reveal" href="intake-funnel.html?trade=General">
-                    <i class="ti ti-tool trade"></i><span class="name">General handyman</span><i class="ti ti-chevron-right chev"></i>
-                </a>
-            </div>
+            <p class="services-note">Ready to start? <a href="intake-funnel.html">Describe your job</a> — it takes about 2 minutes.</p>
         </div>
     </section>
 
