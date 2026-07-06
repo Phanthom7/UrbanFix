@@ -598,8 +598,8 @@
             background: var(--cream);
             border: 1px solid var(--border);
             border-radius: var(--radius);
-            width: 272px;
-            min-width: 272px;
+            flex: 1 1 0;
+            min-width: 236px;
             display: flex;
             flex-direction: column;
             max-height: calc(100vh - var(--topbar-h) - 96px); max-height: calc(100dvh - var(--topbar-h) - 96px);
@@ -709,69 +709,6 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-        }
-
-        .job-value {
-            font-weight: 700;
-            font-size: 0.85rem;
-            color: var(--green);
-        }
-
-        .work-status {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            min-width: 420px;
-        }
-
-        .work-step {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            border: none;
-            background: transparent;
-            color: var(--muted);
-            font-family: var(--font-body);
-            font-size: 0.74rem;
-            font-weight: 700;
-            cursor: pointer;
-            padding: 4px 0;
-            white-space: nowrap;
-        }
-
-        .work-step-dot {
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            border: 2px solid var(--border);
-            background: #fff;
-            flex-shrink: 0;
-        }
-
-        .work-step.active {
-            color: var(--orange);
-        }
-
-        .work-step.done {
-            color: var(--ink);
-        }
-
-        .work-step.active .work-step-dot,
-        .work-step.done .work-step-dot {
-            border-color: var(--orange);
-            background: var(--orange);
-            box-shadow: inset 0 0 0 3px #fff;
-        }
-
-        .work-step-line {
-            height: 2px;
-            min-width: 22px;
-            background: var(--border);
-            flex: 1;
-        }
-
-        .work-step-line.done {
-            background: var(--orange);
         }
 
         /* ── CLIENTS TABLE ── */
@@ -1110,22 +1047,6 @@
             }
         }
 
-        /* ── CREW TAB TOGGLE ── */
-        .crew-tab {
-            border: 1px solid var(--border);
-            background: #fff;
-        }
-        .crew-tab.active {
-            background: var(--ink);
-            color: #fff;
-            border-color: var(--ink);
-        }
-        @media (max-width: 720px) {
-            #view-crew .card-body[style*="grid-template-columns"] {
-                grid-template-columns: 1fr !important;
-            }
-        }
-
         /* ── EMPTY / PLACEHOLDER ── */
         .placeholder {
             display: flex;
@@ -1303,6 +1224,262 @@
             border-radius: var(--radius-sm);
         }
 
+        /* Kanban — card chips, empty states, focus */
+        .job-card:focus-visible {
+            outline: 2px solid var(--orange);
+            outline-offset: 2px;
+        }
+        .job-card-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 9px;
+        }
+        .job-chip {
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+        .chip-visit {
+            background: var(--blue-tint, #DBEAFE);
+            color: var(--blue-text, #1E40AF);
+        }
+        .chip-due {
+            background: rgba(20, 18, 16, 0.06);
+            color: var(--ink-80, var(--ink));
+        }
+        .job-card-footer:empty { display: none; }
+
+        /* Assignee chip on cards + avatar */
+        .assignee-avatar {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--orange);
+            color: #fff;
+            font-size: 0.68rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            letter-spacing: 0.02em;
+        }
+        .assignee-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            border-radius: 20px;
+            padding: 5px 12px 5px 5px;
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--ink);
+            cursor: pointer;
+            min-height: 36px;
+        }
+        .assignee-chip:hover { border-color: var(--orange); }
+        .assignee-chip:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+        .assignee-chip-empty {
+            padding: 5px 12px;
+            color: var(--muted);
+            border-style: dashed;
+            background: transparent;
+        }
+        .assignee-chip-empty:hover { color: var(--orange); }
+
+        /* Crew picker sheet */
+        .sheet-sub {
+            font-size: 0.82rem;
+            color: var(--muted);
+            padding: 0 4px 8px;
+            margin-top: -6px;
+        }
+        .crew-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 40vh;
+            max-height: 40dvh;
+            overflow-y: auto;
+        }
+        .crew-btn-text {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            flex: 1;
+            min-width: 0;
+        }
+        .crew-btn-role {
+            font-size: 0.75rem;
+            font-weight: 400;
+            color: var(--muted);
+        }
+        .crew-check {
+            color: var(--green);
+            font-weight: 700;
+            font-size: 1rem;
+        }
+        .sheet-btn[aria-current="true"] { border-color: var(--green); }
+        .crew-remove-btn { color: var(--uf-red-text, #B91C1C); }
+        .crew-add-form {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .crew-add-form input {
+            min-height: 48px;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+        .crew-add-form input:focus-visible { outline: 2px solid var(--orange); outline-offset: 1px; }
+        .column-empty {
+            padding: 22px 12px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.8rem;
+            line-height: 1.5;
+            border: 1px dashed var(--border);
+            border-radius: var(--radius-sm);
+        }
+
+        /* First-visit board hint */
+        .board-hint {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: var(--orange-tint);
+            border: 1px solid var(--orange);
+            border-radius: var(--radius-sm);
+            padding: 10px 14px;
+            margin-bottom: 16px;
+            font-size: 0.85rem;
+            color: var(--ink);
+        }
+
+        /* Toast inline action (Undo) */
+        .toast {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .toast-action {
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            cursor: pointer;
+            padding: 8px 6px;
+            margin: -8px -6px;
+            flex-shrink: 0;
+        }
+
+        /* Card action sheet — bottom sheet on mobile, centered on desktop */
+        .sheet-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 18, 16, 0.45);
+            z-index: 10001;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity var(--dur-fast, 0.2s) var(--ease, ease);
+        }
+        .sheet-overlay.open { opacity: 1; }
+        .action-sheet {
+            background: var(--surface);
+            border-radius: 16px 16px 0 0;
+            padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            transform: translateY(24px);
+            transition: transform var(--dur-fast, 0.2s) var(--ease, ease);
+            max-height: 85vh;
+            max-height: 85dvh;
+            overflow-y: auto;
+        }
+        .sheet-overlay.open .action-sheet { transform: translateY(0); }
+        @media (min-width: 641px) {
+            .sheet-overlay { align-items: center; }
+            .action-sheet { border-radius: 16px; padding: 20px; box-shadow: var(--shadow-lg, 0 20px 50px rgba(0,0,0,0.25)); }
+        }
+        .sheet-title {
+            font-family: var(--font-head);
+            font-weight: 700;
+            font-size: 1.05rem;
+            padding: 4px 4px 8px;
+        }
+        .sheet-group-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--muted);
+            padding: 8px 4px 0;
+        }
+        .sheet-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            min-height: 48px;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--surface);
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--ink);
+            cursor: pointer;
+            text-align: left;
+        }
+        .sheet-btn:hover:not([disabled]) { border-color: var(--ink); }
+        .sheet-btn:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+        .sheet-btn[disabled] { opacity: 0.55; cursor: default; }
+        .sheet-current { font-weight: 400; color: var(--muted); font-size: 0.82rem; }
+        .sheet-btn-primary {
+            background: var(--orange);
+            border-color: var(--orange);
+            color: #fff;
+        }
+        .sheet-btn-primary:hover { border-color: var(--orange); opacity: 0.92; }
+        .sheet-btn-cancel { justify-content: center; color: var(--muted); margin-top: 4px; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .sheet-overlay, .action-sheet, .toast { transition: none; }
+        }
+
+        /* Mobile board: one column per swipe */
+        @media (max-width: 640px) {
+            .kanban-board {
+                scroll-snap-type: x mandatory;
+                -webkit-overflow-scrolling: touch;
+            }
+            .kanban-column {
+                min-width: 84vw;
+                width: 84vw;
+                scroll-snap-align: start;
+            }
+            .job-card { min-height: 56px; }
+        }
+
         /* Skeleton card variants */
         .skel-card {
             background: var(--surface);
@@ -1411,15 +1588,6 @@
             .charts-grid {
                 grid-template-columns: 1fr;
             }
-
-            /* schedule card has inline overflow:hidden — let the week scroll sideways instead */
-            #view-schedule .card {
-                overflow-x: auto !important;
-            }
-
-            #schedule-grid {
-                min-width: 980px;
-            }
         }
     </style>
 </head>
@@ -1451,15 +1619,6 @@
                 </svg>
                 Current Work
             </button>
-            <button class="nav-item" data-view="schedule" onclick="switchView('schedule')">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                    <rect x="3" y="4" width="18" height="18" rx="2" />
-                    <line x1="16" y1="2" x2="16" y2="6" />
-                    <line x1="8" y1="2" x2="8" y2="6" />
-                    <line x1="3" y1="10" x2="21" y2="10" />
-                </svg>
-                Schedule
-            </button>
             <button class="nav-item" data-view="leads" onclick="switchView('leads')">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
                     <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9" />
@@ -1475,15 +1634,6 @@
                     <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
                 </svg>
                 Clients
-            </button>
-            <button class="nav-item" data-view="crew" onclick="switchView('crew')">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                    <path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/>
-                    <circle cx="9" cy="7" r="4"/>
-                    <path d="M22 21v-2a4 4 0 00-3-3.87"/>
-                    <path d="M16 3.13a4 4 0 010 7.75"/>
-                </svg>
-                Crew
             </button>
         </nav>
 
@@ -1560,20 +1710,20 @@
                         <div class="stat-sub">waiting for response</div>
                     </div>
                     <div class="stat-card accent">
-                        <div class="stat-label">Unpaid Invoices</div>
-                        <div class="stat-value orange" id="ov-unpaid">$0</div>
-                        <div class="stat-sub" id="ov-unpaid-sub">0 invoices outstanding</div>
+                        <div class="stat-label">Ready to Invoice</div>
+                        <div class="stat-value orange" id="ov-unpaid">—</div>
+                        <div class="stat-sub" id="ov-unpaid-sub">finished jobs waiting on an invoice</div>
                     </div>
                     <div class="stat-card positive">
-                        <div class="stat-label">Total Revenue</div>
-                        <div class="stat-value green" id="ov-revenue">$0</div>
-                        <div class="stat-sub up">From completed & invoiced jobs</div>
+                        <div class="stat-label">In Progress</div>
+                        <div class="stat-value green" id="ov-revenue">—</div>
+                        <div class="stat-sub up">jobs your crew is working on</div>
                     </div>
                 </div>
 
                 <div class="card" style="margin-top: 24px; margin-bottom: 0;">
                     <div class="card-header">
-                        <span class="card-title">Weekly Performance</span>
+                        <span class="card-title">Jobs Completed This Week</span>
                     </div>
                     <div style="height: 220px; padding: 12px 16px;">
                         <canvas id="overviewChart"></canvas>
@@ -1593,37 +1743,25 @@
 
 
 
-            <!-- ══ PIPELINE ══ -->
+            <!-- ══ PIPELINE (kanban board) ══ -->
             <div id="view-pipeline" class="view-panel">
                 <div class="page-header" style="margin-bottom: 24px;">
                     <div>
-                        <h2 style="font-family: var(--font-head); font-size: 1.5rem;">Active Jobs</h2>
-                        <div class="sub" style="color: var(--muted); font-size: 0.9rem;">Manage and update statuses for
-                            your active jobs</div>
+                        <h2 style="font-family: var(--font-head); font-size: 1.5rem;">Your Jobs</h2>
+                        <div class="sub" style="color: var(--muted); font-size: 0.9rem;">Drag a job card to move it, or
+                            tap a card for more options</div>
                     </div>
                 </div>
 
                 <div id="pending-appt-banner"></div>
 
-                <div class="card">
-                    <div class="table-wrap">
-                        <table style="width: 100%; text-align: left; border-collapse: collapse;">
-                            <thead>
-                                <tr style="border-bottom: 1px solid var(--border-soft);">
-                                    <th style="padding: 12px; color: var(--muted); font-weight: 600;">Job Title</th>
-                                    <th style="padding: 12px; color: var(--muted); font-weight: 600;">Client</th>
-                                    <th style="padding: 12px; color: var(--muted); font-weight: 600;">Value</th>
-                                    <th style="padding: 12px; color: var(--muted); font-weight: 600;">Customer Status</th>
-                                    <th
-                                        style="padding: 12px; color: var(--muted); font-weight: 600; text-align: right;">
-                                        Action</th>
-                                </tr>
-                            </thead>
-                            <tbody id="jobs-list-container">
-                                <!-- Populated via JS -->
-                            </tbody>
-                        </table>
-                    </div>
+                <div id="board-hint" class="board-hint" style="display:none;" role="note">
+                    <span>Tip: drag a card between columns, or tap it to move it and assign crew.</span>
+                    <button class="btn btn-ghost btn-sm" onclick="dismissBoardHint()" aria-label="Dismiss tip">Got it</button>
+                </div>
+
+                <div class="kanban-board" id="kanban-board" aria-label="Job board">
+                    <!-- Columns populated via JS from KANBAN_COLUMNS -->
                 </div>
             </div>
 
@@ -1701,13 +1839,12 @@
                                     <th>Contact</th>
                                     <th>Address</th>
                                     <th>Total Jobs</th>
-                                    <th>Lifetime Value</th>
                                     <th>Status</th>
                                 </tr>
                             </thead>
                             <tbody id="clients-tbody">
                                 <tr>
-                                    <td colspan="6">
+                                    <td colspan="5">
                                         <div class="placeholder">
                                             <div class="placeholder-title">Loading clients…</div>
                                         </div>
@@ -1719,160 +1856,6 @@
                 </div>
             </div>
 
-            <!-- ══ CREW ══ -->
-            <div id="view-crew" class="view-panel">
-                <div style="display: flex; gap: 10px; margin-bottom: 18px;">
-                    <button class="btn btn-ghost btn-sm crew-tab active" data-crew-tab="roster" onclick="switchCrewTab('roster')">Roster</button>
-                    <button class="btn btn-ghost btn-sm crew-tab"        data-crew-tab="schedule" onclick="switchCrewTab('schedule')">Schedule</button>
-                </div>
-
-                <div id="crew-tab-roster" class="crew-tab-panel" style="display: block;">
-                    <div class="card">
-                        <div class="card-header">
-                            <span class="card-title">Add a crew member</span>
-                        </div>
-                        <div class="card-body" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-                            <input type="text" id="crew-new-name"  placeholder="Name"   maxlength="80"
-                                style="padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit;">
-                            <input type="text" id="crew-new-role"  placeholder="Role (e.g. Plumber)" maxlength="60"
-                                style="padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit;">
-                            <input type="tel"  id="crew-new-phone" placeholder="Phone"  maxlength="30"
-                                style="padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit;">
-                            <input type="email" id="crew-new-email" placeholder="Email" maxlength="120"
-                                style="padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit;">
-                            <div style="grid-column: 1 / -1; display: flex; justify-content: flex-end;">
-                                <button class="btn btn-primary btn-sm" onclick="submitNewCrewMember()">Add to crew</button>
-                            </div>
-                        </div>
-                    </div>
-                    <div style="height: 16px;"></div>
-                    <div class="card">
-                        <div class="card-header">
-                            <span class="card-title">Your crew</span>
-                        </div>
-                        <div class="card-body" id="crew-roster-list">
-                            <div class="placeholder" style="padding: 16px;"><div class="placeholder-title">Loading…</div></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="crew-tab-schedule" class="crew-tab-panel" style="display: none;">
-                    <div class="card">
-                        <div class="card-header">
-                            <span class="card-title">Assign someone to a project</span>
-                        </div>
-                        <div class="card-body" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-                            <select id="assign-employee-id" style="padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; background: #fff; font-family: inherit;">
-                                <option value="">Crew member…</option>
-                            </select>
-                            <select id="assign-project-id" style="padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; background: #fff; font-family: inherit;">
-                                <option value="">Project…</option>
-                            </select>
-                            <input type="date" id="assign-date"
-                                style="padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit;">
-                            <div style="display: flex; gap: 6px;">
-                                <input type="time" id="assign-start" placeholder="Start"
-                                    style="flex: 1; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit;">
-                                <input type="time" id="assign-end"   placeholder="End"
-                                    style="flex: 1; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit;">
-                            </div>
-                            <input type="text" id="assign-notes" placeholder="Notes (optional)" maxlength="300"
-                                style="grid-column: 1 / -1; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit;">
-                            <div style="grid-column: 1 / -1; display: flex; justify-content: flex-end;">
-                                <button class="btn btn-primary btn-sm" onclick="submitNewAssignment(false)">Assign</button>
-                            </div>
-                        </div>
-                    </div>
-                    <div style="height: 16px;"></div>
-                    <div class="card">
-                        <div class="card-header">
-                            <span class="card-title">Upcoming schedule</span>
-                            <button class="btn btn-ghost btn-sm" onclick="loadAssignments()">Refresh</button>
-                        </div>
-                        <div class="card-body" id="crew-schedule-list">
-                            <div class="placeholder" style="padding: 16px;"><div class="placeholder-title">Loading…</div></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ══ ANALYTICS ══ -->
-            <div id="view-analytics" class="view-panel">
-                <div class="stats-grid">
-                    <div class="stat-card positive">
-                        <div class="stat-label">This Week's Revenue</div>
-                        <div class="stat-value green">$2,750</div>
-                        <div class="stat-sub up">↑ 12% vs last week</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-label">Jobs Completed</div>
-                        <div class="stat-value">8</div>
-                        <div class="stat-sub">this month</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-label">Avg. Job Size</div>
-                        <div class="stat-value">$343</div>
-                    </div>
-                    <div class="stat-card accent">
-                        <div class="stat-label">Unpaid Invoices</div>
-                        <div class="stat-value orange">$1,250</div>
-                        <div class="stat-sub">2 invoices due</div>
-                    </div>
-                </div>
-
-                <div class="charts-grid">
-                    <div class="card">
-                        <div class="card-header"><span class="card-title">Revenue — Last 30 Days</span></div>
-                        <div class="card-body">
-                            <div class="chart-wrap"><canvas id="revenueChart"></canvas></div>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <div class="card-header"><span class="card-title">Jobs by Service Type</span></div>
-                        <div class="card-body">
-                            <div class="chart-wrap"><canvas id="serviceChart"></canvas></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ══ SCHEDULE ══ -->
-            <div id="view-schedule" class="view-panel">
-                <div class="page-header"
-                    style="margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center;">
-                    <div>
-                        <h2 style="font-family: var(--font-head); font-size: 1.5rem;">Schedule</h2>
-                        <div class="sub" style="color: var(--muted); font-size: 0.9rem;">Your upcoming jobs and
-                            appointments for the week</div>
-                    </div>
-                </div>
-
-                <div class="card" style="padding: 0; overflow: hidden;">
-                    <div id="schedule-grid"
-                        style="display: grid; grid-template-columns: repeat(7, 1fr); background: var(--border-soft); gap: 1px;">
-                    </div>
-                </div>
-            </div>
-
-            <!-- ══ REVIEWS ══ -->
-            <div id="view-reviews" class="view-panel">
-                <div class="card">
-                    <div class="placeholder">
-                        <div class="placeholder-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="1.75">
-                                <polygon
-                                    points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" />
-                            </svg>
-                        </div>
-                        <div class="placeholder-title">Review Management</div>
-                        <div class="placeholder-sub">Monitor your reputation, respond to reviews, and send review
-                            requests to past clients.</div>
-                        <button class="btn btn-ghost btn-sm"
-                            onclick="toast('We\'ll notify you when this is ready.')">Notify me</button>
-                    </div>
-                </div>
-            </div>
 
         </section>
     </main>
@@ -1925,8 +1908,6 @@
             pipeline: 'Current Work',
             leads: 'New Leads',
             clients: 'Clients',
-            crew: 'Crew',
-            schedule: 'Schedule',
         };
 
         function toggleNav() {
@@ -1955,23 +1936,33 @@
             if (panel) panel.classList.add('active');
             document.getElementById('pageTitle').textContent = PAGE_TITLES[viewId] || viewId;
 
-            if (viewId === 'schedule') renderSchedule();
             if (viewId === 'pipeline') loadPendingAppts();
-            if (viewId === 'crew') loadCrew();
         }
 
         /* ══ TOAST ══ */
-        function toast(msg, type = '') {
+        // opts.actionLabel + opts.onAction render an inline action button (e.g. Undo).
+        function toast(msg, type = '', opts = {}) {
             const root = document.getElementById('toast-root');
             const el = document.createElement('div');
             el.className = 'toast' + (type ? ' ' + type : '');
-            el.textContent = msg;
-            root.appendChild(el);
-            requestAnimationFrame(() => { requestAnimationFrame(() => el.classList.add('show')); });
-            setTimeout(() => {
+            const text = document.createElement('span');
+            text.textContent = msg;
+            el.appendChild(text);
+            const lifetime = opts.actionLabel ? 6000 : 3200;
+            const dismiss = () => {
                 el.classList.remove('show');
                 setTimeout(() => el.remove(), 250);
-            }, 3200);
+            };
+            if (opts.actionLabel && typeof opts.onAction === 'function') {
+                const btn = document.createElement('button');
+                btn.className = 'toast-action';
+                btn.textContent = opts.actionLabel;
+                btn.addEventListener('click', () => { dismiss(); opts.onAction(); });
+                el.appendChild(btn);
+            }
+            root.appendChild(el);
+            requestAnimationFrame(() => { requestAnimationFrame(() => el.classList.add('show')); });
+            setTimeout(dismiss, lifetime);
         }
 
         /* ══ UTILS ══ */
@@ -1988,11 +1979,6 @@
             return new Date(ts);
         }
 
-        function money(value) {
-            const amount = Number(value) || 0;
-            return '$' + amount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        }
-
         function shortDate(ts) {
             const date = parseDate(ts);
             return date && !Number.isNaN(date.getTime()) ? date.toLocaleDateString() : 'Not specified';
@@ -2000,72 +1986,426 @@
 
         /* ══ JOBS STATE ══ */
         // Project details, messaging, documents, and timeline all live in
-        // project-workspace.html — clicking a row in Current Work navigates there.
+        // project-workspace.html — opening a card in the board navigates there.
         window.currentJobs = [];
         window.clientsMap = {};
 
-        /* ══ removed: SHARED DOCUMENTS panel (now in project-workspace.html) ══ */
+        /* ══ KANBAN BOARD ══ */
+        // Column → stage mapping. Stage strings never change (the homeowner
+        // dashboard mirrors them via leads.status); columns only group them.
+        const KANBAN_COLUMNS = [
+            { key: 'todo',       label: 'To-Do',       stages: ['New', 'Scheduled'], dropStage: 'New',         ind: 'ci-new' },
+            { key: 'inprogress', label: 'In Progress', stages: ['In Progress'],      dropStage: 'In Progress', ind: 'ci-progress' },
+            { key: 'done',       label: 'Done',        stages: ['Completed'],        dropStage: 'Completed',   ind: 'ci-completed' },
+            { key: 'invoiced',   label: 'Invoiced',    stages: ['Invoiced'],         dropStage: 'Invoiced',    ind: 'ci-invoiced' },
+        ];
+
+        const COLUMN_EMPTY_HINTS = {
+            todo: 'Nothing here — accept a lead to start a job.',
+            inprogress: 'Drag a job here when work starts.',
+            done: 'Finished jobs land here.',
+            invoiced: 'Move a job here once you’ve sent the invoice.',
+        };
+
+        function columnForStage(stage) {
+            return KANBAN_COLUMNS.find(c => c.stages.includes(stage)) || KANBAN_COLUMNS[0];
+        }
 
         function updateJobStage(jobId, newStage) {
-            toast(`Status updated to ${newStage}`, 'success');
-            authFetch(`/api/jobs/${jobId}/stage`, {
+            return authFetch(`/api/jobs/${jobId}/stage`, {
                 method: 'PATCH',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ stage: newStage })
-            }).then(res => {
-                if (res && !res.ok) toast('Failed to update stage.', 'error');
-                loadJobs();
-            }).catch(() => toast('Failed to update stage.', 'error'));
-        }
-
-        const CUSTOMER_STATUS_STAGES = ['New', 'Scheduled', 'In Progress', 'Completed'];
-
-        function buildCustomerStatusBar(job) {
-            const normalizedStage = job.stage === 'Invoiced' ? 'Completed' : job.stage;
-            const currentIdx = Math.max(0, CUSTOMER_STATUS_STAGES.indexOf(normalizedStage));
-            return `<div class="work-status" aria-label="Customer visible job status">
-                ${CUSTOMER_STATUS_STAGES.map((stage, idx) => {
-                    const stateClass = idx < currentIdx ? 'done' : (idx === currentIdx ? 'active' : '');
-                    const line = idx < CUSTOMER_STATUS_STAGES.length - 1
-                        ? `<div class="work-step-line ${idx < currentIdx ? 'done' : ''}"></div>`
-                        : '';
-                    return `<button class="work-step ${stateClass}" onclick="updateJobStage('${job.id}', '${stage}')" title="Update customer status to ${stage}">
-                        <span class="work-step-dot"></span><span>${stage}</span>
-                    </button>${line}`;
-                }).join('')}
-            </div>`;
-        }
-
-        function buildJobRow(job) {
-            const tr = document.createElement('tr');
-            tr.style.borderBottom = '1px solid var(--border-soft)';
-            tr.style.cursor = 'pointer';
-            tr.title = 'Open project workspace';
-
-            const client = window.clientsMap[job.client_id];
-            const clientName = client ? client.name : (job.client_name || '-');
-
-            const val = job.value ? '$' + Number(job.value).toLocaleString() : '-';
-
-            tr.innerHTML = `
-                <td style="padding: 16px 12px; font-weight: 500; color: var(--ink);">${escHtml(job.title)}</td>
-                <td style="padding: 16px 12px; color: var(--muted);">${escHtml(clientName)}</td>
-                <td style="padding: 16px 12px; font-weight: 600; color: var(--green);">${val}</td>
-                <td style="padding: 16px 12px;">${buildCustomerStatusBar(job)}</td>
-                <td style="padding: 16px 12px; text-align: right; white-space: nowrap;" data-row-actions>
-                    <button class="btn btn-primary btn-sm" data-open-project>Open project</button>
-                </td>
-            `;
-            const openWorkspace = () => {
-                window.location.href = 'project-workspace.html?id=' + encodeURIComponent(job.id);
-            };
-            tr.addEventListener('click', (e) => {
-                // Avoid double-firing when the button itself is clicked.
-                if (e.target.closest('[data-row-actions]')) return;
-                openWorkspace();
             });
-            tr.querySelector('[data-open-project]').addEventListener('click', openWorkspace);
-            return tr;
+        }
+
+        function buildJobCard(job) {
+            const card = document.createElement('div');
+            const col = columnForStage(job.stage);
+            const client = window.clientsMap[job.client_id];
+            const clientName = client ? client.name : (job.client_name || '');
+
+            card.className = 'job-card';
+            card.draggable = true;
+            card.tabIndex = 0;
+            card.setAttribute('role', 'button');
+            card.dataset.jobId = job.id;
+            card.dataset.stage = job.stage;
+            card.setAttribute('aria-label',
+                `${job.title}${clientName ? ', ' + clientName : ''}, in ${col.label}. Press Enter for actions.`);
+
+            const chips = [];
+            if (job.priority === 'Urgent') {
+                chips.push('<span class="badge badge-orange job-chip">Urgent</span>');
+            }
+            if (job.stage === 'Scheduled') {
+                chips.push('<span class="job-chip chip-visit">Visit scheduled</span>');
+            }
+            if (job.due_date) {
+                const d = parseDate(job.due_date);
+                if (d && !Number.isNaN(d.getTime())) {
+                    chips.push(`<span class="job-chip chip-due">Due ${d.toLocaleDateString([], { month: 'short', day: 'numeric' })}</span>`);
+                }
+            }
+
+            card.innerHTML = `
+                <div class="job-card-title">${escHtml(job.title)}</div>
+                ${clientName ? `<div class="job-card-client">${escHtml(clientName)}</div>` : ''}
+                ${chips.length ? `<div class="job-card-chips">${chips.join('')}</div>` : ''}
+                <div class="job-card-footer">
+                    ${buildAssigneeChipHTML(job)}
+                </div>
+            `;
+
+            card.addEventListener('dragstart', (e) => {
+                e.dataTransfer.setData('text/plain', job.id);
+                e.dataTransfer.effectAllowed = 'move';
+                card.classList.add('dragging');
+            });
+            card.addEventListener('dragend', () => card.classList.remove('dragging'));
+
+            const openSheet = () => openCardSheet(job.id);
+            card.addEventListener('click', (e) => {
+                if (e.target.closest('[data-assignee-chip]')) { openCrewPicker(job.id); return; }
+                openSheet();
+            });
+            card.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSheet(); }
+            });
+
+            return card;
+        }
+
+        function initialsFor(name) {
+            return String(name || '').trim().split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase() || '?';
+        }
+
+        function buildAssigneeChipHTML(job) {
+            if (job.assignee_name) {
+                const first = String(job.assignee_name).trim().split(/\s+/)[0];
+                return `<button class="assignee-chip" data-assignee-chip title="Assigned to ${escHtml(job.assignee_name)} — tap to change" aria-label="Assigned to ${escHtml(job.assignee_name)}. Tap to change.">
+                    <span class="assignee-avatar">${escHtml(initialsFor(job.assignee_name))}</span>${escHtml(first)}
+                </button>`;
+            }
+            return `<button class="assignee-chip assignee-chip-empty" data-assignee-chip aria-label="Assign a crew member to ${escHtml(job.title)}">＋ Assign</button>`;
+        }
+
+        async function assignJob(jobId, employeeId) {
+            const job = (window.currentJobs || []).find(j => j.id === jobId);
+            if (!job) return;
+            const prev = { id: job.assignee_id || null, name: job.assignee_name || null };
+            const emp = employeeId ? (window.currentCrew || []).find(c => c.id === employeeId) : null;
+
+            job.assignee_id = employeeId || null;
+            job.assignee_name = emp ? emp.name : null;
+            renderKanban();
+
+            try {
+                const res = await authFetch(`/api/jobs/${jobId}/assignee`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ assignee_id: employeeId || null })
+                });
+                if (!res || !res.ok) throw new Error('assign failed');
+                toast(emp ? `${emp.name.split(/\s+/)[0]} is on ${job.title}` : 'Assignment removed', 'success');
+            } catch {
+                job.assignee_id = prev.id;
+                job.assignee_name = prev.name;
+                renderKanban();
+                toast('Couldn’t update the assignment — check your connection and try again.', 'error');
+            }
+        }
+
+        function openCrewPicker(jobId) {
+            closeCardSheet();
+            const job = (window.currentJobs || []).find(j => j.id === jobId);
+            if (!job) return;
+            const returnFocusEl = document.activeElement;
+            const crew = (window.currentCrew || []).filter(c => c.is_active !== false);
+
+            const overlay = document.createElement('div');
+            overlay.className = 'sheet-overlay';
+            overlay.innerHTML = `
+                <div class="action-sheet" role="dialog" aria-modal="true" aria-label="Assign crew to ${escHtml(job.title)}">
+                    <div class="sheet-title">Who’s on this job?</div>
+                    <div class="sheet-sub">${escHtml(job.title)}</div>
+                    <div class="crew-list">
+                        ${crew.length === 0 ? '<div class="column-empty">No crew yet — add your first crew member below.</div>' : ''}
+                        ${crew.map(c => `
+                            <button class="sheet-btn" data-crew-id="${escHtml(c.id)}" ${c.id === job.assignee_id ? 'aria-current="true"' : ''}>
+                                <span class="assignee-avatar">${escHtml(initialsFor(c.name))}</span>
+                                <span class="crew-btn-text">${escHtml(c.name)}${c.role ? `<span class="crew-btn-role">${escHtml(c.role)}</span>` : ''}</span>
+                                ${c.id === job.assignee_id ? '<span class="crew-check" aria-hidden="true">✓</span>' : ''}
+                            </button>`).join('')}
+                        ${job.assignee_id ? '<button class="sheet-btn crew-remove-btn" data-crew-remove>Remove assignment</button>' : ''}
+                    </div>
+                    <button class="sheet-btn" data-crew-add-toggle>＋ Add crew member</button>
+                    <form class="crew-add-form" data-crew-add-form hidden>
+                        <input type="text" name="name" placeholder="Name" maxlength="80" required autocomplete="off">
+                        <input type="text" name="role" placeholder="Trade (e.g. Plumber)" maxlength="60" autocomplete="off">
+                        <button type="submit" class="sheet-btn sheet-btn-primary">Add &amp; assign</button>
+                    </form>
+                    <button class="sheet-btn sheet-btn-cancel" data-sheet-cancel>Cancel</button>
+                </div>
+            `;
+            document.body.appendChild(overlay);
+            document.body.style.overflow = 'hidden';
+
+            const sheet = overlay.querySelector('.action-sheet');
+            const cleanup = () => {
+                overlay.remove();
+                document.body.style.overflow = '';
+                document.removeEventListener('keydown', onKeydown);
+                if (returnFocusEl && document.contains(returnFocusEl)) returnFocusEl.focus();
+            };
+            activeSheetCleanup = cleanup;
+
+            const focusables = () => Array.from(sheet.querySelectorAll('button:not([disabled]):not([hidden]), input:not([hidden])')).filter(el => !el.closest('[hidden]'));
+            const onKeydown = (e) => {
+                if (e.key === 'Escape') { e.preventDefault(); closeCardSheet(); }
+                if (e.key === 'Tab') {
+                    const els = focusables();
+                    if (!els.length) return;
+                    const first = els[0], last = els[els.length - 1];
+                    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+                    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+                }
+            };
+            document.addEventListener('keydown', onKeydown);
+
+            overlay.addEventListener('click', (e) => { if (e.target === overlay) closeCardSheet(); });
+            sheet.querySelector('[data-sheet-cancel]').addEventListener('click', closeCardSheet);
+
+            sheet.querySelectorAll('[data-crew-id]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = btn.dataset.crewId;
+                    closeCardSheet();
+                    if (id !== job.assignee_id) assignJob(job.id, id);
+                });
+            });
+            const removeBtn = sheet.querySelector('[data-crew-remove]');
+            if (removeBtn) removeBtn.addEventListener('click', () => { closeCardSheet(); assignJob(job.id, null); });
+
+            const addToggle = sheet.querySelector('[data-crew-add-toggle]');
+            const addForm = sheet.querySelector('[data-crew-add-form]');
+            addToggle.addEventListener('click', () => {
+                addToggle.hidden = true;
+                addForm.hidden = false;
+                addForm.querySelector('input[name="name"]').focus();
+            });
+            addForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const name = addForm.querySelector('input[name="name"]').value.trim();
+                const role = addForm.querySelector('input[name="role"]').value.trim();
+                if (!name) return;
+                const submitBtn = addForm.querySelector('button[type="submit"]');
+                submitBtn.disabled = true;
+                try {
+                    const res = await authFetch('/api/employees', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ name, role })
+                    });
+                    if (!res || !res.ok) throw new Error('create failed');
+                    const created = await res.json();
+                    await loadCrew();
+                    closeCardSheet();
+                    assignJob(job.id, created.id);
+                } catch {
+                    submitBtn.disabled = false;
+                    toast('Couldn’t add the crew member — check your connection and try again.', 'error');
+                }
+            });
+
+            requestAnimationFrame(() => {
+                overlay.classList.add('open');
+                const first = focusables()[0];
+                if (first) first.focus();
+            });
+        }
+
+        function renderKanban() {
+            const board = document.getElementById('kanban-board');
+            if (!board) return;
+            const jobs = window.currentJobs || [];
+            board.innerHTML = '';
+
+            KANBAN_COLUMNS.forEach(col => {
+                const colJobs = jobs
+                    .filter(j => col.stages.includes(j.stage))
+                    .sort((a, b) => {
+                        const pa = Number(a.position) || 0, pb = Number(b.position) || 0;
+                        if (pa !== pb) return pa - pb;
+                        const ua = parseDate(a.updatedAt || a.createdAt)?.getTime() || 0;
+                        const ub = parseDate(b.updatedAt || b.createdAt)?.getTime() || 0;
+                        return ub - ua;
+                    });
+
+                const colEl = document.createElement('div');
+                colEl.className = 'kanban-column';
+                colEl.dataset.column = col.key;
+                colEl.innerHTML = `
+                    <div class="column-header">
+                        <span class="column-title"><span class="col-indicator ${col.ind}"></span>${col.label}</span>
+                        <span class="column-count" aria-label="${colJobs.length} jobs in ${col.label}">${colJobs.length}</span>
+                    </div>
+                    <div class="column-body" data-column="${col.key}"></div>
+                `;
+
+                const body = colEl.querySelector('.column-body');
+                if (colJobs.length === 0) {
+                    body.innerHTML = `<div class="column-empty">${COLUMN_EMPTY_HINTS[col.key] || ''}</div>`;
+                } else {
+                    colJobs.forEach(job => body.appendChild(buildJobCard(job)));
+                }
+
+                body.addEventListener('dragover', (e) => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; body.classList.add('drag-over'); });
+                body.addEventListener('dragleave', () => body.classList.remove('drag-over'));
+                body.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    body.classList.remove('drag-over');
+                    const jobId = e.dataTransfer.getData('text/plain');
+                    if (jobId) moveJob(jobId, col.key);
+                });
+
+                board.appendChild(colEl);
+            });
+
+            maybeShowBoardHint();
+        }
+
+        // Single choke point for every move (drag, tap-to-move, undo).
+        async function moveJob(jobId, targetColumnKey, opts = {}) {
+            const job = (window.currentJobs || []).find(j => j.id === jobId);
+            const target = KANBAN_COLUMNS.find(c => c.key === targetColumnKey);
+            if (!job || !target) return;
+            // No-op inside the same column — also preserves the 'Scheduled'
+            // sub-state when a card is dropped back into To-Do.
+            if (target.stages.includes(job.stage)) return;
+
+            const prevStage = job.stage;
+            job.stage = target.dropStage;
+            renderKanban();
+            updateDashboardOverview();
+
+            try {
+                const res = await updateJobStage(jobId, target.dropStage);
+                if (!res || !res.ok) throw new Error('stage update failed');
+                if (!opts.silent) {
+                    toast(`Moved to ${target.label}`, 'success', {
+                        actionLabel: 'Undo',
+                        onAction: () => {
+                            const prevCol = columnForStage(prevStage);
+                            // Restore the exact previous stage (e.g. 'Scheduled', not just 'New').
+                            job.stage = prevStage;
+                            renderKanban();
+                            updateDashboardOverview();
+                            updateJobStage(jobId, prevStage).then(r => {
+                                if (!r || !r.ok) { toast('Couldn’t undo — check your connection and try again.', 'error'); loadJobs(); }
+                            }).catch(() => { toast('Couldn’t undo — check your connection and try again.', 'error'); loadJobs(); });
+                        }
+                    });
+                }
+            } catch {
+                job.stage = prevStage;
+                renderKanban();
+                updateDashboardOverview();
+                toast('Couldn’t move the job — check your connection and try again.', 'error');
+            }
+        }
+
+        /* ── Card action sheet (tap/click/keyboard path) ── */
+        let activeSheetCleanup = null;
+
+        function closeCardSheet() {
+            if (activeSheetCleanup) { activeSheetCleanup(); activeSheetCleanup = null; }
+        }
+
+        function openCardSheet(jobId) {
+            closeCardSheet();
+            const job = (window.currentJobs || []).find(j => j.id === jobId);
+            if (!job) return;
+            const currentCol = columnForStage(job.stage);
+            const returnFocusEl = document.activeElement;
+
+            const overlay = document.createElement('div');
+            overlay.className = 'sheet-overlay';
+            overlay.innerHTML = `
+                <div class="action-sheet" role="dialog" aria-modal="true" aria-label="Actions for ${escHtml(job.title)}">
+                    <div class="sheet-title">${escHtml(job.title)}</div>
+                    <button class="sheet-btn sheet-btn-primary" data-sheet-open>Open project</button>
+                    <div class="sheet-group-label">Move to</div>
+                    ${KANBAN_COLUMNS.map(c => `
+                        <button class="sheet-btn" data-move-to="${c.key}" ${c.key === currentCol.key ? 'disabled aria-current="true"' : ''}>
+                            <span class="col-indicator ${c.ind}"></span>${c.label}${c.key === currentCol.key ? ' <span class="sheet-current">(current)</span>' : ''}
+                        </button>`).join('')}
+                    <div class="sheet-group-label">Crew</div>
+                    <button class="sheet-btn" data-sheet-assign>
+                        ${job.assignee_name ? `<span class="assignee-avatar">${escHtml(initialsFor(job.assignee_name))}</span>${escHtml(job.assignee_name)} <span class="sheet-current">(change)</span>` : 'Assign crew'}
+                    </button>
+                    <button class="sheet-btn sheet-btn-cancel" data-sheet-cancel>Cancel</button>
+                </div>
+            `;
+            document.body.appendChild(overlay);
+            document.body.style.overflow = 'hidden';
+
+            const sheet = overlay.querySelector('.action-sheet');
+            const cleanup = () => {
+                overlay.remove();
+                document.body.style.overflow = '';
+                document.removeEventListener('keydown', onKeydown);
+                if (returnFocusEl && document.contains(returnFocusEl)) returnFocusEl.focus();
+            };
+            activeSheetCleanup = cleanup;
+
+            const focusables = () => Array.from(sheet.querySelectorAll('button:not([disabled])'));
+            const onKeydown = (e) => {
+                if (e.key === 'Escape') { e.preventDefault(); closeCardSheet(); }
+                if (e.key === 'Tab') {
+                    const els = focusables();
+                    if (!els.length) return;
+                    const first = els[0], last = els[els.length - 1];
+                    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+                    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+                }
+            };
+            document.addEventListener('keydown', onKeydown);
+
+            overlay.addEventListener('click', (e) => { if (e.target === overlay) closeCardSheet(); });
+            sheet.querySelector('[data-sheet-cancel]').addEventListener('click', closeCardSheet);
+            sheet.querySelector('[data-sheet-open]').addEventListener('click', () => {
+                window.location.href = 'project-workspace.html?id=' + encodeURIComponent(job.id);
+            });
+            sheet.querySelector('[data-sheet-assign]').addEventListener('click', () => {
+                openCrewPicker(job.id);
+            });
+            sheet.querySelectorAll('[data-move-to]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const key = btn.dataset.moveTo;
+                    closeCardSheet();
+                    moveJob(job.id, key);
+                });
+            });
+
+            requestAnimationFrame(() => {
+                overlay.classList.add('open');
+                const first = focusables()[0];
+                if (first) first.focus();
+            });
+        }
+
+        /* ── First-visit board hint ── */
+        function maybeShowBoardHint() {
+            const hint = document.getElementById('board-hint');
+            if (!hint) return;
+            let dismissed = false;
+            try { dismissed = localStorage.getItem('urbanfix_board_hint_dismissed') === '1'; } catch {}
+            hint.style.display = dismissed ? 'none' : 'flex';
+        }
+        function dismissBoardHint() {
+            try { localStorage.setItem('urbanfix_board_hint_dismissed', '1'); } catch {}
+            const hint = document.getElementById('board-hint');
+            if (hint) hint.style.display = 'none';
         }
 
         // Animate a number from its current displayed value up to `target`.
@@ -2091,44 +2431,37 @@
         }
 
         function updateDashboardOverview() {
-            // Update Revenue & Unpaid Invoices
-            let revenue = 0;
-            let unpaid = 0;
-            let unpaidCount = 0;
-            
-            // For the chart (Mon - Sun)
-            let dailyEarnings = [0, 0, 0, 0, 0, 0, 0];
-            
+            let readyToInvoice = 0;
+            let inProgress = 0;
+
+            // For the chart (Mon - Sun): jobs completed per weekday
+            let dailyCompleted = [0, 0, 0, 0, 0, 0, 0];
+
             if (window.currentJobs) {
                 window.currentJobs.forEach(job => {
-                    const val = Number(job.value) || 0;
-                    
                     if (job.stage === 'Completed' || job.stage === 'Invoiced') {
-                        revenue += val;
-                        
-                        // Add to chart data based on day of week
                         // Sunday is 0, Monday is 1... We want Mon=0, Tue=1... Sun=6
-                        let date = parseDate(job.createdAt);
+                        let date = parseDate(job.updatedAt || job.createdAt);
                         if (!date || Number.isNaN(date.getTime())) date = new Date();
                         let day = date.getDay();
                         let chartIdx = day === 0 ? 6 : day - 1;
-                        dailyEarnings[chartIdx] += val;
+                        dailyCompleted[chartIdx] += 1;
                     }
-                    
-                    if (job.stage === 'Completed') {
-                        unpaid += val;
-                        unpaidCount++;
-                    }
+
+                    if (job.stage === 'Completed') readyToInvoice++;
+                    if (job.stage === 'In Progress') inProgress++;
                 });
             }
-            animateCount(document.getElementById('ov-revenue'), revenue, '$');
-            animateCount(document.getElementById('ov-unpaid'),  unpaid,  '$');
-            
+            animateCount(document.getElementById('ov-revenue'), inProgress);
+            animateCount(document.getElementById('ov-unpaid'),  readyToInvoice);
+
             const unpaidSubEl = document.getElementById('ov-unpaid-sub');
-            if (unpaidSubEl) unpaidSubEl.textContent = unpaidCount + ' invoices outstanding';
-            
+            if (unpaidSubEl) unpaidSubEl.textContent = readyToInvoice === 1
+                ? 'finished job waiting on an invoice'
+                : 'finished jobs waiting on an invoice';
+
             if (window.Chart) {
-                renderOverviewChart(dailyEarnings);
+                renderOverviewChart(dailyCompleted);
             }
 
             // Populate Recent Activity
@@ -2198,59 +2531,47 @@
             }
         }
 
-        function jobsSkeletonRowsHTML() {
-            const cell = (w) => `<td style="padding:14px 12px;"><div class="uf-skeleton" style="width:${w}; height:14px;"></div></td>`;
-            const row = `<tr>${cell('70%')}${cell('60%')}${cell('40%')}${cell('50%')}${cell('40%')}</tr>`;
-            return row + row + row;
+        function boardSkeletonHTML() {
+            const card = `<div class="skel-card" style="margin-bottom:0;">
+                <div class="uf-skeleton" style="width:70%; height:14px;"></div>
+                <div class="uf-skeleton" style="width:45%; height:11px;"></div>
+            </div>`;
+            return KANBAN_COLUMNS.map(col => `
+                <div class="kanban-column">
+                    <div class="column-header">
+                        <span class="column-title"><span class="col-indicator ${col.ind}"></span>${col.label}</span>
+                        <span class="column-count">&nbsp;</span>
+                    </div>
+                    <div class="column-body">${card}${card}</div>
+                </div>`).join('');
         }
 
         async function loadJobs() {
-            const container = document.getElementById('jobs-list-container');
-            if (!window.currentJobs && container) container.innerHTML = jobsSkeletonRowsHTML();
+            const board = document.getElementById('kanban-board');
+            const firstLoad = !window.currentJobs || window.currentJobs.length === 0;
+            if (firstLoad && board && !board.querySelector('.job-card')) board.innerHTML = boardSkeletonHTML();
             try {
                 const res = await authFetch('/api/jobs');
                 if (!res) return;
                 if (!res.ok) throw new Error('API error');
                 const jobs = await res.json();
 
-                window.currentJobs = jobs; // Save for modal & overview
+                window.currentJobs = jobs; // Save for board & overview
                 updateDashboardOverview();
-
-                const container = document.getElementById('jobs-list-container');
-                if (container) {
-                    container.innerHTML = '';
-                    if (jobs.length === 0) {
-                        container.innerHTML = `<tr><td colspan="5"><div class="placeholder"><div class="placeholder-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div><div class="placeholder-title">No active jobs</div><div class="placeholder-sub">Jobs from accepted leads will appear here.</div></div></td></tr>`;
-                    } else {
-                        jobs.forEach(job => container.appendChild(buildJobRow(job)));
-                    }
-                }
+                renderKanban();
 
                 animateCount(document.getElementById('ov-jobs'), jobs.length);
 
             } catch {
-                toast('Failed to load jobs.', 'error');
-                const container = document.getElementById('jobs-list-container');
-                if (container) {
-                    container.innerHTML = `<tr><td colspan="5"><div class="placeholder"><div class="placeholder-title">Could not load jobs</div><div class="placeholder-sub">Check your connection and try again.</div></div></td></tr>`;
+                toast('Couldn’t load your jobs — check your connection and try again.', 'error');
+                if (board && !board.querySelector('.job-card')) {
+                    board.innerHTML = `<div class="card" style="flex:1;"><div class="placeholder"><div class="placeholder-title">Could not load jobs</div><div class="placeholder-sub">Check your connection and try again.</div><button class="btn btn-primary btn-sm" onclick="loadJobs()">Try again</button></div></div>`;
                 }
             }
         }
 
-        /* ══ CREW (employees + assignments) ══ */
+        /* ══ CREW (used by the job-card assignee picker) ══ */
         window.currentCrew = [];
-
-        function switchCrewTab(tab) {
-            document.querySelectorAll('.crew-tab').forEach(b => {
-                b.classList.toggle('active', b.dataset.crewTab === tab);
-            });
-            document.getElementById('crew-tab-roster').style.display   = tab === 'roster'   ? 'block' : 'none';
-            document.getElementById('crew-tab-schedule').style.display = tab === 'schedule' ? 'block' : 'none';
-            if (tab === 'schedule') {
-                populateAssignDropdowns();
-                loadAssignments();
-            }
-        }
 
         async function loadCrew() {
             try {
@@ -2258,207 +2579,10 @@
                 if (!res) return;
                 if (!res.ok) throw new Error('API error');
                 window.currentCrew = await res.json();
-                renderCrewRoster();
-                populateAssignDropdowns();
             } catch {
-                document.getElementById('crew-roster-list').innerHTML =
-                    `<div class="placeholder" style="padding:16px;"><div class="placeholder-title">Could not load your crew</div></div>`;
+                // Non-blocking: the board still works without the crew list.
+                window.currentCrew = window.currentCrew || [];
             }
-        }
-
-        function renderCrewRoster() {
-            const wrap = document.getElementById('crew-roster-list');
-            const crew = window.currentCrew || [];
-            if (crew.length === 0) {
-                wrap.innerHTML = `<div class="placeholder" style="padding:16px;"><div class="placeholder-title">No crew yet</div><div class="placeholder-sub">Add the first crew member above.</div></div>`;
-                return;
-            }
-            wrap.innerHTML = crew.map(c => `
-                <div class="card" style="padding: 14px; margin-bottom: 10px; background: #fff;">
-                    <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 6px;">
-                        <strong style="flex: 1;">${escHtml(c.name)}</strong>
-                        <span class="badge ${c.is_active === false ? 'badge-neutral' : 'badge-green'}" style="font-size: 0.68rem;">${c.is_active === false ? 'Inactive' : 'Active'}</span>
-                    </div>
-                    <div style="font-size: 0.82rem; color: var(--muted);">
-                        ${c.role  ? escHtml(c.role)  : '—'}${c.phone ? ' · ' + escHtml(c.phone) : ''}${c.email ? ' · ' + escHtml(c.email) : ''}
-                    </div>
-                    <div style="display: flex; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border-soft);">
-                        <button class="btn btn-ghost btn-sm" onclick="toggleCrewActive('${escHtml(c.id)}', ${c.is_active === false})">${c.is_active === false ? 'Reactivate' : 'Mark inactive'}</button>
-                        <button class="btn btn-ghost btn-sm" onclick="removeCrewMember('${escHtml(c.id)}')" style="margin-left: auto; color: #B91C1C;">Remove</button>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        async function submitNewCrewMember() {
-            const name  = document.getElementById('crew-new-name').value.trim();
-            const role  = document.getElementById('crew-new-role').value.trim();
-            const phone = document.getElementById('crew-new-phone').value.trim();
-            const email = document.getElementById('crew-new-email').value.trim();
-            if (!name) { toast('Name is required.', 'error'); return; }
-            try {
-                const res = await authFetch('/api/employees', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ name, role, phone, email })
-                });
-                if (!res) return;
-                if (!res.ok) {
-                    const data = await res.json().catch(() => ({}));
-                    toast(data.error || 'Could not add crew member.', 'error');
-                    return;
-                }
-                ['crew-new-name','crew-new-role','crew-new-phone','crew-new-email'].forEach(id => document.getElementById(id).value = '');
-                toast('Crew member added.', 'success');
-                await loadCrew();
-            } catch { toast('Server error.', 'error'); }
-        }
-
-        async function toggleCrewActive(id, makeActive) {
-            try {
-                const res = await authFetch(`/api/employees/${encodeURIComponent(id)}`, {
-                    method: 'PATCH',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ is_active: makeActive })
-                });
-                if (!res) return;
-                if (!res.ok) {
-                    const data = await res.json().catch(() => ({}));
-                    toast(data.error || 'Could not update.', 'error');
-                    return;
-                }
-                await loadCrew();
-            } catch { toast('Server error.', 'error'); }
-        }
-
-        async function removeCrewMember(id) {
-            if (!confirm('Remove this crew member? Their assignments will be cleared.')) return;
-            try {
-                const res = await authFetch(`/api/employees/${encodeURIComponent(id)}`, { method: 'DELETE' });
-                if (!res) return;
-                if (!res.ok) {
-                    const data = await res.json().catch(() => ({}));
-                    toast(data.error || 'Could not remove.', 'error');
-                    return;
-                }
-                toast('Crew member removed.', 'success');
-                await loadCrew();
-                if (document.getElementById('crew-tab-schedule').style.display !== 'none') loadAssignments();
-            } catch { toast('Server error.', 'error'); }
-        }
-
-        function populateAssignDropdowns() {
-            const empSel = document.getElementById('assign-employee-id');
-            const projSel = document.getElementById('assign-project-id');
-            if (!empSel || !projSel) return;
-            const crew = (window.currentCrew || []).filter(c => c.is_active !== false);
-            empSel.innerHTML = '<option value="">Crew member…</option>' +
-                crew.map(c => `<option value="${escHtml(c.id)}">${escHtml(c.name)}${c.role ? ' · ' + escHtml(c.role) : ''}</option>`).join('');
-            const projects = (window.currentJobs || []).filter(j => j.stage !== 'Completed' && j.stage !== 'Invoiced');
-            projSel.innerHTML = '<option value="">Project…</option>' +
-                projects.map(j => `<option value="${escHtml(j.id)}">${escHtml(j.title || 'Project')}</option>`).join('');
-        }
-
-        async function submitNewAssignment(force) {
-            const employee_id  = document.getElementById('assign-employee-id').value;
-            const project_id   = document.getElementById('assign-project-id').value;
-            const assigned_date = document.getElementById('assign-date').value;
-            const shift_start  = document.getElementById('assign-start').value || null;
-            const shift_end    = document.getElementById('assign-end').value || null;
-            const notes        = document.getElementById('assign-notes').value.trim() || null;
-            if (!employee_id || !project_id || !assigned_date) {
-                toast('Pick a crew member, project, and date.', 'error');
-                return;
-            }
-            try {
-                const res = await authFetch('/api/employee-assignments', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ employee_id, project_id, assigned_date, shift_start, shift_end, notes, force: !!force })
-                });
-                if (!res) return;
-                if (res.status === 409) {
-                    const data = await res.json().catch(() => ({}));
-                    if (confirm((data.message || 'Already booked that day.') + ' Book anyway?')) {
-                        return submitNewAssignment(true);
-                    }
-                    return;
-                }
-                if (!res.ok) {
-                    const data = await res.json().catch(() => ({}));
-                    toast(data.error || 'Could not assign.', 'error');
-                    return;
-                }
-                ['assign-employee-id','assign-project-id','assign-date','assign-start','assign-end','assign-notes'].forEach(id => document.getElementById(id).value = '');
-                toast('Crew assigned.', 'success');
-                await loadAssignments();
-            } catch { toast('Server error.', 'error'); }
-        }
-
-        async function loadAssignments() {
-            const wrap = document.getElementById('crew-schedule-list');
-            wrap.innerHTML = `<div class="placeholder" style="padding:16px;"><div class="placeholder-title">Loading…</div></div>`;
-            try {
-                const res = await authFetch('/api/employee-assignments');
-                if (!res) return;
-                if (!res.ok) throw new Error('API error');
-                const rows = await res.json();
-                if (!rows.length) {
-                    wrap.innerHTML = `<div class="placeholder" style="padding:16px;"><div class="placeholder-title">Nothing scheduled yet</div><div class="placeholder-sub">Assign a crew member above to start your week.</div></div>`;
-                    return;
-                }
-                const todayKey = new Date().toISOString().slice(0, 10);
-                const future = rows.filter(r => (r.assigned_date || '') >= todayKey);
-                const display = future.length ? future : rows;
-                // Group by date.
-                const grouped = {};
-                display.forEach(r => {
-                    const key = r.assigned_date || 'No date';
-                    grouped[key] = grouped[key] || [];
-                    grouped[key].push(r);
-                });
-                const dates = Object.keys(grouped).sort();
-                const jobsById = new Map((window.currentJobs || []).map(j => [j.id, j]));
-                wrap.innerHTML = dates.map(date => {
-                    const d = new Date(date + 'T00:00:00');
-                    const label = isNaN(d.getTime()) ? date : d.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' });
-                    return `
-                        <div style="margin-bottom: 14px;">
-                            <div style="font-weight: 700; color: var(--ink); margin-bottom: 8px;">${escHtml(label)}</div>
-                            ${grouped[date].map(a => {
-                                const project = jobsById.get(a.project_id);
-                                const projectName = project ? (project.title || 'Project') : 'Project';
-                                const shift = (a.shift_start || a.shift_end) ? `${escHtml(a.shift_start || '?')} – ${escHtml(a.shift_end || '?')}` : 'Any time';
-                                return `
-                                    <div class="card" style="padding: 10px 12px; margin-bottom: 6px; background: #fff; display: flex; gap: 10px; align-items: center;">
-                                        <div style="flex: 1;">
-                                            <div style="font-weight: 600;">${escHtml(a.employee_name || 'Crew')}${a.employee_role ? ' · ' + escHtml(a.employee_role) : ''}</div>
-                                            <div style="font-size: 0.82rem; color: var(--muted);">${escHtml(projectName)} · ${shift}</div>
-                                            ${a.notes ? `<div style="font-size: 0.8rem; color: var(--muted); margin-top: 4px;">${escHtml(a.notes)}</div>` : ''}
-                                        </div>
-                                        <button class="btn btn-ghost btn-sm" onclick="removeAssignment('${escHtml(a.id)}')" style="color: #B91C1C;">Remove</button>
-                                    </div>
-                                `;
-                            }).join('')}
-                        </div>`;
-                }).join('');
-            } catch {
-                wrap.innerHTML = `<div class="placeholder" style="padding:16px;"><div class="placeholder-title">Could not load schedule</div></div>`;
-            }
-        }
-
-        async function removeAssignment(id) {
-            if (!confirm('Remove this assignment?')) return;
-            try {
-                const res = await authFetch(`/api/employee-assignments/${encodeURIComponent(id)}`, { method: 'DELETE' });
-                if (!res) return;
-                if (!res.ok) {
-                    const data = await res.json().catch(() => ({}));
-                    toast(data.error || 'Could not remove.', 'error');
-                    return;
-                }
-                await loadAssignments();
-            } catch { toast('Server error.', 'error'); }
         }
 
         async function loadClients() {
@@ -2472,7 +2596,7 @@
                 if (!tbody) return;
 
                 if (clients.length === 0) {
-                    tbody.innerHTML = `<tr><td colspan="6"><div class="placeholder"><div class="placeholder-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div class="placeholder-title">No clients yet</div><div class="placeholder-sub">Completed jobs will appear here automatically.</div></div></td></tr>`;
+                    tbody.innerHTML = `<tr><td colspan="5"><div class="placeholder"><div class="placeholder-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div class="placeholder-title">No clients yet</div><div class="placeholder-sub">Completed jobs will appear here automatically.</div></div></td></tr>`;
                     return;
                 }
 
@@ -2485,7 +2609,6 @@
                         <td><span>${escHtml(c.phone || '—')}</span><span class="td-sub">${escHtml(c.email || '')}</span></td>
                         <td><span>${escHtml(c.address || '—')}</span></td>
                         <td class="td-bold">—</td>
-                        <td class="td-bold">—</td>
                         <td><span class="badge ${statusClass}">${escHtml(c.status)}</span></td>
                     `;
                     tbody.appendChild(tr);
@@ -2494,7 +2617,7 @@
                 toast('Failed to load clients.', 'error');
                 const tbody = document.getElementById('clients-tbody');
                 if (tbody) {
-                    tbody.innerHTML = `<tr><td colspan="6"><div class="placeholder"><div class="placeholder-title">Could not load clients</div></div></td></tr>`;
+                    tbody.innerHTML = `<tr><td colspan="5"><div class="placeholder"><div class="placeholder-title">Could not load clients</div></div></td></tr>`;
                 }
             }
         }
@@ -2813,9 +2936,7 @@
                 if (!res || !res.ok) return;
                 const all = await res.json();
                 pendingAppts = all.filter(a => a.status === 'proposed' && String(a.proposed_by) !== String(userId));
-                window.allAppts = all;
                 renderPendingApptBanner();
-                renderSchedule();
             } catch {}
         }
 
@@ -2884,136 +3005,20 @@
 
         /* ══ removed: PROPOSE MEETING modal (moved to project-workspace.html) ══ */
 
-        /* ══ SCHEDULE ══ */
-        function renderSchedule() {
-            const now = new Date();
-            const dayOfWeek = now.getDay();
-            const mondayOffset = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
-            const monday = new Date(now);
-            monday.setDate(now.getDate() + mondayOffset);
-            monday.setHours(0, 0, 0, 0);
-
-            const days = [];
-            for (let i = 0; i < 7; i++) {
-                const d = new Date(monday);
-                d.setDate(monday.getDate() + i);
-                days.push(d);
-            }
-
-            const dayNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-            const todayDay = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
-
-            const grid = document.getElementById('schedule-grid');
-            if (!grid) return;
-
-            let headersHtml = '';
-            let colsHtml = '';
-
-            days.forEach((d, i) => {
-                const isToday = i === todayDay;
-                headersHtml += `<div style="background: ${isToday ? '#fffaf5' : '#fafaf7'}; padding: 12px; text-align: center; border-bottom: ${isToday ? '2px solid var(--orange)' : '1px solid var(--border-soft)'};">
-                    <div style="font-weight: 600; font-size: 0.85rem; text-transform: uppercase; color: ${isToday ? 'var(--orange)' : 'var(--muted)'};">${dayNames[i]}</div>
-                    <div style="font-size: 1.25rem; font-weight: 700; color: ${isToday ? 'var(--orange)' : 'var(--ink)'};">${d.getDate()}</div>
-                </div>`;
-
-                const dateStr = d.toISOString().split('T')[0];
-                const dayJobs = (window.currentJobs || []).filter(j => {
-                    if (!j.due_date) return false;
-                    let jobDate;
-                    if (j.due_date._seconds) {
-                        jobDate = new Date(j.due_date._seconds * 1000).toISOString().split('T')[0];
-                    } else {
-                        jobDate = new Date(j.due_date).toISOString().split('T')[0];
-                    }
-                    return jobDate === dateStr;
-                });
-
-                const confirmedAppts = (window.allAppts || []).filter(a => a.status === 'confirmed');
-                const apptByJobId = {};
-                confirmedAppts.forEach(a => { if (a.job_id) apptByJobId[a.job_id] = a; });
-
-                let cardsHtml = '';
-                dayJobs.forEach(j => {
-                    const appt = apptByJobId[j.id];
-                    const isVisit = !!appt;
-                    const visitTime = appt ? parseDate(appt.scheduled_at)?.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '';
-                    const accent = isVisit ? 'var(--orange)' : (j.priority === 'Urgent' ? '#ef4444' : (j.stage === 'Completed' ? '#22c55e' : '#1e40af'));
-                    const bg = isVisit ? '#fff' : (j.priority === 'Urgent' ? '#fef2f2' : (j.stage === 'Completed' ? '#f0fdf4' : '#eff6ff'));
-                    const tag = isVisit ? `<span style="font-size:0.62rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--orange);">Site Visit · ${escHtml(visitTime)}</span>`
-                                         : `<span style="font-size:0.7rem;color:${accent};font-weight:600;">${j.priority || 'Normal'}</span>`;
-                    cardsHtml += `<div style="background: ${bg}; border: 1px solid ${isVisit ? 'var(--orange)' : 'transparent'}; padding: 10px; border-radius: 6px; margin-bottom: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.05); cursor: pointer;" onclick="window.location.href='project-workspace.html?id=' + encodeURIComponent('${j.id}')">
-                        ${tag}
-                        <div style="font-size: 0.85rem; font-weight: 600; color: var(--ink); margin-top: 4px;">${escHtml(j.title)}</div>
-                    </div>`;
-                });
-
-                colsHtml += `<div style="background: ${isToday ? '#fffaf5' : '#fff'}; min-height: 400px; padding: 8px;">${cardsHtml}</div>`;
-            });
-
-            grid.innerHTML = headersHtml + colsHtml;
-        }
-
-        /* ══ CHARTS ══ */
-        function renderCharts() {
-            const revCtx = document.getElementById('revenueChart');
-            const svcCtx = document.getElementById('serviceChart');
-            if (!revCtx || !svcCtx) return;
-
-            new Chart(revCtx, {
-                type: 'bar',
-                data: {
-                    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
-                    datasets: [{
-                        label: 'Revenue ($)',
-                        data: [1200, 1900, 1500, 2750],
-                        backgroundColor: '#C85A2A',
-                        borderRadius: 5,
-                        borderSkipped: false,
-                    }]
-                },
-                options: {
-                    responsive: true, maintainAspectRatio: false,
-                    scales: {
-                        y: { beginAtZero: true, grid: { color: '#F0EDE8' }, ticks: { callback: v => '$' + v.toLocaleString(), font: { size: 11 } } },
-                        x: { grid: { display: false }, ticks: { font: { size: 11 } } }
-                    },
-                    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ' $' + ctx.raw.toLocaleString() } } }
-                }
-            });
-
-            new Chart(svcCtx, {
-                type: 'doughnut',
-                data: {
-                    labels: ['Plumbing', 'HVAC', 'General', 'Electrical'],
-                    datasets: [{
-                        data: [15, 5, 4, 2],
-                        backgroundColor: ['#C85A2A', '#141210', '#A34821', '#E0D9CE'],
-                        borderWidth: 2,
-                        borderColor: '#fff'
-                    }]
-                },
-                options: {
-                    responsive: true, maintainAspectRatio: false,
-                    plugins: { legend: { position: 'bottom', labels: { font: { size: 11 }, padding: 12 } } },
-                    cutout: '62%'
-                }
-            });
-        }
-
-        function renderOverviewChart(earningsData) {
+        function renderOverviewChart(completedData) {
             const ctx = document.getElementById('overviewChart');
             if (!ctx) return;
             const existing = Chart.getChart('overviewChart');
             if (existing) existing.destroy();
 
-            const plotData = earningsData || [0, 0, 0, 0, 0, 0, 0];
+            const plotData = completedData || [0, 0, 0, 0, 0, 0, 0];
 
             new Chart(ctx, {
                 type: 'line',
                 data: {
                     labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
                     datasets: [{
-                        label: 'Earnings ($)',
+                        label: 'Jobs completed',
                         data: plotData,
                         borderColor: '#C85A2A',
                         backgroundColor: 'rgba(200, 90, 42, 0.1)',
@@ -3030,10 +3035,10 @@
                 options: {
                     responsive: true, maintainAspectRatio: false,
                     scales: {
-                        y: { beginAtZero: true, grid: { color: '#F0EDE8', borderDash: [5, 5] }, ticks: { callback: v => '$' + v, font: { size: 11 } } },
+                        y: { beginAtZero: true, grid: { color: '#F0EDE8', borderDash: [5, 5] }, ticks: { stepSize: 1, precision: 0, font: { size: 11 } } },
                         x: { grid: { display: false }, ticks: { font: { size: 11 } } }
                     },
-                    plugins: { legend: { display: false }, tooltip: { padding: 12, callbacks: { label: ctx => ' $' + ctx.raw.toLocaleString() } } },
+                    plugins: { legend: { display: false }, tooltip: { padding: 12, callbacks: { label: ctx => ' ' + ctx.raw + (ctx.raw === 1 ? ' job done' : ' jobs done') } } },
                     interaction: { mode: 'index', intersect: false }
                 }
             });
@@ -3199,6 +3204,7 @@
             loadJobs().then(() => loadPendingAppts());
             loadClients();
         });
+        loadCrew();
         loadLeads();
         loadNotifications();
 

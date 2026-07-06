@@ -1139,6 +1139,40 @@ app.patch('/api/jobs/:id/stage', requireAuth, async (req, res) => {
     }
 });
 
+// ── JOBS: ASSIGNEE UPDATE (kanban crew chip) ─────────────────────────────────
+app.patch('/api/jobs/:id/assignee', requireAuth, async (req, res) => {
+    const { assignee_id } = req.body;
+    if (assignee_id !== null && typeof assignee_id !== 'string') {
+        return res.status(400).json({ error: 'assignee_id must be a string or null.' });
+    }
+    try {
+        const ref = db.collection('jobs').doc(req.params.id);
+        const doc = await ref.get();
+        if (!doc.exists || doc.data().contractor_user_id !== req.user.userId) {
+            return res.status(403).json({ error: 'Not authorized.' });
+        }
+
+        let assignee_name = null;
+        if (assignee_id) {
+            const empDoc = await db.collection('employees').doc(assignee_id).get();
+            if (!empDoc.exists || empDoc.data().contractor_id !== req.user.userId) {
+                return res.status(404).json({ error: 'Crew member not found.' });
+            }
+            assignee_name = empDoc.data().name || null;
+        }
+
+        await ref.update({
+            assignee_id: assignee_id || null,
+            assignee_name,
+            updatedAt: admin.firestore.FieldValue.serverTimestamp()
+        });
+        res.json({ message: 'Assignee updated', assignee_id: assignee_id || null, assignee_name });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Failed to update assignee.' });
+    }
+});
+
 // ── JOBS: DELETE ──────────────────────────────────────────────────────────────
 app.delete('/api/jobs/:id', requireAuth, async (req, res) => {
     const contractor_user_id = req.user.userId;

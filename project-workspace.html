@@ -14,6 +14,12 @@
       --orange: var(--uf-brand);
       --orange-hover: var(--uf-brand-dim);
       --orange-light: var(--uf-brand-soft);
+      /* AA-safe steps: CTAs with white text, and muted text that must stay
+         readable in sunlight (see PRODUCT.md "Outdoor contrast"). */
+      --orange-cta: var(--uf-brand-dim);
+      --orange-press: #8F3E1D;
+      --muted-strong: #6E6960;
+      --green-deep: var(--uf-green-text);
       --ink: var(--uf-ink);
       --muted: var(--uf-muted);
       --cream: var(--uf-bg-marketing);
@@ -116,7 +122,7 @@
     }
     .empty {
       padding: 36px 24px; text-align: center;
-      color: var(--muted); font-size: 0.9rem;
+      color: var(--muted-strong); font-size: 0.9rem;
     }
     .empty .icon { font-size: 2rem; margin-bottom: 10px; opacity: 0.5; }
 
@@ -352,14 +358,15 @@
     }
     .docs-toolbar-title { font-weight: 700; }
     .docs-upload-btn {
+      min-height: 44px;
       display: inline-flex; align-items: center; gap: 6px;
-      padding: 9px 14px;
-      background: var(--orange); color: #fff;
+      padding: 10px 16px;
+      background: var(--orange-cta); color: #fff;
       border: none; border-radius: 8px;
-      font-size: 0.85rem; font-weight: 600;
+      font-size: 0.88rem; font-weight: 600;
       cursor: pointer;
     }
-    .docs-upload-btn:hover { background: var(--orange-hover); }
+    .docs-upload-btn:hover { background: var(--orange-press); }
     .docs-row {
       display: grid; grid-template-columns: 44px 1fr auto;
       gap: 12px; align-items: center;
@@ -447,50 +454,69 @@
     .tl-badge {
       font-size: 0.66rem; font-weight: 700;
       text-transform: uppercase; letter-spacing: 0.5px;
-      padding: 2px 8px; border-radius: 100px;
-      background: var(--cream); border: 1px solid var(--border); color: var(--muted);
+      padding: 3px 9px; border-radius: 100px;
+      background: var(--cream); border: 1px solid var(--border); color: var(--muted-strong);
     }
-    .tl-item.status-in_progress .tl-badge { color: var(--orange); border-color: var(--orange); background: var(--orange-light); }
-    .tl-item.status-completed   .tl-badge { color: var(--green); border-color: #A7F3D0; background: var(--green-light); }
-    .tl-date { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    .tl-item.status-in_progress .tl-badge { color: var(--orange-cta); border-color: var(--orange-cta); background: var(--orange-light); }
+    .tl-item.status-completed   .tl-badge { color: var(--green-deep); border-color: #A7F3D0; background: var(--green-light); }
+    .tl-date { font-size: 0.82rem; color: var(--muted-strong); margin-top: 2px; }
     .tl-note {
       margin-top: 8px;
       padding: 10px 12px;
       background: var(--orange-light);
-      border-left: 3px solid var(--orange);
-      border-radius: 4px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
       font-size: 0.86rem;
       line-height: 1.45;
     }
+    /* Edit controls stay hidden until the row's Edit button toggles them. */
     .tl-edit-row {
-      display: flex; gap: 6px; flex-wrap: wrap;
+      display: none;
+      gap: 8px; flex-wrap: wrap;
       align-items: center;
       margin-top: 10px;
       padding-top: 10px;
       border-top: 1px dashed var(--border-soft);
     }
+    .tl-item.editing .tl-edit-row { display: flex; }
     .tl-edit-row select, .tl-edit-row input[type="date"] {
-      padding: 5px 8px;
+      min-height: 44px;
+      padding: 10px 12px;
       border: 1px solid var(--border);
-      border-radius: 6px;
-      font-family: inherit; font-size: 0.8rem;
+      border-radius: 8px;
+      font-family: inherit; font-size: 0.88rem;
       background: #fff;
     }
-    .btn-ghost-sm {
-      padding: 6px 10px;
+    .tl-edit-toggle {
+      display: inline-flex; align-items: center; gap: 6px;
+      min-height: 44px;
+      padding: 10px 14px;
       background: transparent;
       border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 0.8rem; font-weight: 600;
-      cursor: pointer; color: var(--muted);
+      border-radius: 8px;
+      font-family: inherit; font-size: 0.85rem; font-weight: 600;
+      cursor: pointer; color: var(--ink);
+      margin-top: 8px;
+    }
+    .tl-edit-toggle:hover { border-color: var(--orange-cta); color: var(--orange-cta); }
+    .tl-item.editing .tl-edit-toggle { border-color: var(--ink); }
+    .btn-ghost-sm {
+      min-height: 44px;
+      padding: 10px 14px;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.85rem; font-weight: 600;
+      cursor: pointer; color: var(--muted-strong);
     }
     .btn-ghost-sm:hover { color: var(--ink); border-color: var(--ink); }
     .btn-danger-link {
+      min-height: 48px;
       background: transparent; border: none;
       color: #B91C1C;
-      font-size: 0.8rem; font-weight: 600;
+      font-size: 0.85rem; font-weight: 600;
       cursor: pointer; margin-left: auto;
-      padding: 6px 10px;
+      padding: 12px 14px;
     }
 
     /* ── SCHEDULING (monthly calendar) ── */
@@ -501,7 +527,7 @@
       background: var(--cream);
     }
     .cal-nav-btn {
-      width: 36px; height: 36px;
+      width: 44px; height: 44px;
       border: 1px solid var(--border);
       background: #fff;
       border-radius: 8px;
@@ -510,7 +536,7 @@
       cursor: pointer;
       line-height: 1;
     }
-    .cal-nav-btn:hover { border-color: var(--orange); color: var(--orange); }
+    .cal-nav-btn:hover { border-color: var(--orange-cta); color: var(--orange-cta); }
     .cal-month-label {
       flex: 1;
       font-family: var(--font-head);
@@ -520,16 +546,17 @@
       color: var(--ink);
     }
     .cal-today-btn {
-      padding: 7px 14px;
+      min-height: 44px;
+      padding: 10px 16px;
       background: var(--orange-light);
-      color: var(--orange);
+      color: var(--orange-cta);
       border: 1px solid var(--border);
       border-radius: 8px;
       font-weight: 600;
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       cursor: pointer;
     }
-    .cal-today-btn:hover { background: #FFF1E6; border-color: var(--orange); }
+    .cal-today-btn:hover { background: #FFF1E6; border-color: var(--orange-cta); }
 
     .cal-dow-row {
       display: grid;
@@ -541,7 +568,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      color: var(--muted);
+      color: var(--muted-strong);
       text-align: center;
     }
 
@@ -599,13 +626,13 @@
       padding: 2px 6px;
       border-radius: 4px;
       background: var(--orange-light);
-      color: var(--orange);
+      color: var(--orange-cta);
       font-weight: 600;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .cal-event.confirmed { background: var(--green-light); color: var(--green); }
+    .cal-event.confirmed { background: var(--green-light); color: var(--green-deep); }
     .cal-event.proposed-by-me { background: #FEF3C7; color: #92400E; }
 
     /* Day-detail drawer below the calendar */
@@ -625,7 +652,7 @@
       flex: 1;
     }
     .cal-day-detail-close {
-      width: 32px; height: 32px;
+      width: 44px; height: 44px;
       border: 1px solid var(--border);
       background: #fff;
       border-radius: 7px;
@@ -724,6 +751,7 @@
     .ws-modal h3 { font-family: var(--font-head); margin: 0 0 14px; }
     .ws-modal-form { display: flex; flex-direction: column; gap: 10px; }
     .ws-modal-form input, .ws-modal-form select, .ws-modal-form textarea {
+      min-height: 44px;
       padding: 10px 12px;
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -733,15 +761,29 @@
     .ws-modal-form textarea { min-height: 64px; resize: vertical; }
     .ws-modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
     .ws-modal-actions .btn-primary {
-      padding: 9px 16px; background: var(--orange); color: #fff;
+      min-height: 48px;
+      padding: 12px 18px; background: var(--orange-cta); color: #fff;
       border: none; border-radius: 8px; font-weight: 600;
       cursor: pointer;
     }
+    .ws-modal-actions .btn-primary:hover { background: var(--orange-press); }
     .ws-modal-actions .btn-ghost {
-      padding: 9px 16px; background: transparent; color: var(--muted);
+      min-height: 48px;
+      padding: 12px 18px; background: transparent; color: var(--muted-strong);
       border: 1px solid var(--border); border-radius: 8px; font-weight: 600;
       cursor: pointer;
     }
+    /* Inline field errors: next to the mistake, not across the screen. */
+    .ws-modal-error {
+      display: flex; align-items: center; gap: 8px;
+      background: #FEE2E2;
+      border: 1px solid #FCA5A5;
+      color: #991B1B;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.85rem; font-weight: 500;
+    }
+    .ws-modal-error[hidden] { display: none; }
 
     /* ── PLAN TAB ── */
     .plan-action-bar {
@@ -751,11 +793,11 @@
     .plan-new-wrap { position: relative; }
     .plan-new-btn {
       display: inline-flex; align-items: center; gap: 6px;
-      padding: 9px 14px;
+      padding: 10px 16px;
     }
     .plan-new-menu {
       position: absolute; top: calc(100% + 6px); right: 0;
-      min-width: 220px;
+      min-width: 240px;
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -764,61 +806,82 @@
       z-index: 30;
       display: flex; flex-direction: column;
     }
+    /* Author display:flex above beats the UA's [hidden] rule; restore it. */
+    .plan-new-menu[hidden] { display: none; }
     .plan-new-menu button {
       display: flex; align-items: center; gap: 10px;
-      padding: 9px 10px;
+      min-height: 48px;
+      padding: 12px;
       background: none; border: none;
       border-radius: 6px;
       font: inherit; font-size: 0.9rem; color: var(--ink);
       text-align: left; cursor: pointer;
     }
-    .plan-new-menu button:hover { background: var(--cream); color: var(--orange); }
-    .plan-new-menu svg { color: var(--orange); flex-shrink: 0; }
+    .plan-new-menu button:hover:not([disabled]) { background: var(--cream); color: var(--orange-cta); }
+    .plan-new-menu button[disabled] { cursor: default; opacity: 0.55; }
+    .plan-new-menu .menu-item-sub {
+      display: block;
+      font-size: 0.75rem; font-weight: 400;
+      color: var(--muted-strong);
+      margin-top: 1px;
+    }
+    .plan-new-menu svg { color: var(--orange-cta); flex-shrink: 0; }
 
     .plan-section { margin-bottom: 14px; }
+    /* Heads live inside the padding-less .ws-card, so they carry their own
+       padding; without it the title sits on the card border. */
     .plan-section-head {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; margin-bottom: 12px;
+      gap: 12px;
+      padding: 16px 22px 0;
+      margin-bottom: 4px;
     }
     .plan-section-title {
       font-family: var(--font-head);
       font-size: 1.05rem; font-weight: 600;
       margin: 0; color: var(--ink);
     }
-    .plan-cal-hint { font-size: 0.78rem; color: var(--muted); }
+    .plan-cal-hint { font-size: 0.8rem; color: var(--muted-strong); }
 
     /* Collapsible calendar */
     .plan-cal-details summary {
       list-style: none;
       cursor: pointer;
       user-select: none;
+      /* The summary is a tap target: full-width, comfortably tall. */
+      min-height: 56px;
+      padding: 16px 22px;
+      margin-bottom: 0;
     }
+    .plan-cal-details summary:focus-visible { outline: 2px solid var(--orange-cta); outline-offset: -2px; }
     .plan-cal-details summary::-webkit-details-marker { display: none; }
     .plan-cal-details summary::after {
       content: '';
-      width: 9px; height: 9px;
-      border-right: 2px solid var(--muted);
-      border-bottom: 2px solid var(--muted);
+      width: 10px; height: 10px;
+      border-right: 2px solid var(--muted-strong);
+      border-bottom: 2px solid var(--muted-strong);
       transform: rotate(45deg);
       transition: transform 0.2s ease;
       margin-left: auto;
       flex-shrink: 0;
     }
+    @media (prefers-reduced-motion: reduce) {
+      .plan-cal-details summary::after { transition: none; }
+    }
     .plan-cal-details[open] summary::after { transform: rotate(-135deg); margin-bottom: -4px; }
-    .plan-cal-details[open] .plan-section-head { margin-bottom: 8px; }
 
     /* Upcoming-visit cards */
     .plan-visit {
       display: flex; gap: 14px; align-items: flex-start;
       padding: 14px;
       border: 1px solid var(--border);
-      border-left: 3px solid var(--orange);
       border-radius: 10px;
       background: #fff;
       margin-bottom: 10px;
     }
     .plan-visit:last-child { margin-bottom: 0; }
-    .plan-visit.confirmed { border-left-color: var(--green, #1F9D5C); }
+    .plan-visit.confirmed { border-color: var(--green, #1F9D5C); background: var(--green-light); }
+    .plan-visit.confirmed .plan-visit-when { background: #fff; }
     .plan-visit-when {
       display: flex; flex-direction: column; align-items: center;
       min-width: 56px;
@@ -830,7 +893,7 @@
     .plan-visit-when .month {
       font-size: 0.65rem; font-weight: 700;
       text-transform: uppercase; letter-spacing: 0.08em;
-      color: var(--orange);
+      color: var(--orange-cta);
     }
     .plan-visit-when .day {
       font-family: var(--font-head);
@@ -843,10 +906,10 @@
       font-weight: 600; font-size: 0.95rem;
     }
     .plan-visit-status {
-      font-size: 0.78rem; color: var(--muted);
+      font-size: 0.8rem; color: var(--muted-strong);
       margin-top: 2px;
     }
-    .plan-visit-status.confirmed { color: var(--green, #1F9D5C); font-weight: 600; }
+    .plan-visit-status.confirmed { color: var(--green-deep); font-weight: 600; }
     .plan-visit-notes {
       margin-top: 8px;
       font-size: 0.85rem; color: #4A4641;
@@ -856,17 +919,18 @@
       margin-top: 10px;
     }
     .plan-visit-actions button {
-      padding: 6px 11px;
-      border-radius: 7px;
-      font-size: 0.8rem; font-weight: 600;
+      min-height: 48px;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 0.85rem; font-weight: 600;
       border: 1px solid var(--border);
       background: #fff;
       cursor: pointer;
     }
-    .plan-visit-actions .confirm { background: var(--orange); color: #fff; border-color: var(--orange); }
-    .plan-visit-actions .confirm:hover { background: var(--orange-hover); }
+    .plan-visit-actions .confirm { background: var(--orange-cta); color: #fff; border-color: var(--orange-cta); }
+    .plan-visit-actions .confirm:hover { background: var(--orange-press); }
     .plan-visit-actions .danger { color: #B91C1C; }
-    .plan-visit-actions button:hover { border-color: var(--orange); }
+    .plan-visit-actions button:hover { border-color: var(--orange-cta); }
 
     /* Modal helpers for the schedule-visit modal */
     .ws-modal-sub {
@@ -985,7 +1049,7 @@
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <div class="plan-new-menu" id="plan-new-menu" hidden>
-          <button type="button" onclick="closePlanNew(); openScheduleVisit();">
+          <button type="button" id="plan-menu-visit" onclick="closePlanNew(); openScheduleVisit();">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
             <span>Schedule a visit</span>
           </button>
@@ -1017,7 +1081,7 @@
     <details class="ws-card plan-section plan-cal-details" id="plan-cal-details">
       <summary class="plan-section-head">
         <h4 class="plan-section-title">Calendar overview</h4>
-        <span class="plan-cal-hint">Tap a day to see meetings</span>
+        <span class="plan-cal-hint">Choose a day to see planned visits</span>
       </summary>
       <div class="cal-toolbar">
         <button class="cal-nav-btn" onclick="changeMonth(-1)" aria-label="Previous month">‹</button>
@@ -1038,19 +1102,33 @@
 <div class="ws-modal-backdrop" id="add-milestone-modal" onclick="if(event.target===this)closeAddMilestone()">
   <div class="ws-modal">
     <h3>Add a milestone</h3>
+    <p class="ws-modal-sub">A step in the plan your customer can follow along with.</p>
     <div class="ws-modal-form">
-      <input type="text" id="m-title" placeholder="What's the step? (e.g. Demo day)" maxlength="120">
-      <input type="date" id="m-date">
-      <select id="m-status">
-        <option value="upcoming">Upcoming</option>
-        <option value="in_progress">In progress</option>
-        <option value="completed">Done</option>
-      </select>
-      <textarea id="m-note" placeholder="Optional prep note for the homeowner" maxlength="500"></textarea>
+      <label class="ws-field">
+        <span class="ws-field-label">What's the step?</span>
+        <input type="text" id="m-title" placeholder="e.g. Demo day" maxlength="120">
+      </label>
+      <label class="ws-field">
+        <span class="ws-field-label">Date <span class="ws-field-optional">(optional)</span></span>
+        <input type="date" id="m-date">
+      </label>
+      <label class="ws-field">
+        <span class="ws-field-label">Status</span>
+        <select id="m-status">
+          <option value="upcoming">Upcoming</option>
+          <option value="in_progress">In progress</option>
+          <option value="completed">Done</option>
+        </select>
+      </label>
+      <label class="ws-field">
+        <span class="ws-field-label">Note for the homeowner <span class="ws-field-optional">(optional)</span></span>
+        <textarea id="m-note" placeholder="E.g. clear the hallway before we arrive" maxlength="500"></textarea>
+      </label>
+      <div class="ws-modal-error" id="m-error" hidden role="alert"></div>
     </div>
     <div class="ws-modal-actions">
       <button class="btn-ghost" onclick="closeAddMilestone()">Cancel</button>
-      <button class="btn-primary" onclick="submitNewMilestone()">Add</button>
+      <button class="btn-primary" onclick="submitNewMilestone()">Add milestone</button>
     </div>
   </div>
 </div>
@@ -1073,6 +1151,7 @@
         <span class="ws-field-label">Notes <span class="ws-field-optional">(optional)</span></span>
         <textarea id="sv-notes" maxlength="300" placeholder="E.g. bring the dogs inside, leave the gate open"></textarea>
       </label>
+      <div class="ws-modal-error" id="sv-error" hidden role="alert"></div>
     </div>
     <div class="ws-modal-actions">
       <button class="btn-ghost" onclick="closeScheduleVisit()">Cancel</button>
@@ -1181,7 +1260,6 @@
       showLoadError('No project specified', 'The link is missing a project id.', 'URL: ' + window.location.href);
       return;
     }
-    console.log('[workspace] loading project', projectId, 'as', role);
     const res = await api('/api/projects/' + encodeURIComponent(projectId));
     if (!res) {
       showLoadError("Can't reach UrbanFix", 'Check your internet connection and try again.', 'URL: /api/projects/' + projectId);
@@ -1203,7 +1281,6 @@
       return;
     }
     project = await res.json();
-    console.log('[workspace] project loaded', project);
     renderProjectHeader();
     revealRoleSpecificControls();
     switchTab('messages');
@@ -1239,10 +1316,13 @@
       const btns = menu ? menu.querySelectorAll('button') : [];
       if (btns.length >= 2) btns[btns.length - 1].style.display = 'none';
     }
-    // Calendar starts open on desktop, closed on narrow screens.
+    // Calendar open/closed is handled in loadPlan(); remember when the user
+    // toggles it themselves so we stop overriding their choice.
     const calDetails = document.getElementById('plan-cal-details');
-    if (calDetails && window.matchMedia('(min-width: 700px)').matches) {
-      calDetails.open = true;
+    if (calDetails) {
+      calDetails.querySelector('summary')?.addEventListener('click', () => {
+        calDetails.dataset.userToggled = '1';
+      });
     }
   }
 
@@ -1779,8 +1859,39 @@
   });
 
   /* ══ PLAN TAB ══ */
+  // Visits are proposed through the customer's original request (lead). Jobs
+  // created without one can't notify anybody, so scheduling stays off for them.
+  function visitSchedulingAvailable() {
+    return !!(project && project.lead_id);
+  }
+
+  function applyVisitAvailability() {
+    const menuBtn = document.getElementById('plan-menu-visit');
+    if (!menuBtn) return;
+    if (visitSchedulingAvailable()) {
+      menuBtn.disabled = false;
+      menuBtn.querySelector('.menu-item-sub')?.remove();
+    } else {
+      menuBtn.disabled = true;
+      if (!menuBtn.querySelector('.menu-item-sub')) {
+        const sub = document.createElement('span');
+        sub.className = 'menu-item-sub';
+        sub.textContent = 'Opens once a customer is linked to this job';
+        menuBtn.querySelector('span').appendChild(sub);
+      }
+    }
+  }
+
   async function loadPlan() {
-    // All three sections load in parallel; failures are isolated to their own card.
+    // The calendar grid must exist even before (or without) appointment data.
+    renderCalendar();
+    applyVisitAvailability();
+    // Start the calendar open where there's room for it.
+    const calDetails = document.getElementById('plan-cal-details');
+    if (calDetails && !calDetails.dataset.userToggled && window.matchMedia('(min-width: 700px)').matches) {
+      calDetails.open = true;
+    }
+    // Sections load in parallel; failures are isolated to their own card.
     await Promise.all([
       loadAppointments().then(renderUpcomingVisits).catch(() => {}),
       loadTimeline().catch(() => {}),
@@ -1791,9 +1902,12 @@
     const wrap = document.getElementById('plan-visits');
     if (!wrap) return;
     if (!calAppts || !calAppts.length) {
-      const ctaBtn = project.role === 'contractor'
-        ? `<button class="docs-upload-btn" style="margin-top: 14px;" onclick="openScheduleVisit()">Schedule a visit</button>`
-        : '';
+      let ctaBtn = '';
+      if (project.role === 'contractor') {
+        ctaBtn = visitSchedulingAvailable()
+          ? `<div style="margin-top: 14px;"><button class="docs-upload-btn" onclick="openScheduleVisit()">Schedule a visit</button></div>`
+          : `<div style="margin-top: 10px; font-size: 0.82rem;">Visit scheduling opens once a customer is linked to this job.</div>`;
+      }
       wrap.innerHTML = `<div class="empty">
         <div class="icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
         No visits scheduled yet.
@@ -1855,18 +1969,55 @@
   }
 
   /* ══ SCHEDULE-VISIT MODAL ══ */
+  function setModalError(id, msg) {
+    const el = document.getElementById(id);
+    if (!el) { if (msg) showToast(msg, 'error'); return; }
+    if (msg) { el.textContent = msg; el.hidden = false; }
+    else { el.textContent = ''; el.hidden = true; }
+  }
+
+  // Raw backend messages ("lead_id is required.") are for developers.
+  // Anything that smells like API internals gets replaced with plain words.
+  function friendlyApiError(raw, fallback) {
+    if (!raw || /_id|_at\b|required|invalid payload|token/i.test(raw)) return fallback;
+    return raw;
+  }
+
+  function toDateInputVal(d) {
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  // Default to the next slot someone would plausibly pick: the next full hour
+  // at least an hour out, or tomorrow morning once the workday is over.
+  function nextSensibleSlot() {
+    const now = new Date();
+    const slot = new Date(now);
+    slot.setMinutes(0, 0, 0);
+    slot.setHours(slot.getHours() + (now.getMinutes() > 0 ? 2 : 1));
+    if (slot.getHours() > 18 || slot.getDate() !== now.getDate()) {
+      slot.setDate(now.getDate() + 1);
+      slot.setHours(10, 0, 0, 0);
+    }
+    return slot;
+  }
+
   function openScheduleVisit(prefilledDateKey) {
+    if (!visitSchedulingAvailable()) {
+      showToast('Visit scheduling opens once a customer is linked to this job.', 'error');
+      return;
+    }
     const modal = document.getElementById('schedule-visit-modal');
     if (!modal) return;
     const dateEl = document.getElementById('sv-date');
     const timeEl = document.getElementById('sv-time');
     const notesEl = document.getElementById('sv-notes');
     const today = new Date();
-    const defaultDate = prefilledDateKey || (today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0'));
-    dateEl.value = defaultDate;
-    dateEl.min = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
-    timeEl.value = '10:00';
+    const slot = nextSensibleSlot();
+    dateEl.value = prefilledDateKey || toDateInputVal(slot);
+    dateEl.min = toDateInputVal(today);
+    timeEl.value = String(slot.getHours()).padStart(2, '0') + ':00';
     notesEl.value = '';
+    setModalError('sv-error', null);
     modal.classList.add('is-open');
     setTimeout(() => dateEl.focus(), 50);
   }
@@ -1878,10 +2029,11 @@
     const date = document.getElementById('sv-date').value;
     const time = document.getElementById('sv-time').value;
     const notes = document.getElementById('sv-notes').value.trim() || null;
-    if (!date || !time) { showToast('Pick a date and time.', 'error'); return; }
+    setModalError('sv-error', null);
+    if (!date || !time) { setModalError('sv-error', 'Pick a date and time.'); return; }
     const when = new Date(date + 'T' + time);
-    if (Number.isNaN(when.getTime())) { showToast('That time is invalid.', 'error'); return; }
-    if (when.getTime() < Date.now()) { showToast('Pick a time in the future.', 'error'); return; }
+    if (Number.isNaN(when.getTime())) { setModalError('sv-error', 'That time is invalid.'); return; }
+    if (when.getTime() < Date.now()) { setModalError('sv-error', 'That time has already passed. Pick a later one.'); return; }
     const btn = document.getElementById('sv-submit-btn');
     btn.disabled = true; btn.textContent = 'Sending…';
     try {
@@ -1893,7 +2045,7 @@
       if (!res) return;
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        showToast(data.error || 'Could not schedule.', 'error');
+        setModalError('sv-error', friendlyApiError(data.error, 'Couldn’t send the proposal. Check your connection and try again.'));
         return;
       }
       showToast('Visit proposed.', 'success');
@@ -1949,14 +2101,21 @@
       const dateLabel = dateToLabel(m.scheduled_date);
       const dateVal = dateToInputVal(m.scheduled_date);
       const status = m.status || 'upcoming';
-      const editRow = canEdit ? `
+      const safeTitle = escHtml(m.title);
+      // Edit controls live behind one toggle so the shared plan stays a plan,
+      // not a form. The row expands only for the milestone being changed.
+      const editUI = canEdit ? `
+        <button type="button" class="tl-edit-toggle" onclick="toggleMilestoneEdit(this)" aria-expanded="false" aria-label="Edit ${safeTitle}">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+          Edit
+        </button>
         <div class="tl-edit-row">
-          <select onchange="patchMilestone('${escHtml(m.id)}', { status: this.value })">
+          <select aria-label="Status of ${safeTitle}" onchange="patchMilestone('${escHtml(m.id)}', { status: this.value })">
             <option value="upcoming" ${status==='upcoming'?'selected':''}>Upcoming</option>
             <option value="in_progress" ${status==='in_progress'?'selected':''}>In progress</option>
             <option value="completed" ${status==='completed'?'selected':''}>Done</option>
           </select>
-          <input type="date" value="${dateVal}" onchange="patchMilestone('${escHtml(m.id)}', { scheduled_date: this.value || null })">
+          <input type="date" aria-label="Date of ${safeTitle}" value="${dateVal}" onchange="patchMilestone('${escHtml(m.id)}', { scheduled_date: this.value || null })">
           <button class="btn-ghost-sm" onclick="editMilestoneNote('${escHtml(m.id)}')">Edit note</button>
           <button class="btn-danger-link" onclick="deleteMilestone('${escHtml(m.id)}')">Remove</button>
         </div>` : '';
@@ -1965,15 +2124,21 @@
           <div class="tl-dot"></div>
           <div class="tl-body">
             <div class="tl-head">
-              <span class="tl-title">${escHtml(m.title)}</span>
+              <span class="tl-title">${safeTitle}</span>
               <span class="tl-badge">${escHtml(TL_LABELS[status] || 'Upcoming')}</span>
             </div>
             <div class="tl-date">${escHtml(dateLabel)}</div>
             ${m.homeowner_note ? `<div class="tl-note">${escHtml(m.homeowner_note)}</div>` : ''}
-            ${editRow}
+            ${editUI}
           </div>
         </li>`;
     }).join('') + '</ol>';
+  }
+
+  function toggleMilestoneEdit(btn) {
+    const item = btn.closest('.tl-item');
+    const editing = item.classList.toggle('editing');
+    btn.setAttribute('aria-expanded', String(editing));
   }
 
   function openAddMilestone() {
@@ -1981,7 +2146,9 @@
     document.getElementById('m-date').value = '';
     document.getElementById('m-status').value = 'upcoming';
     document.getElementById('m-note').value = '';
+    setModalError('m-error', null);
     document.getElementById('add-milestone-modal').classList.add('is-open');
+    setTimeout(() => document.getElementById('m-title').focus(), 50);
   }
   function closeAddMilestone() {
     document.getElementById('add-milestone-modal').classList.remove('is-open');
@@ -1989,7 +2156,8 @@
 
   async function submitNewMilestone() {
     const title = document.getElementById('m-title').value.trim();
-    if (!title) { showToast('Add a title.', 'error'); return; }
+    setModalError('m-error', null);
+    if (!title) { setModalError('m-error', 'Give the step a name first.'); return; }
     const payload = {
       title,
       scheduled_date: document.getElementById('m-date').value || null,
@@ -2004,7 +2172,7 @@
     if (!res) return;
     if (!res.ok) {
       const data = await res.json().catch(() => ({}));
-      showToast(data.error || 'Could not add milestone.', 'error');
+      setModalError('m-error', friendlyApiError(data.error, 'Couldn’t add the milestone. Check your connection and try again.'));
       return;
     }
     closeAddMilestone();
