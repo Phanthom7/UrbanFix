@@ -56,6 +56,7 @@
     --uf-r-sm: 6px;                 /* inputs, small buttons, chips */
     --uf-r-md: 10px;                /* buttons, cards’ inner elements */
     --uf-r-lg: 16px;                /* cards, panels, modals */
+    --uf-r-xl: 24px;                /* bezel shells, hero cards */
 
     /* ── Shadows (warm ink-tinted, light from above) ── */
     --uf-shadow-sm: 0 1px 4px rgba(20, 18, 16, 0.06);
@@ -88,6 +89,93 @@ p { text-wrap: pretty; }
 
 /* Tabular figures for stats and money. */
 .uf-tnum { font-variant-numeric: tabular-nums; }
+
+/* ── Double-bezel card architecture ──
+   A card never sits flatly on the background: an outer tray (tinted,
+   hairline ring, 6px padding) holds an inner core with a concentric
+   radius. Use .uf-bezel on light surfaces, .uf-bezel-dark on drenched
+   or ink surfaces. The direct child gets .uf-bezel-core. */
+.uf-bezel,
+.uf-bezel-dark {
+    padding: 6px;
+    border-radius: var(--uf-r-xl);
+}
+.uf-bezel {
+    background: rgba(20, 18, 16, 0.045);
+    box-shadow: inset 0 0 0 1px rgba(20, 18, 16, 0.06);
+}
+.uf-bezel-dark {
+    background: rgba(245, 240, 232, 0.10);
+    box-shadow: inset 0 0 0 1px rgba(245, 240, 232, 0.22);
+}
+.uf-bezel-core {
+    border-radius: calc(var(--uf-r-xl) - 6px);
+    background: var(--uf-surface);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        0 1px 2px rgba(20, 18, 16, 0.05),
+        0 16px 40px -16px rgba(20, 18, 16, 0.22);
+}
+.uf-bezel-dark .uf-bezel-core {
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        0 24px 64px -20px rgba(13, 11, 9, 0.55);
+}
+
+/* ── Pill CTA with nested icon disc ──
+   Marketing-register primary action. The trailing arrow never sits
+   naked next to the label — it lives in its own disc, flush with the
+   right inner padding, and drifts on hover. */
+.uf-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 10px 10px 26px;
+    border-radius: 999px;
+    background: var(--uf-brand);
+    color: #fff;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background var(--uf-dur-fast) var(--uf-ease),
+                transform var(--uf-dur-fast) var(--uf-ease);
+}
+.uf-cta:hover { background: var(--uf-brand-dim); }
+.uf-cta:active { transform: scale(0.98); }
+.uf-cta .uf-cta-disc {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform var(--uf-dur-fast) var(--uf-ease),
+                background var(--uf-dur-fast) var(--uf-ease);
+}
+.uf-cta:hover .uf-cta-disc {
+    transform: translate(2px, -1px);
+    background: rgba(255, 255, 255, 0.26);
+}
+.uf-cta.uf-cta-light { background: var(--uf-cream); color: var(--uf-ink); }
+.uf-cta.uf-cta-light:hover { background: #fff; }
+.uf-cta.uf-cta-light .uf-cta-disc { background: rgba(20, 18, 16, 0.08); }
+.uf-cta.uf-cta-light:hover .uf-cta-disc { background: rgba(20, 18, 16, 0.14); }
+.uf-cta.uf-cta-ink { background: var(--uf-ink); color: var(--uf-cream); }
+.uf-cta.uf-cta-ink:hover { background: #2A2118; }
+.uf-cta.uf-cta-ink .uf-cta-disc { background: rgba(245, 240, 232, 0.14); }
+
+/* ── Route divider ── the I-85 corridor motif as a section seam.
+   A dashed arc between two waypoints; quiet, and ours. */
+.uf-route-divider {
+    display: block;
+    width: min(360px, 60%);
+    margin: 0 auto;
+    opacity: 0.55;
+}
 
 /* Film-grain overlay for large dark surfaces — breaks flat-vector sterility.
    Parent needs position: relative (the class sets it). Positioned children

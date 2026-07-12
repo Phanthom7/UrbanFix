@@ -32,8 +32,7 @@
             --white: var(--uf-surface);
             --font-heading: var(--uf-font-head);
             --font-body: var(--uf-font-body);
-            --transition: all 0.3s ease;
-            --navbar-h: 72px;
+            --navbar-h: 88px; /* floating pill (60px) + top inset */
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -47,29 +46,34 @@
             overflow-x: hidden;
         }
 
-        /* ── NAV ── */
+        /* ── NAV — floating pill, detached from the edge ── */
         nav {
-            position: fixed; top: 0; left: 0; right: 0;
-            height: var(--navbar-h);
+            position: fixed; top: 14px; left: 50%;
+            transform: translateX(-50%);
+            width: min(1060px, calc(100% - 28px));
+            height: 60px;
             display: flex; align-items: center; justify-content: space-between;
-            padding: 0 40px;
-            background: rgba(250, 250, 248, 0.95);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
+            padding: 0 10px 0 24px;
+            background: rgba(250, 250, 248, 0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: 999px;
+            box-shadow:
+                inset 0 0 0 1px rgba(20, 18, 16, 0.08),
+                0 10px 30px -14px rgba(20, 18, 16, 0.25);
             z-index: 100;
-            transition: var(--transition);
         }
-        .logo { font-family: var(--font-heading); font-size: 2rem; font-weight: 700; color: var(--ink); text-decoration: none; }
+        .logo { font-family: var(--font-heading); font-size: 1.6rem; font-weight: 700; color: var(--ink); text-decoration: none; }
         .logo .r { color: var(--orange); font-weight: 800; }
         .nav-links { display: flex; align-items: center; gap: 28px; }
-        .nav-link { font-size: 0.95rem; font-weight: 500; color: var(--ink); text-decoration: none; transition: color 0.2s; }
+        .nav-link { font-size: 0.95rem; font-weight: 500; color: var(--ink); text-decoration: none; transition: color var(--uf-dur-fast) var(--uf-ease); }
         .nav-link:hover { color: var(--orange); }
         .nav-btn {
-            padding: 10px 22px; background: var(--orange); color: #fff;
-            border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.9rem;
-            transition: var(--transition);
+            padding: 11px 22px; background: var(--orange); color: #fff;
+            border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 0.9rem;
+            transition: background var(--uf-dur-fast) var(--uf-ease), transform var(--uf-dur-fast) var(--uf-ease);
         }
-        .nav-btn:hover { background: var(--orange-hover); transform: translateY(-1px); }
+        .nav-btn:hover { background: var(--orange-hover); }
         .nav-btn-short { display: none; }
 
         /* ── HERO ── */
@@ -89,18 +93,24 @@
         }
         .hero-map {
             display: block;
+            grid-area: map;
             width: min(420px, 100%);
-            margin-top: 44px;
+            margin-top: 8px;
             opacity: 0.95;
         }
         .hero-content {
             position: relative; z-index: 2;
             max-width: 1100px; margin: 0 auto;
-            padding: 80px 40px;
-            display: grid; grid-template-columns: 1fr 1fr;
-            gap: 80px; align-items: center;
+            padding: 96px 40px 80px;
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            grid-template-areas:
+                "text card"
+                "map  card";
+            gap: 36px 72px;
+            align-items: center;
         }
-        .hero-text { color: var(--cream); }
+        .hero-text { grid-area: text; align-self: end; color: var(--cream); }
         .hero-eyebrow {
             display: inline-flex; align-items: center; gap: 8px;
             background: rgba(245,240,232,0.12); border: 1px solid rgba(245,240,232,0.3);
@@ -111,8 +121,8 @@
         }
         .hero h1 {
             font-family: var(--font-heading);
-            font-size: 3.8rem; line-height: 1.1;
-            font-weight: 800; letter-spacing: -0.5px;
+            font-size: clamp(2.9rem, 5.4vw, 4.3rem); line-height: 1.06;
+            font-weight: 800; letter-spacing: -0.02em;
             margin-bottom: 20px;
         }
         .hero h1 .accent { color: #FFD9BF; font-weight: 800; }
@@ -126,47 +136,15 @@
         }
         .trust-dot { width: 4px; height: 4px; background: rgba(245,240,232,0.45); border-radius: 50%; }
 
-        /* Hero Quote Card */
-        .quote-card {
-            background: var(--white);
-            border-radius: 20px;
-            padding: 36px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
-        }
+        /* Hero Quote Card — seated in a bezel tray, never floating flat */
+        .quote-shell { grid-area: card; align-self: center; }
+        .quote-card { padding: 34px 32px; }
         .quote-card h3 {
             font-family: var(--font-heading);
             font-size: 1.4rem; margin-bottom: 6px;
         }
         .quote-card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 28px; }
-
-        .form-field { margin-bottom: 16px; }
-        .form-field label {
-            display: block; font-size: 0.78rem; font-weight: 700;
-            text-transform: uppercase; letter-spacing: 0.5px;
-            color: var(--muted); margin-bottom: 6px;
-        }
-        .form-field select,
-        .form-field input {
-            width: 100%; padding: 13px 14px;
-            border: 1px solid var(--border); border-radius: 8px;
-            font-family: var(--font-body); font-size: 0.95rem;
-            background: #FAFAF8; color: var(--ink);
-            transition: var(--transition);
-        }
-        .form-field select:focus,
-        .form-field input:focus {
-            outline: none; border-color: var(--orange);
-            box-shadow: 0 0 0 3px rgba(200,90,42,0.1);
-        }
-        .quote-btn {
-            width: 100%; padding: 16px;
-            background: var(--orange); color: #fff;
-            border: none; border-radius: 8px;
-            font-family: var(--font-body); font-size: 1rem; font-weight: 700;
-            cursor: pointer; transition: var(--transition); margin-top: 8px;
-        }
-        .quote-btn:hover { background: var(--orange-hover); transform: translateY(-2px); }
-        .quote-btn:active, .nav-btn:active, .btn-light:active, .btn-orange:active { transform: scale(0.98); }
+        .nav-btn:active { transform: scale(0.98); }
 
         .trade-picker { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
         .trade-pick {
@@ -176,7 +154,7 @@
             border: 1px solid var(--border); border-radius: 12px;
             background: #FAFAF8; color: var(--ink);
             text-decoration: none; font-weight: 600; font-size: 0.92rem;
-            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+            transition: transform 0.18s var(--uf-ease), box-shadow 0.18s var(--uf-ease), border-color 0.18s var(--uf-ease), background 0.18s var(--uf-ease);
             -webkit-tap-highlight-color: transparent;
         }
         .trade-pick:hover {
@@ -210,7 +188,7 @@
         }
 
         /* ── SECTION LAYOUT ── */
-        .section { padding: 96px 40px; }
+        .section { padding: 120px 40px; }
         .container { max-width: 1100px; margin: 0 auto; }
         .section-label {
             font-family: var(--font-heading);
@@ -313,19 +291,7 @@
             margin-bottom: 12px;
         }
         .cta-text p { color: rgba(245,240,232,0.82); font-size: 1rem; }
-        .cta-actions { display: flex; gap: 16px; flex-shrink: 0; }
-        .btn-light {
-            padding: 16px 32px; background: var(--cream); color: var(--ink);
-            border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 1rem;
-            transition: var(--transition);
-        }
-        .btn-light:hover { background: #fff; transform: translateY(-2px); }
-        .btn-orange {
-            padding: 16px 32px; background: var(--ink); color: var(--cream);
-            border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 1rem;
-            transition: var(--transition);
-        }
-        .btn-orange:hover { background: #2A2118; transform: translateY(-2px); }
+        .cta-actions { display: flex; gap: 16px; flex-shrink: 0; flex-wrap: wrap; justify-content: center; }
 
         /* ── FOOTER ── */
         footer {
@@ -344,7 +310,8 @@
         .toast {
             background: var(--ink); color: #fff; padding: 14px 20px;
             border-radius: 8px; margin-top: 10px; font-size: 0.9rem;
-            opacity: 0; transform: translateY(20px); transition: all 0.35s ease;
+            opacity: 0; transform: translateY(20px);
+            transition: opacity 0.35s var(--uf-ease), transform 0.35s var(--uf-ease);
             border-left: 4px solid var(--orange);
         }
         .toast.show { opacity: 1; transform: translateY(0); }
@@ -358,23 +325,31 @@
 
         /* Responsive */
         @media (max-width: 1024px) {
-            .hero-content { grid-template-columns: 1fr; gap: 40px; }
+            /* Single column: pitch, then the picker (the job of the page), then the map */
+            .hero-content {
+                grid-template-columns: 1fr;
+                grid-template-areas: "text" "card" "map";
+                gap: 40px;
+            }
+            .hero-text { align-self: auto; }
+            .hero-map { margin: 0 auto; opacity: 0.8; }
             .work-grid { grid-template-columns: 1fr; }
             .cta-inner { flex-direction: column; text-align: center; }
         }
         @media (max-width: 600px) {
-            .logo { font-size: 1.5rem; }
+            .logo { font-size: 1.35rem; }
             .nav-links { gap: 10px; }
             .nav-link[href^="#"] { display: none; }
-            .nav-btn { padding: 12px 14px; font-size: 0.82rem; }
+            .nav-btn { padding: 10px 14px; font-size: 0.82rem; }
             .nav-btn-full { display: none; }
             .nav-btn-short { display: inline; }
-            .hero h1 { font-size: 2.8rem; }
-            .hero-content { padding: 64px 20px; }
+            nav { top: 10px; width: calc(100% - 20px); height: 54px; padding: 0 8px 0 18px; }
+            .hero h1 { font-size: 2.6rem; }
+            .hero-eyebrow { font-size: 0.7rem; letter-spacing: 0.8px; }
+            .hero-content { padding: 88px 20px 64px; }
             .hero-content > * { min-width: 0; }
-            .quote-card { padding: 28px 22px; }
-            .section { padding: 64px 20px; }
-            nav { padding: 0 20px; }
+            .quote-card { padding: 26px 20px; }
+            .section { padding: 72px 20px; }
             .trust-strip { padding: 16px 20px; }
             .trust-strip-inner { flex-direction: column; align-items: flex-start; gap: 12px; }
             .trade-strip { gap: 12px 22px; }
@@ -411,7 +386,9 @@
                     <div class="trust-dot"></div>
                     <span>Local pros only</span>
                 </div>
-                <svg class="hero-map" viewBox="0 0 440 250" role="img"
+            </div>
+
+            <svg class="hero-map" viewBox="0 0 440 250" role="img"
                      aria-label="Service area map: Spartanburg and Greenville, South Carolina, connected by the I-85 corridor"
                      xmlns="http://www.w3.org/2000/svg" font-family="DM Sans, sans-serif">
                     <path d="M30,40 C90,14 200,10 290,28 C370,44 420,90 426,150 C430,200 380,232 300,238 C200,246 90,238 48,200 C16,170 10,80 30,40 Z"
@@ -430,10 +407,10 @@
                     <circle cx="396" cy="44" r="6" fill="#141210"/>
                     <circle cx="396" cy="44" r="6" fill="none" stroke="#F5F0E8" stroke-width="1.5"/>
                     <text x="272" y="26" font-size="11" fill="#F5F0E8" letter-spacing="2" font-weight="600">SPARTANBURG</text>
-                </svg>
-            </div>
+            </svg>
 
-            <div class="quote-card">
+            <div class="quote-shell uf-bezel-dark">
+            <div class="quote-card uf-bezel-core">
                 <h3>What we do</h3>
                 <p>Pick a service to start your free request — takes about 2 minutes.</p>
                 <div class="trade-picker">
@@ -446,6 +423,7 @@
                     <a class="trade-pick" href="intake-funnel.html?trade=Cleaning"><span class="tp-icon"><i class="ti ti-sparkles"></i></span><span>Cleaning</span></a>
                     <a class="trade-pick" href="intake-funnel.html?trade=General"><span class="tp-icon"><i class="ti ti-tool"></i></span><span>General</span></a>
                 </div>
+            </div>
             </div>
         </div>
     </section>
@@ -463,7 +441,7 @@
     </section>
 
     <!-- Services -->
-    <section id="services" class="section services" style="scroll-margin-top: 72px;">
+    <section id="services" class="section services" style="scroll-margin-top: 104px;">
         <div class="container">
             <div class="section-label">What we cover</div>
             <h2 class="section-title uf-reveal">Every trade, one platform.</h2>
@@ -483,7 +461,7 @@
     </section>
 
     <!-- How It Works -->
-    <section id="how" class="section how" style="scroll-margin-top: 72px;">
+    <section id="how" class="section how" style="scroll-margin-top: 104px;">
         <div class="container">
             <div class="section-label">Simple process</div>
             <h2 class="section-title uf-reveal">From request to fix in three steps.</h2>
@@ -552,8 +530,8 @@
                     <p>Free quotes. No account needed. Just describe what you need.</p>
                 </div>
                 <div class="cta-actions">
-                    <a href="intake-funnel.html" class="btn-light">Get Free Quotes</a>
-                    <a href="for-contractors.html" class="btn-orange">Are you a contractor?</a>
+                    <a href="intake-funnel.html" class="uf-cta uf-cta-light">Get free quotes <span class="uf-cta-disc"><i class="ti ti-arrow-up-right"></i></span></a>
+                    <a href="for-contractors.html" class="uf-cta uf-cta-ink">Are you a contractor? <span class="uf-cta-disc"><i class="ti ti-arrow-up-right"></i></span></a>
                 </div>
             </div>
         </div>

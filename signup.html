@@ -23,7 +23,6 @@
             --orange: var(--uf-brand);
             --font-heading: var(--uf-font-head);
             --font-body: var(--uf-font-body);
-            --transition: all 0.3s ease;
             --border: var(--uf-border);
         }
 
@@ -31,7 +30,7 @@
 
         body {
             font-family: var(--font-body);
-            background-color: var(--ink);
+            background: var(--uf-drench);
             color: var(--cream);
             min-height: 100vh; min-height: 100dvh;
             display: flex;
@@ -39,10 +38,24 @@
             justify-content: center;
             padding: 40px 20px;
         }
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: var(--uf-drench-bloom);
+            pointer-events: none;
+        }
 
         .signup-wrapper {
             width: 100%;
-            max-width: 800px;
+            max-width: 812px;
+            position: relative;
+        }
+        .signup-tray {
+            padding: 6px;
+            border-radius: 30px;
+            background: rgba(245, 240, 232, 0.10);
+            box-shadow: inset 0 0 0 1px rgba(245, 240, 232, 0.22);
         }
 
         .logo {
@@ -65,9 +78,8 @@
         .signup-card {
             background-color: #1E1C19;
             padding: 48px;
-            border-radius: 16px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
-            border: 1px solid #333;
+            border-radius: 24px;
+            box-shadow: 0 24px 64px -20px rgba(13, 11, 9, 0.55);
         }
 
         .title {
@@ -98,7 +110,7 @@
             border-radius: 12px;
             padding: 20px;
             cursor: pointer;
-            transition: var(--transition);
+            transition: border-color 0.2s var(--uf-ease), background-color 0.2s var(--uf-ease), box-shadow 0.2s var(--uf-ease), color 0.2s var(--uf-ease), transform 0.2s var(--uf-ease);
             background: #252320;
             position: relative;
         }
@@ -187,7 +199,7 @@
             font-size: 1rem;
             background-color: #141210;
             color: var(--cream);
-            transition: var(--transition);
+            transition: border-color 0.2s var(--uf-ease), background-color 0.2s var(--uf-ease), box-shadow 0.2s var(--uf-ease), color 0.2s var(--uf-ease), transform 0.2s var(--uf-ease);
             width: 100%;
         }
 
@@ -203,11 +215,11 @@
             width: 100%;
             padding: 18px;
             font-family: var(--font-body);
-            font-weight: 600;
-            font-size: 1.1rem;
-            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            border-radius: 999px;
             cursor: pointer;
-            transition: var(--transition);
+            transition: border-color 0.2s var(--uf-ease), background-color 0.2s var(--uf-ease), box-shadow 0.2s var(--uf-ease), color 0.2s var(--uf-ease), transform 0.2s var(--uf-ease);
             border: none;
             background-color: var(--orange);
             color: #fff;
@@ -217,8 +229,7 @@
 
         .btn:hover {
             background-color: #A34821;
-            transform: translateY(-2px);
-        }
+                    }
 
         .login-link {
             display: block;
@@ -261,7 +272,7 @@
             font-family: var(--font-body);
             transform: translateY(100px);
             opacity: 0;
-            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transition: opacity 0.4s var(--uf-ease), transform 0.4s var(--uf-ease);
             border: 1px solid #444;
         }
         .toast.show { transform: translateY(0); opacity: 1; }
@@ -275,6 +286,7 @@
     <div class="signup-wrapper">
         <a href="index.html" class="logo">Urban<span class="accent">Fix</span></a>
         
+        <div class="signup-tray">
         <div class="signup-card">
             <h1 class="title">Start your 14-day free trial</h1>
             <p class="subtitle">No credit card required. Upgrade or cancel anytime.</p>
@@ -355,6 +367,7 @@
             </div>
         </div>
     </div>
+    </div>
 
     <div id="toast-container"></div>
 
@@ -380,7 +393,7 @@
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
             toast.className = `toast ${type}`;
-            toast.innerHTML = `<span>${type === 'success' ? '✅' : '⚠️'}</span> <span>${message}</span>`;
+            toast.innerHTML = `<span style="display:inline-flex">${type === 'success' ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>' : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E8855A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.24 3.96 1.92 18a2 2 0 0 0 1.71 3h16.74a2 2 0 0 0 1.71-3L13.76 3.96a2 2 0 0 0-3.52 0z"/></svg>'}</span> <span>${message}</span>`;
             container.appendChild(toast);
             setTimeout(() => toast.classList.add('show'), 10);
             setTimeout(() => {
