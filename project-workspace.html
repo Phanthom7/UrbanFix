@@ -72,6 +72,100 @@
       white-space: nowrap;
     }
 
+    /* ── STAGE CONTROL — the pill is the status; contractors tap it to move the job ── */
+    .ws-stage-wrap { position: relative; flex-shrink: 0; }
+    .ws-stage-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 12px;
+      background: var(--orange-light); color: var(--orange-cta);
+      border: 1px solid transparent;
+      border-radius: 100px; font-size: 0.68rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      white-space: nowrap; cursor: pointer;
+      font-family: var(--font-body);
+      transition: border-color 0.15s var(--uf-ease), background 0.15s var(--uf-ease);
+    }
+    .ws-stage-btn:hover { border-color: var(--orange); }
+    .ws-stage-menu {
+      position: absolute; right: 0; top: calc(100% + 6px);
+      background: #fff; border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(20, 18, 16, 0.14);
+      padding: 6px; min-width: 176px; z-index: 60;
+    }
+    .ws-stage-menu button {
+      display: flex; align-items: center; gap: 9px;
+      width: 100%; text-align: left;
+      background: none; border: none; cursor: pointer;
+      padding: 9px 10px; border-radius: 8px;
+      font-family: var(--font-body); font-size: 0.85rem; font-weight: 500; color: var(--ink);
+    }
+    .ws-stage-menu button:hover { background: var(--cream); }
+    .ws-stage-menu button.current { color: var(--orange-cta); font-weight: 700; }
+    .ws-stage-menu .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--border); flex-shrink: 0; }
+    .ws-stage-menu button.current .dot { background: var(--orange); }
+
+    /* ── JOB TICKET — who, how to reach them, what they asked for ── */
+    .ws-ticket { max-width: 880px; margin: 16px auto 0; padding: 0 22px; }
+    .ws-ticket-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px 16px;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
+    }
+    .ticket-call {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 9px 15px; border-radius: 100px;
+      background: var(--orange-cta); color: #fff;
+      font-weight: 700; font-size: 0.85rem; text-decoration: none;
+      transition: background 0.15s var(--uf-ease);
+    }
+    .ticket-call:hover { background: var(--orange-press); }
+    .ticket-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 13px; border-radius: 100px;
+      background: var(--cream); color: var(--ink);
+      font-size: 0.8rem; font-weight: 600;
+      border: 1px solid var(--border-soft);
+    }
+    .ticket-chip.urgent { background: #FEF3C7; border-color: #FDE68A; color: #92400E; }
+    .ticket-desc { flex-basis: 100%; margin: 0; }
+    .ticket-desc summary {
+      cursor: pointer; list-style: none;
+      font-size: 0.82rem; font-weight: 600; color: var(--orange-cta);
+      padding-top: 2px;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .ticket-desc summary::-webkit-details-marker { display: none; }
+    .ticket-desc summary .caret { transition: transform 0.15s var(--uf-ease); }
+    .ticket-desc[open] summary .caret { transform: rotate(180deg); }
+    .ticket-desc p { margin: 8px 0 2px; font-size: 0.9rem; color: var(--ink); line-height: 1.55; }
+    @media (max-width: 640px) { .ws-ticket { padding: 0 14px; } }
+
+    /* ── PLAN SECTION HEAD BUTTONS ── */
+    .plan-head-btn {
+      background: none; border: 1px solid var(--border);
+      color: var(--orange-cta); font-family: var(--font-body);
+      font-size: 0.82rem; font-weight: 700;
+      padding: 7px 14px; border-radius: 100px; cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.15s var(--uf-ease), background 0.15s var(--uf-ease);
+    }
+    .plan-head-btn:hover:not(:disabled) { border-color: var(--orange); background: var(--orange-light); }
+    .plan-head-btn:disabled { opacity: 0.5; cursor: default; }
+
+    /* ── CHAT CONVERSATION STARTERS ── */
+    .chat-starters {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+      margin-top: 16px;
+    }
+    .chat-starter {
+      background: #fff; border: 1px solid var(--border);
+      color: var(--ink); font-family: var(--font-body);
+      font-size: 0.84rem; font-weight: 500;
+      padding: 9px 14px; border-radius: 100px; cursor: pointer;
+      transition: border-color 0.15s var(--uf-ease), background 0.15s var(--uf-ease);
+    }
+    .chat-starter:hover { border-color: var(--orange); background: var(--orange-light); }
+
     /* ── TABS ── */
     .ws-tabs {
       background: #fff;
@@ -258,7 +352,7 @@
       border-radius: 16px;
       border: 1.5px solid var(--border);
       background: #fff;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      box-shadow: 0 2px 10px rgba(20,18,16,0.06);
       animation: uf-fadeUp 0.3s cubic-bezier(0.22,1,0.36,1);
     }
     .chat-appt-card.confirmed { border-color: var(--green); background: var(--green-light); }
@@ -326,7 +420,7 @@
       z-index: 10;
       gap: 6px;
       align-items: center;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      box-shadow: 0 4px 12px rgba(20,18,16,0.3);
       font-family: inherit;
     }
     .new-msg-pill.visible { display: inline-flex; animation: uf-fadeUp 0.2s ease-out; }
@@ -786,47 +880,6 @@
     .ws-modal-error[hidden] { display: none; }
 
     /* ── PLAN TAB ── */
-    .plan-action-bar {
-      display: flex; justify-content: flex-end; align-items: center;
-      margin-bottom: 12px;
-    }
-    .plan-new-wrap { position: relative; }
-    .plan-new-btn {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 10px 16px;
-    }
-    .plan-new-menu {
-      position: absolute; top: calc(100% + 6px); right: 0;
-      min-width: 240px;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.12);
-      padding: 6px;
-      z-index: 30;
-      display: flex; flex-direction: column;
-    }
-    /* Author display:flex above beats the UA's [hidden] rule; restore it. */
-    .plan-new-menu[hidden] { display: none; }
-    .plan-new-menu button {
-      display: flex; align-items: center; gap: 10px;
-      min-height: 48px;
-      padding: 12px;
-      background: none; border: none;
-      border-radius: 6px;
-      font: inherit; font-size: 0.9rem; color: var(--ink);
-      text-align: left; cursor: pointer;
-    }
-    .plan-new-menu button:hover:not([disabled]) { background: var(--cream); color: var(--orange-cta); }
-    .plan-new-menu button[disabled] { cursor: default; opacity: 0.55; }
-    .plan-new-menu .menu-item-sub {
-      display: block;
-      font-size: 0.75rem; font-weight: 400;
-      color: var(--muted-strong);
-      margin-top: 1px;
-    }
-    .plan-new-menu svg { color: var(--orange-cta); flex-shrink: 0; }
-
     .plan-section { margin-bottom: 14px; }
     /* Heads live inside the padding-less .ws-card, so they carry their own
        padding; without it the title sits on the card border. */
@@ -956,11 +1009,11 @@
       background: var(--ink); color: #fff;
       padding: 11px 16px; border-radius: 8px;
       font-size: 0.88rem;
-      box-shadow: 0 8px 28px rgba(0,0,0,0.18);
+      box-shadow: 0 8px 28px rgba(20,18,16,0.18);
       max-width: 320px;
       transform: translateY(20px);
       opacity: 0;
-      transition: all 0.25s;
+      transition: opacity 0.25s var(--uf-ease), transform 0.25s var(--uf-ease);
     }
     .ws-toast.show { transform: translateY(0); opacity: 1; }
     .ws-toast.success { border-left: 3px solid #2ECC71; }
@@ -983,8 +1036,16 @@
     <div class="ws-title" id="ws-title">Loading project…</div>
     <div class="ws-sub" id="ws-sub">&nbsp;</div>
   </div>
-  <span class="ws-pill" id="ws-pill" style="display: none;"></span>
+  <div class="ws-stage-wrap" id="ws-stage-wrap">
+    <button type="button" class="ws-stage-btn" id="ws-stage-btn" style="display: none;" onclick="toggleStageMenu(event)" aria-haspopup="true" aria-expanded="false"></button>
+    <div class="ws-stage-menu" id="ws-stage-menu" hidden></div>
+    <span class="ws-pill" id="ws-pill" style="display: none;"></span>
+  </div>
 </header>
+
+<div class="ws-ticket" id="ws-ticket" hidden>
+  <div class="ws-ticket-card" id="ws-ticket-card"></div>
+</div>
 
 <nav class="ws-tabs">
   <button class="ws-tab active" data-tab="messages" onclick="switchTab('messages')">Messages</button>
@@ -1041,30 +1102,11 @@
 
   <!-- ── PLAN (Upcoming visits + Project plan + Calendar overview) ── -->
   <section class="ws-panel" id="panel-plan">
-    <!-- Plan-wide action bar -->
-    <div class="plan-action-bar" id="plan-action-bar" style="display: none;">
-      <div class="plan-new-wrap">
-        <button type="button" class="docs-upload-btn plan-new-btn" id="plan-new-btn" onclick="togglePlanNew(event)">
-          + New
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="plan-new-menu" id="plan-new-menu" hidden>
-          <button type="button" id="plan-menu-visit" onclick="closePlanNew(); openScheduleVisit();">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            <span>Schedule a visit</span>
-          </button>
-          <button type="button" onclick="closePlanNew(); openAddMilestone();">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-            <span>Add a milestone</span>
-          </button>
-        </div>
-      </div>
-    </div>
-
     <!-- Upcoming visits -->
     <div class="ws-card plan-section">
       <div class="plan-section-head">
         <h4 class="plan-section-title">Upcoming visits</h4>
+        <button type="button" class="plan-head-btn" id="plan-propose-btn" onclick="openScheduleVisit()">Propose a visit</button>
       </div>
       <div id="plan-visits"><div class="empty">Loading…</div></div>
     </div>
@@ -1073,6 +1115,7 @@
     <div class="ws-card plan-section">
       <div class="plan-section-head">
         <h4 class="plan-section-title">Project plan</h4>
+        <button type="button" class="plan-head-btn" id="plan-add-step-btn" style="display: none;" onclick="openAddMilestone()">Add a step</button>
       </div>
       <div id="tl-list"><div class="empty">Loading…</div></div>
     </div>
@@ -1101,7 +1144,7 @@
 <!-- Add milestone modal -->
 <div class="ws-modal-backdrop" id="add-milestone-modal" onclick="if(event.target===this)closeAddMilestone()">
   <div class="ws-modal">
-    <h3>Add a milestone</h3>
+    <h3>Add a step</h3>
     <p class="ws-modal-sub">A step in the plan your customer can follow along with.</p>
     <div class="ws-modal-form">
       <label class="ws-field">
@@ -1155,7 +1198,7 @@
     </div>
     <div class="ws-modal-actions">
       <button class="btn-ghost" onclick="closeScheduleVisit()">Cancel</button>
-      <button class="btn-primary" id="sv-submit-btn" onclick="submitScheduleVisit()">Send proposal</button>
+      <button class="btn-primary" id="sv-submit-btn" onclick="submitScheduleVisit()">Propose visit</button>
     </div>
   </div>
 </div>
@@ -1287,18 +1330,108 @@
     startMessagePolling();
   }
 
+  const JOB_STAGES = ['New', 'Scheduled', 'In Progress', 'Completed', 'Invoiced'];
+
   function renderProjectHeader() {
     const title = (project.lead && project.lead.job_title) || project.title || 'Project';
     document.getElementById('ws-title').textContent = title;
     const otherName = project.role === 'contractor' ? project.homeowner_name : project.contractor_name;
     const otherLabel = project.role === 'contractor' ? 'with ' : 'Contractor: ';
     document.getElementById('ws-sub').textContent = otherName ? (otherLabel + otherName) : '';
+    renderStageControl();
+    renderTicket();
+  }
+
+  /* Stage pill: contractors tap it to move the job; everyone else just reads it. */
+  function renderStageControl() {
     const stage = project.stage || (project.lead && project.lead.status) || '';
+    const btn = document.getElementById('ws-stage-btn');
     const pill = document.getElementById('ws-pill');
-    if (stage) {
+    if (!stage) return;
+    if (project.role === 'contractor') {
+      btn.innerHTML = escHtml(stage) +
+        ' <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="6 9 12 15 18 9"/></svg>';
+      btn.style.display = 'inline-flex';
+      pill.style.display = 'none';
+      const menu = document.getElementById('ws-stage-menu');
+      menu.innerHTML = JOB_STAGES.map(st =>
+        `<button type="button" class="${st === stage ? 'current' : ''}" onclick="moveStage('${st}')">` +
+        `<span class="dot"></span>${escHtml(st)}</button>`
+      ).join('');
+    } else {
       pill.textContent = stage;
       pill.style.display = 'inline-block';
+      btn.style.display = 'none';
     }
+  }
+
+  function toggleStageMenu(e) {
+    if (e) e.stopPropagation();
+    const menu = document.getElementById('ws-stage-menu');
+    const btn = document.getElementById('ws-stage-btn');
+    menu.hidden = !menu.hidden;
+    btn.setAttribute('aria-expanded', String(!menu.hidden));
+  }
+
+  document.addEventListener('click', (e) => {
+    const wrap = document.getElementById('ws-stage-wrap');
+    if (!wrap || wrap.contains(e.target)) return;
+    const menu = document.getElementById('ws-stage-menu');
+    if (menu && !menu.hidden) toggleStageMenu();
+  });
+
+  async function moveStage(stage) {
+    toggleStageMenu();
+    if (stage === project.stage) return;
+    const res = await api('/api/jobs/' + encodeURIComponent(projectId) + '/stage', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ stage }),
+    });
+    if (res && res.ok) {
+      project.stage = stage;
+      renderStageControl();
+      showToast('Moved to ' + stage + '.', 'success');
+    } else {
+      showToast('Could not update the stage. Try again.', 'error');
+    }
+  }
+
+  function formatPhone(raw) {
+    const d = String(raw || '').replace(/\D/g, '');
+    if (d.length === 10) return `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}`;
+    if (d.length === 11 && d[0] === '1') return `(${d.slice(1, 4)}) ${d.slice(4, 7)}-${d.slice(7)}`;
+    return raw || '';
+  }
+
+  /* The job ticket: everything you'd want on a paper work order. */
+  function renderTicket() {
+    const wrap = document.getElementById('ws-ticket');
+    const card = document.getElementById('ws-ticket-card');
+    const lead = project.lead || {};
+    const parts = [];
+    if (project.role === 'contractor' && lead.phone) {
+      parts.push(`<a class="ticket-call" href="tel:${escHtml(String(lead.phone).replace(/[^\d+]/g, ''))}">` +
+        `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>` +
+        `Call ${escHtml((lead.name || 'customer').split(' ')[0])} · ${escHtml(formatPhone(lead.phone))}</a>`);
+    }
+    const trade = project.trade || lead.service;
+    if (trade) parts.push(`<span class="ticket-chip">${escHtml(trade)}</span>`);
+    if (lead.zip_code) parts.push(`<span class="ticket-chip">ZIP ${escHtml(lead.zip_code)}</span>`);
+    if (lead.urgency) {
+      const urgent = /emergency|asap|today/i.test(lead.urgency);
+      parts.push(`<span class="ticket-chip${urgent ? ' urgent' : ''}">${escHtml(lead.urgency)}</span>`);
+    }
+    const desc = lead.description || project.description;
+    if (desc) {
+      const who = project.role === 'contractor' ? 'What they asked for' : 'Your request';
+      parts.push(`<details class="ticket-desc"><summary>${who} ` +
+        `<svg class="caret" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="6 9 12 15 18 9"/></svg></summary>` +
+        `<p>${escHtml(desc)}</p></details>`);
+    }
+    if (!parts.length) { wrap.hidden = true; return; }
+    card.innerHTML = parts.join('');
+    wrap.hidden = false;
   }
 
   function revealRoleSpecificControls() {
@@ -1307,14 +1440,9 @@
     if (project.role === 'contractor') {
       document.getElementById('docs-upload-control').style.display = 'inline-flex';
     }
-    // Both roles get the action bar; we hide the milestone option for homeowners.
-    const planBar = document.getElementById('plan-action-bar');
-    if (planBar) planBar.style.display = 'flex';
-    if (project.role !== 'contractor') {
-      const menu = document.getElementById('plan-new-menu');
-      // Last button in menu is "Add a milestone" — hide for non-contractors.
-      const btns = menu ? menu.querySelectorAll('button') : [];
-      if (btns.length >= 2) btns[btns.length - 1].style.display = 'none';
+    // Only contractors shape the plan; both parties can propose visits.
+    if (project.role === 'contractor') {
+      document.getElementById('plan-add-step-btn').style.display = 'inline-block';
     }
     // Calendar open/closed is handled in loadPlan(); remember when the user
     // toggles it themselves so we stop overriding their choice.
@@ -1324,6 +1452,36 @@
         calDetails.dataset.userToggled = '1';
       });
     }
+  }
+
+  /* One-tap conversation starters so the first message writes itself. */
+  function emptyChatHtml() {
+    const other = ((project.role === 'contractor' ? project.homeowner_name : project.contractor_name) || '').split(' ')[0];
+    const me = (localStorage.getItem('urbanfix_name') || '').split(' ')[0];
+    const trade = (project.trade || (project.lead && project.lead.service) || 'job').toLowerCase();
+    const starters = project.role === 'contractor'
+      ? [
+          `Hi${other ? ' ' + other : ''}, this is ${me || 'your contractor'} from UrbanFix. Happy to help with the ${trade} job — when is a good time to talk?`,
+          `Could you send a photo of the problem? It helps me quote it right.`,
+        ]
+      : [
+          `Hi${other ? ' ' + other : ''}! Just checking in — what are the next steps?`,
+          `Here to answer any questions about the job. Thanks!`,
+        ];
+    const heading = project.role === 'contractor'
+      ? `Start the conversation with ${other || 'your customer'} — a quick hello goes a long way.`
+      : `Say hello to ${other || 'your contractor'} — share a photo, ask a question, anything.`;
+    return `<div class="empty">${escHtml(heading)}
+      <div class="chat-starters">${starters.map(t =>
+        `<button type="button" class="chat-starter" data-text="${escHtml(t)}" onclick="useStarter(this)">${escHtml(t.length > 58 ? t.slice(0, 55) + '…' : t)}</button>`
+      ).join('')}</div>
+    </div>`;
+  }
+
+  function useStarter(btn) {
+    const input = document.getElementById('chat-text-input');
+    input.value = btn.dataset.text;
+    input.focus();
   }
 
   /* ══ TABS ══ */
@@ -1341,7 +1499,6 @@
     // eslint-disable-next-line no-unused-expressions
     panel.offsetHeight;
     panel.style.animation = '';
-    closePlanNew();
 
     if (tab === 'messages') {
       if (!_msgsLoadedOnce) showChatSkeleton();
@@ -1353,22 +1510,6 @@
     }
   }
 
-  /* ══ +NEW MENU ══ */
-  function togglePlanNew(e) {
-    if (e) e.stopPropagation();
-    const menu = document.getElementById('plan-new-menu');
-    if (!menu) return;
-    menu.hidden = !menu.hidden;
-  }
-  function closePlanNew() {
-    const menu = document.getElementById('plan-new-menu');
-    if (menu) menu.hidden = true;
-  }
-  document.addEventListener('click', (e) => {
-    const wrap = document.querySelector('.plan-new-wrap');
-    if (!wrap || wrap.contains(e.target)) return;
-    closePlanNew();
-  });
 
   // Poll messages continuously regardless of which tab is open, so a reply
   // arriving while the user is on Documents/Timeline/Scheduling still surfaces
@@ -1528,7 +1669,7 @@
   function renderMessages(msgs) {
     const list = document.getElementById('chat-list');
     if (!msgs.length) {
-      list.innerHTML = `<div class="empty">${project.role === 'homeowner' ? "Say hello to your contractor — share a photo, ask a question, anything." : "No messages yet. Reach out to your customer to confirm details."}</div>`;
+      list.innerHTML = emptyChatHtml();
       return;
     }
     const wasAtBottom = isNearChatBottom();
@@ -1866,53 +2007,40 @@
   }
 
   function applyVisitAvailability() {
-    const menuBtn = document.getElementById('plan-menu-visit');
-    if (!menuBtn) return;
-    if (visitSchedulingAvailable()) {
-      menuBtn.disabled = false;
-      menuBtn.querySelector('.menu-item-sub')?.remove();
-    } else {
-      menuBtn.disabled = true;
-      if (!menuBtn.querySelector('.menu-item-sub')) {
-        const sub = document.createElement('span');
-        sub.className = 'menu-item-sub';
-        sub.textContent = 'Opens once a customer is linked to this job';
-        menuBtn.querySelector('span').appendChild(sub);
-      }
-    }
+    const btn = document.getElementById('plan-propose-btn');
+    if (!btn) return;
+    const ok = visitSchedulingAvailable();
+    btn.disabled = !ok;
+    btn.title = ok ? '' : 'Opens once a customer is linked to this job';
   }
 
   async function loadPlan() {
     // The calendar grid must exist even before (or without) appointment data.
     renderCalendar();
     applyVisitAvailability();
-    // Start the calendar open where there's room for it.
-    const calDetails = document.getElementById('plan-cal-details');
-    if (calDetails && !calDetails.dataset.userToggled && window.matchMedia('(min-width: 700px)').matches) {
-      calDetails.open = true;
-    }
     // Sections load in parallel; failures are isolated to their own card.
     await Promise.all([
       loadAppointments().then(renderUpcomingVisits).catch(() => {}),
       loadTimeline().catch(() => {}),
     ]);
+    // Open the calendar only when there is something on it (and room for it).
+    const calDetails = document.getElementById('plan-cal-details');
+    if (calDetails && !calDetails.dataset.userToggled && calAppts && calAppts.length
+        && window.matchMedia('(min-width: 700px)').matches) {
+      calDetails.open = true;
+    }
   }
 
   function renderUpcomingVisits() {
     const wrap = document.getElementById('plan-visits');
     if (!wrap) return;
     if (!calAppts || !calAppts.length) {
-      let ctaBtn = '';
-      if (project.role === 'contractor') {
-        ctaBtn = visitSchedulingAvailable()
-          ? `<div style="margin-top: 14px;"><button class="docs-upload-btn" onclick="openScheduleVisit()">Schedule a visit</button></div>`
-          : `<div style="margin-top: 10px; font-size: 0.82rem;">Visit scheduling opens once a customer is linked to this job.</div>`;
-      }
-      wrap.innerHTML = `<div class="empty">
-        <div class="icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
-        No visits scheduled yet.
-        ${ctaBtn}
-      </div>`;
+      const hint = project.role === 'contractor'
+        ? (visitSchedulingAvailable()
+            ? 'Nothing on the books. Propose a visit and ' + escHtml((project.homeowner_name || 'your customer').split(' ')[0]) + ' can confirm it.'
+            : 'Visit scheduling opens once a customer is linked to this job.')
+        : 'No visits yet. Propose a time that works for you, or ask in Messages.';
+      wrap.innerHTML = `<div class="empty">${hint}</div>`;
       return;
     }
     const now = Date.now();
@@ -2055,7 +2183,7 @@
       renderUpcomingVisits();
       loadMessages();
     } finally {
-      btn.disabled = false; btn.textContent = 'Send proposal';
+      btn.disabled = false; btn.textContent = 'Propose visit';
     }
   }
 
@@ -2093,7 +2221,7 @@
   function renderTimeline() {
     const wrap = document.getElementById('tl-list');
     if (!timelineItems.length) {
-      wrap.innerHTML = `<div class="empty"><div class="icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>${project.role === 'contractor' ? "No milestones yet. Add the first step — your customer will see it here." : "Your contractor hasn't shared a plan yet."}</div>`;
+      wrap.innerHTML = `<div class="empty"><div class="icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>${project.role === 'contractor' ? "No steps yet. Break the job into a few steps — your customer follows along here." : "Your contractor hasn't shared a plan yet."}</div>`;
       return;
     }
     const canEdit = project.role === 'contractor';
