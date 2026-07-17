@@ -104,41 +104,37 @@
     .ws-stage-menu .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--border); flex-shrink: 0; }
     .ws-stage-menu button.current .dot { background: var(--orange); }
 
-    /* ── JOB TICKET — who, how to reach them, what they asked for ── */
-    .ws-ticket { max-width: 880px; margin: 16px auto 0; padding: 0 22px; }
-    .ws-ticket-card {
-      background: #fff; border: 1px solid var(--border); border-radius: 14px;
-      padding: 12px 16px;
-      display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
+    /* ── HEADER META — job facts live inside the header, no floating bar ── */
+    .ws-meta {
+      font-size: 0.78rem; color: var(--muted-strong);
+      margin-top: 3px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .ticket-call {
+    .ws-meta .urgent { color: #B45309; font-weight: 700; }
+    .ws-call {
       display: inline-flex; align-items: center; gap: 7px;
-      padding: 9px 15px; border-radius: 100px;
+      min-height: 38px;
+      padding: 8px 15px; border-radius: 100px;
       background: var(--orange-cta); color: #fff;
       font-weight: 700; font-size: 0.85rem; text-decoration: none;
+      white-space: nowrap; flex-shrink: 0;
       transition: background 0.15s var(--uf-ease);
     }
-    .ticket-call:hover { background: var(--orange-press); }
-    .ticket-chip {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 8px 13px; border-radius: 100px;
-      background: var(--cream); color: var(--ink);
-      font-size: 0.8rem; font-weight: 600;
-      border: 1px solid var(--border-soft);
-    }
-    .ticket-chip.urgent { background: #FEF3C7; border-color: #FDE68A; color: #92400E; }
-    .ticket-desc { flex-basis: 100%; margin: 0; }
+    .ws-call:hover { background: var(--orange-press); }
+    .ticket-desc { margin: 0; }
     .ticket-desc summary {
       cursor: pointer; list-style: none;
-      font-size: 0.82rem; font-weight: 600; color: var(--orange-cta);
-      padding-top: 2px;
+      font-size: 0.78rem; font-weight: 600; color: var(--orange-cta);
+      padding-top: 3px;
       display: inline-flex; align-items: center; gap: 5px;
     }
     .ticket-desc summary::-webkit-details-marker { display: none; }
     .ticket-desc summary .caret { transition: transform 0.15s var(--uf-ease); }
     .ticket-desc[open] summary .caret { transform: rotate(180deg); }
-    .ticket-desc p { margin: 8px 0 2px; font-size: 0.9rem; color: var(--ink); line-height: 1.55; }
-    @media (max-width: 640px) { .ws-ticket { padding: 0 14px; } }
+    .ticket-desc p { margin: 6px 0 2px; font-size: 0.88rem; color: var(--ink); line-height: 1.55; white-space: normal; }
+    @media (max-width: 640px) {
+      .ws-call .ws-call-num { display: none; }
+    }
 
     /* ── PLAN SECTION HEAD BUTTONS ── */
     .plan-head-btn {
@@ -189,16 +185,6 @@
     }
     .ws-tab:hover { color: var(--ink); }
     .ws-tab.active { color: var(--orange); border-bottom-color: var(--orange); }
-    .ws-tab-count {
-      display: inline-block;
-      margin-left: 4px;
-      background: var(--orange-light);
-      color: var(--orange);
-      font-size: 0.7rem;
-      padding: 1px 7px;
-      border-radius: 100px;
-      font-weight: 700;
-    }
 
     /* ── MAIN AREA ── */
     .ws-main {
@@ -391,17 +377,6 @@
     }
     .appt-card-open:hover { border-color: var(--orange); color: var(--orange); background: #fff; }
 
-    /* ── Sent-message delivery ticks ── */
-    .msg-tick {
-      display: inline-block;
-      margin-left: 4px;
-      letter-spacing: -2px;
-      color: var(--muted);
-      font-weight: 700;
-    }
-    .msg-tick.delivered { color: #B0AAA0; }
-    .msg-tick.read      { color: var(--orange); }
-
     /* ── New-message pill ── */
     .new-msg-pill {
       position: absolute;
@@ -427,9 +402,6 @@
 
     /* Chat shell needs to be relatively positioned for the floating pill */
     .chat-shell { position: relative; }
-
-    /* Typing indicator sits inside the chat-list flow */
-    .uf-typing { margin-top: 4px; }
 
     /* ── Skeleton bubbles ── */
     .skel-bubble {
@@ -710,24 +682,17 @@
     .cal-day-past { opacity: 0.55; }
     .cal-day-selected { background: var(--orange-light) !important; box-shadow: inset 0 0 0 2px var(--orange); }
 
-    .cal-day-events {
-      display: flex; flex-direction: column;
-      gap: 2px;
-      margin-top: 2px;
+    .cal-day-dots {
+      display: flex; gap: 3px;
+      margin-top: auto;
+      padding-bottom: 2px;
     }
-    .cal-event {
-      font-size: 0.7rem;
-      padding: 2px 6px;
-      border-radius: 4px;
-      background: var(--orange-light);
-      color: var(--orange-cta);
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .cal-busy-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--orange);
+      flex-shrink: 0;
     }
-    .cal-event.confirmed { background: var(--green-light); color: var(--green-deep); }
-    .cal-event.proposed-by-me { background: #FEF3C7; color: #92400E; }
+    .cal-busy-dot.confirmed { background: var(--green); }
 
     /* Day-detail drawer below the calendar */
     .cal-day-detail {
@@ -781,47 +746,7 @@
     .cal-appt-notes { font-size: 0.85rem; color: var(--ink); margin-top: 6px; }
     .cal-appt-actions { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
 
-    .cal-new-meeting {
-      padding: 14px;
-      background: #fff;
-      border: 1px dashed var(--border);
-      border-radius: 10px;
-      margin-top: 8px;
-    }
-    .cal-new-meeting-head {
-      font-weight: 600;
-      font-size: 0.92rem;
-      margin-bottom: 10px;
-    }
-    .cal-new-meeting-row {
-      display: flex; gap: 8px; align-items: center;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
-    }
-    .cal-new-meeting-row input[type="time"] {
-      padding: 8px 10px;
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      font-family: inherit; font-size: 0.9rem;
-      background: #fff;
-      min-width: 130px;
-    }
-    .cal-new-meeting textarea {
-      width: 100%;
-      padding: 9px 11px;
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      font-family: inherit; font-size: 0.9rem;
-      background: #fff;
-      min-height: 52px;
-      resize: vertical;
-      margin-bottom: 8px;
-    }
-    .cal-new-meeting-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-    }
+    .cal-new-meeting { margin-top: 8px; }
 
     /* ── MODALS ── */
     .ws-modal-backdrop {
@@ -894,35 +819,6 @@
       font-size: 1.05rem; font-weight: 600;
       margin: 0; color: var(--ink);
     }
-    .plan-cal-hint { font-size: 0.8rem; color: var(--muted-strong); }
-
-    /* Collapsible calendar */
-    .plan-cal-details summary {
-      list-style: none;
-      cursor: pointer;
-      user-select: none;
-      /* The summary is a tap target: full-width, comfortably tall. */
-      min-height: 56px;
-      padding: 16px 22px;
-      margin-bottom: 0;
-    }
-    .plan-cal-details summary:focus-visible { outline: 2px solid var(--orange-cta); outline-offset: -2px; }
-    .plan-cal-details summary::-webkit-details-marker { display: none; }
-    .plan-cal-details summary::after {
-      content: '';
-      width: 10px; height: 10px;
-      border-right: 2px solid var(--muted-strong);
-      border-bottom: 2px solid var(--muted-strong);
-      transform: rotate(45deg);
-      transition: transform 0.2s ease;
-      margin-left: auto;
-      flex-shrink: 0;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .plan-cal-details summary::after { transition: none; }
-    }
-    .plan-cal-details[open] summary::after { transform: rotate(-135deg); margin-bottom: -4px; }
-
     /* Upcoming-visit cards */
     .plan-visit {
       display: flex; gap: 14px; align-items: flex-start;
@@ -1016,8 +912,8 @@
       transition: opacity 0.25s var(--uf-ease), transform 0.25s var(--uf-ease);
     }
     .ws-toast.show { transform: translateY(0); opacity: 1; }
-    .ws-toast.success { border-left: 3px solid #2ECC71; }
-    .ws-toast.error { border-left: 3px solid #E74C3C; }
+    .ws-toast.success { box-shadow: inset 0 0 0 1px rgba(46, 204, 113, 0.7), 0 8px 28px rgba(20,18,16,0.18); }
+    .ws-toast.error { box-shadow: inset 0 0 0 1px rgba(231, 76, 60, 0.7), 0 8px 28px rgba(20,18,16,0.18); }
 
     @media (max-width: 640px) {
       .ws-main { padding: 14px; }
@@ -1035,17 +931,19 @@
   <div class="ws-title-wrap">
     <div class="ws-title" id="ws-title">Loading project…</div>
     <div class="ws-sub" id="ws-sub">&nbsp;</div>
+    <div class="ws-meta" id="ws-meta" hidden></div>
+    <details class="ticket-desc" id="ws-desc" hidden>
+      <summary><span id="ws-desc-label">Job description</span> <svg class="caret" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <p id="ws-desc-text"></p>
+    </details>
   </div>
+  <a class="ws-call" id="ws-call" hidden></a>
   <div class="ws-stage-wrap" id="ws-stage-wrap">
     <button type="button" class="ws-stage-btn" id="ws-stage-btn" style="display: none;" onclick="toggleStageMenu(event)" aria-haspopup="true" aria-expanded="false"></button>
     <div class="ws-stage-menu" id="ws-stage-menu" hidden></div>
     <span class="ws-pill" id="ws-pill" style="display: none;"></span>
   </div>
 </header>
-
-<div class="ws-ticket" id="ws-ticket" hidden>
-  <div class="ws-ticket-card" id="ws-ticket-card"></div>
-</div>
 
 <nav class="ws-tabs">
   <button class="ws-tab active" data-tab="messages" onclick="switchTab('messages')">Messages</button>
@@ -1059,9 +957,6 @@
     <div class="ws-card chat-shell">
       <div class="chat-list" id="chat-list">
         <div class="empty">Loading messages…</div>
-      </div>
-      <div id="typing-indicator" class="uf-typing" style="display:none; margin: 0 18px 4px 18px;">
-        <span></span><span></span><span></span>
       </div>
       <button type="button" class="new-msg-pill" id="new-msg-pill" onclick="scrollChatToBottom(true); hideNewMsgPill();">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
@@ -1100,32 +995,14 @@
     </div>
   </section>
 
-  <!-- ── PLAN (Upcoming visits + Project plan + Calendar overview) ── -->
+  <!-- ── PLAN (calendar first, agenda under it, project plan separate) ── -->
   <section class="ws-panel" id="panel-plan">
-    <!-- Upcoming visits -->
+    <!-- Schedule: the calendar is the anchor of this tab -->
     <div class="ws-card plan-section">
       <div class="plan-section-head">
-        <h4 class="plan-section-title">Upcoming visits</h4>
+        <h4 class="plan-section-title">Schedule</h4>
         <button type="button" class="plan-head-btn" id="plan-propose-btn" onclick="openScheduleVisit()">Propose a visit</button>
       </div>
-      <div id="plan-visits"><div class="empty">Loading…</div></div>
-    </div>
-
-    <!-- Project plan / milestones -->
-    <div class="ws-card plan-section">
-      <div class="plan-section-head">
-        <h4 class="plan-section-title">Project plan</h4>
-        <button type="button" class="plan-head-btn" id="plan-add-step-btn" style="display: none;" onclick="openAddMilestone()">Add a step</button>
-      </div>
-      <div id="tl-list"><div class="empty">Loading…</div></div>
-    </div>
-
-    <!-- Calendar overview (collapsible) -->
-    <details class="ws-card plan-section plan-cal-details" id="plan-cal-details">
-      <summary class="plan-section-head">
-        <h4 class="plan-section-title">Calendar overview</h4>
-        <span class="plan-cal-hint">Choose a day to see planned visits</span>
-      </summary>
       <div class="cal-toolbar">
         <button class="cal-nav-btn" onclick="changeMonth(-1)" aria-label="Previous month">‹</button>
         <div class="cal-month-label" id="cal-month-label">—</div>
@@ -1137,7 +1014,24 @@
       </div>
       <div class="cal-grid" id="cal-grid"></div>
       <div class="cal-day-detail" id="cal-day-detail" hidden></div>
-    </details>
+    </div>
+
+    <!-- Agenda list for people who prefer a list view -->
+    <div class="ws-card plan-section">
+      <div class="plan-section-head">
+        <h4 class="plan-section-title">Upcoming visits</h4>
+      </div>
+      <div id="plan-visits"><div class="empty">Loading…</div></div>
+    </div>
+
+    <!-- Project plan / milestones: job breakdown, not scheduling -->
+    <div class="ws-card plan-section">
+      <div class="plan-section-head">
+        <h4 class="plan-section-title">Project plan</h4>
+        <button type="button" class="plan-head-btn" id="plan-add-step-btn" style="display: none;" onclick="openAddMilestone()">Add a step</button>
+      </div>
+      <div id="tl-list"><div class="empty">Loading…</div></div>
+    </div>
   </section>
 </main>
 
@@ -1199,6 +1093,24 @@
     <div class="ws-modal-actions">
       <button class="btn-ghost" onclick="closeScheduleVisit()">Cancel</button>
       <button class="btn-primary" id="sv-submit-btn" onclick="submitScheduleVisit()">Propose visit</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit milestone note modal -->
+<div class="ws-modal-backdrop" id="edit-note-modal" onclick="if(event.target===this)closeEditNote()">
+  <div class="ws-modal">
+    <h3>Note for the homeowner</h3>
+    <p class="ws-modal-sub">Prep instructions they'll see on this step. Leave blank to clear.</p>
+    <div class="ws-modal-form">
+      <label class="ws-field">
+        <span class="ws-field-label">Note</span>
+        <textarea id="en-note" maxlength="500" placeholder="E.g. clear the hallway before we arrive"></textarea>
+      </label>
+    </div>
+    <div class="ws-modal-actions">
+      <button class="btn-ghost" onclick="closeEditNote()">Cancel</button>
+      <button class="btn-primary" onclick="submitEditNote()">Save note</button>
     </div>
   </div>
 </div>
@@ -1404,34 +1316,44 @@
     return raw || '';
   }
 
-  /* The job ticket: everything you'd want on a paper work order. */
+  /* Job facts render inside the header: call action on the right,
+     quiet meta line + description toggle under the subtitle. */
   function renderTicket() {
-    const wrap = document.getElementById('ws-ticket');
-    const card = document.getElementById('ws-ticket-card');
     const lead = project.lead || {};
-    const parts = [];
+
+    const call = document.getElementById('ws-call');
     if (project.role === 'contractor' && lead.phone) {
-      parts.push(`<a class="ticket-call" href="tel:${escHtml(String(lead.phone).replace(/[^\d+]/g, ''))}">` +
+      call.href = 'tel:' + String(lead.phone).replace(/[^\d+]/g, '');
+      call.innerHTML =
         `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>` +
-        `Call ${escHtml((lead.name || 'customer').split(' ')[0])} · ${escHtml(formatPhone(lead.phone))}</a>`);
+        `Call ${escHtml((lead.name || 'customer').split(' ')[0])}<span class="ws-call-num"> · ${escHtml(formatPhone(lead.phone))}</span>`;
+      call.hidden = false;
+    } else {
+      call.hidden = true;
     }
+
+    const meta = document.getElementById('ws-meta');
+    const bits = [];
     const trade = project.trade || lead.service;
-    if (trade) parts.push(`<span class="ticket-chip">${escHtml(trade)}</span>`);
-    if (lead.zip_code) parts.push(`<span class="ticket-chip">ZIP ${escHtml(lead.zip_code)}</span>`);
+    if (trade) bits.push(escHtml(trade));
+    if (lead.zip_code) bits.push('ZIP ' + escHtml(lead.zip_code));
     if (lead.urgency) {
       const urgent = /emergency|asap|today/i.test(lead.urgency);
-      parts.push(`<span class="ticket-chip${urgent ? ' urgent' : ''}">${escHtml(lead.urgency)}</span>`);
+      bits.push(urgent ? `<span class="urgent">${escHtml(lead.urgency)}</span>` : escHtml(lead.urgency));
     }
+    meta.innerHTML = bits.join(' · ');
+    meta.hidden = !bits.length;
+
     const desc = lead.description || project.description;
+    const descEl = document.getElementById('ws-desc');
     if (desc) {
-      const who = project.role === 'contractor' ? 'What they asked for' : 'Your request';
-      parts.push(`<details class="ticket-desc"><summary>${who} ` +
-        `<svg class="caret" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="6 9 12 15 18 9"/></svg></summary>` +
-        `<p>${escHtml(desc)}</p></details>`);
+      document.getElementById('ws-desc-label').textContent =
+        project.role === 'contractor' ? 'What they asked for' : 'Your request';
+      document.getElementById('ws-desc-text').textContent = desc;
+      descEl.hidden = false;
+    } else {
+      descEl.hidden = true;
     }
-    if (!parts.length) { wrap.hidden = true; return; }
-    card.innerHTML = parts.join('');
-    wrap.hidden = false;
   }
 
   function revealRoleSpecificControls() {
@@ -1443,14 +1365,6 @@
     // Only contractors shape the plan; both parties can propose visits.
     if (project.role === 'contractor') {
       document.getElementById('plan-add-step-btn').style.display = 'inline-block';
-    }
-    // Calendar open/closed is handled in loadPlan(); remember when the user
-    // toggles it themselves so we stop overriding their choice.
-    const calDetails = document.getElementById('plan-cal-details');
-    if (calDetails) {
-      calDetails.querySelector('summary')?.addEventListener('click', () => {
-        calDetails.dataset.userToggled = '1';
-      });
     }
   }
 
@@ -1486,13 +1400,19 @@
 
   /* ══ TABS ══ */
   function switchTab(tab) {
-    activeTab = tab;
+    let targetTab = tab;
+    let panel = document.getElementById('panel-' + targetTab);
+    if (!panel && targetTab === 'scheduling') {
+      targetTab = 'plan';
+      panel = document.getElementById('panel-' + targetTab);
+    }
+    if (!panel) return;
+
+    activeTab = targetTab;
     document.querySelectorAll('.ws-tab').forEach(b => {
-      b.classList.toggle('active', b.dataset.tab === tab);
+      b.classList.toggle('active', b.dataset.tab === targetTab);
     });
     document.querySelectorAll('.ws-panel').forEach(p => p.classList.remove('active'));
-    const panel = document.getElementById('panel-' + tab);
-    if (!panel) return;
     panel.classList.add('active');
     // Re-trigger fade animation
     panel.style.animation = 'none';
@@ -1500,12 +1420,12 @@
     panel.offsetHeight;
     panel.style.animation = '';
 
-    if (tab === 'messages') {
+    if (targetTab === 'messages') {
       if (!_msgsLoadedOnce) showChatSkeleton();
       loadMessages();
-    } else if (tab === 'documents') {
+    } else if (targetTab === 'documents') {
       loadDocs();
-    } else if (tab === 'plan') {
+    } else if (targetTab === 'plan') {
       loadPlan();
     }
   }
@@ -1537,7 +1457,7 @@
     return false;
   }
 
-  // Chat state for diff-aware UX (smooth scroll, typing, new-msg pill)
+  // Chat state for diff-aware UX (smooth scroll, new-msg pill)
   let _msgsLoadedOnce = false;
   let _lastMsgCount = 0;
   let _lastMsgId = null;
@@ -1553,15 +1473,6 @@
     if (!list) return;
     if (smooth) list.scrollTo({ top: list.scrollHeight, behavior: 'smooth' });
     else        list.scrollTop = list.scrollHeight;
-  }
-
-  function showTypingIndicator(durationMs) {
-    const el = document.getElementById('typing-indicator');
-    if (!el) return;
-    el.style.display = 'inline-flex';
-    scrollChatToBottom(true);
-    clearTimeout(showTypingIndicator._t);
-    showTypingIndicator._t = setTimeout(() => { el.style.display = 'none'; }, durationMs || 600);
   }
 
   function showNewMsgPill() {
@@ -1629,7 +1540,7 @@
         <div class="appt-card-title">${escHtml(appt.title)}</div>
         <div class="appt-card-when">${escHtml(appt.when)}</div>
       </div>
-      <button type="button" class="appt-card-open" onclick="switchTab('scheduling')">Open</button>
+      <button type="button" class="appt-card-open" onclick="switchTab('plan')">Open</button>
     </div>`;
   }
 
@@ -1640,19 +1551,15 @@
       if (!res || !res.ok) return;
       const msgs = await res.json();
 
-      // Detect new incoming message arriving via polling — show typing indicator briefly
       const latest = msgs.length ? msgs[msgs.length - 1] : null;
       const latestId = latest && latest.id ? String(latest.id) : null;
       const isNewArrival = _msgsLoadedOnce && latestId && latestId !== _lastMsgId && msgs.length > _lastMsgCount;
       const fromOther    = latest && String(latest.sender_id) !== String(userId) && !latest.is_system;
       if (isNewArrival && fromOther) {
         const wasAtBottom = isNearChatBottom();
-        showTypingIndicator(500);
-        setTimeout(() => {
-          renderMessages(msgs);
-          if (wasAtBottom) scrollChatToBottom(true);
-          else             showNewMsgPill();
-        }, 500);
+        renderMessages(msgs);
+        if (wasAtBottom) scrollChatToBottom(true);
+        else             showNewMsgPill();
         _lastMsgCount = msgs.length;
         _lastMsgId    = latestId;
         _msgsLoadedOnce = true;
@@ -1704,8 +1611,7 @@
         content += `<div class="chat-text" ${m.attachment_url ? 'style="margin-top:6px;"' : ''}>${escHtml(m.body)}</div>`;
       }
       const who = isMine ? 'You' : (project.role === 'contractor' ? (project.homeowner_name || 'Customer') : (project.contractor_name || 'Contractor'));
-      const tick = isMine ? '<span class="msg-tick delivered">✓✓</span>' : '';
-      return `<div class="chat-bubble ${side}">${content}<div class="chat-meta">${escHtml(who)} · ${escHtml(time)}${tick}</div></div>`;
+      return `<div class="chat-bubble ${side}">${content}<div class="chat-meta">${escHtml(who)} · ${escHtml(time)}</div></div>`;
     }).join('');
     if (wasAtBottom) scrollChatToBottom(false);
   }
@@ -1856,7 +1762,7 @@
     wrap.dataset.optimistic = '1';
     wrap.innerHTML = `
       <div class="chat-text">${escHtml(body)}</div>
-      <div class="chat-meta">You · sending…<span class="msg-tick">✓</span></div>`;
+      <div class="chat-meta">You · sending…</div>`;
     list.appendChild(wrap);
     scrollChatToBottom(true);
     return wrap;
@@ -1893,14 +1799,7 @@
         }
         return;
       }
-      // Upgrade tick to double / delivered before refresh
-      if (optimisticEl) {
-        const tick = optimisticEl.querySelector('.msg-tick');
-        if (tick) { tick.textContent = '✓✓'; tick.classList.add('delivered'); }
-      }
       document.getElementById('chat-notice').hidden = true;
-      // Brief typing indicator simulates server roundtrip → final state
-      showTypingIndicator(250);
       await loadMessages();
     } catch {
       if (optimisticEl) optimisticEl.remove();
@@ -2023,12 +1922,6 @@
       loadAppointments().then(renderUpcomingVisits).catch(() => {}),
       loadTimeline().catch(() => {}),
     ]);
-    // Open the calendar only when there is something on it (and room for it).
-    const calDetails = document.getElementById('plan-cal-details');
-    if (calDetails && !calDetails.dataset.userToggled && calAppts && calAppts.length
-        && window.matchMedia('(min-width: 700px)').matches) {
-      calDetails.open = true;
-    }
   }
 
   function renderUpcomingVisits() {
@@ -2323,11 +2216,23 @@
     loadTimeline();
   }
 
+  let _editNoteMilestoneId = null;
   function editMilestoneNote(id) {
     const m = timelineItems.find(x => x.id === id);
-    const next = prompt('Prep note for the homeowner (leave blank to clear):', m ? (m.homeowner_note || '') : '');
-    if (next === null) return;
-    patchMilestone(id, { homeowner_note: next });
+    _editNoteMilestoneId = id;
+    document.getElementById('en-note').value = m ? (m.homeowner_note || '') : '';
+    document.getElementById('edit-note-modal').classList.add('is-open');
+    setTimeout(() => document.getElementById('en-note').focus(), 50);
+  }
+  function closeEditNote() {
+    _editNoteMilestoneId = null;
+    document.getElementById('edit-note-modal').classList.remove('is-open');
+  }
+  function submitEditNote() {
+    if (!_editNoteMilestoneId) return;
+    const note = document.getElementById('en-note').value.trim() || null;
+    patchMilestone(_editNoteMilestoneId, { homeowner_note: note });
+    closeEditNote();
   }
 
   async function deleteMilestone(id) {
@@ -2451,28 +2356,17 @@
       cell.appendChild(numEl);
 
       if (events.length) {
-        const evWrap = document.createElement('div');
-        evWrap.className = 'cal-day-events';
+        // Apple-style: dots mark busy days; the tap-open day panel has the detail.
+        const dotWrap = document.createElement('div');
+        dotWrap.className = 'cal-day-dots';
         events.slice(0, 3).forEach(a => {
-          const ev = document.createElement('span');
-          let evCls = 'cal-event';
-          if (a.status === 'confirmed') evCls += ' confirmed';
-          else if (String(a.proposed_by) === String(userId)) evCls += ' proposed-by-me';
-          ev.className = evCls;
-          const t = parseDate(a.scheduled_at);
-          const timeStr = t ? t.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '';
-          ev.textContent = (a.status === 'confirmed' ? '✓ ' : '') + timeStr;
-          evWrap.appendChild(ev);
+          const dot = document.createElement('span');
+          dot.className = 'cal-busy-dot' + (a.status === 'confirmed' ? ' confirmed' : '');
+          dotWrap.appendChild(dot);
         });
-        if (events.length > 3) {
-          const more = document.createElement('span');
-          more.className = 'cal-event';
-          more.style.background = 'transparent';
-          more.style.color = 'var(--muted)';
-          more.textContent = '+' + (events.length - 3) + ' more';
-          evWrap.appendChild(more);
-        }
-        cell.appendChild(evWrap);
+        cell.appendChild(dotWrap);
+        const n = events.length;
+        cell.setAttribute('aria-label', `${cellDate.toDateString()}, ${n} ${n === 1 ? 'visit' : 'visits'}`);
       }
       grid.appendChild(cell);
     }
@@ -2575,29 +2469,6 @@
 
     detail.innerHTML = html;
     detail.hidden = false;
-  }
-
-  async function submitCalProposal(key) {
-    const time = document.getElementById('cal-new-time')?.value;
-    const notes = document.getElementById('cal-new-notes')?.value.trim() || null;
-    if (!time) { showToast('Pick a time.', 'error'); return; }
-    const when = new Date(key + 'T' + time);
-    if (Number.isNaN(when.getTime())) { showToast('Time is invalid.', 'error'); return; }
-    if (when.getTime() < Date.now()) { showToast('Pick a time in the future.', 'error'); return; }
-    const res = await api('/api/appointments', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ lead_id: project.lead_id, scheduled_at: when.toISOString(), duration_minutes: 60, type: 'site_visit', notes })
-    });
-    if (!res) return;
-    if (!res.ok) {
-      const data = await res.json().catch(() => ({}));
-      showToast(data.error || 'Could not schedule.', 'error');
-      return;
-    }
-    showToast('Visit scheduled.', 'success');
-    await loadAppointments();
-    loadMessages();
   }
 
   async function patchAppt(id, status) {

@@ -113,10 +113,20 @@
             transition: border-color 0.2s var(--uf-ease), background-color 0.2s var(--uf-ease), box-shadow 0.2s var(--uf-ease), color 0.2s var(--uf-ease), transform 0.2s var(--uf-ease);
             background: #252320;
             position: relative;
+            color: var(--cream);
+            font: inherit;
+            text-align: left;
+            width: 100%;
         }
 
         .plan-card:hover {
             border-color: #555;
+        }
+
+        .plan-card:focus-visible {
+            outline: none;
+            border-color: var(--orange);
+            box-shadow: 0 0 0 3px rgba(200, 90, 42, 0.28);
         }
 
         .plan-card.active {
@@ -276,8 +286,8 @@
             border: 1px solid #444;
         }
         .toast.show { transform: translateY(0); opacity: 1; }
-        .toast.error { border-left: 4px solid #E74C3C; }
-        .toast.success { border-left: 4px solid #2ECC71; }
+        .toast.error { border-color: rgba(231, 76, 60, 0.7); }
+        .toast.success { border-color: rgba(46, 204, 113, 0.7); }
         .btn:active { transform: scale(0.98); }
     </style>
 </head>
@@ -294,21 +304,21 @@
             <form id="signupForm" onsubmit="event.preventDefault(); handleSignup(event);">
                 <!-- Plan Selection -->
                 <div class="plan-selector">
-                    <div class="plan-card" onclick="selectPlan('Starter')" id="plan-Starter">
+                    <button type="button" class="plan-card" onclick="selectPlan('Starter')" id="plan-Starter" aria-pressed="false">
                         <div class="plan-name">Starter</div>
                         <div class="plan-price">$29<span style="font-size:0.9rem;color:#A09B94;">/mo</span></div>
                         <div class="plan-desc">Up to 20 active jobs. Core scheduling & quote builder.</div>
-                    </div>
-                    <div class="plan-card active" onclick="selectPlan('Pro')" id="plan-Pro">
+                    </button>
+                    <button type="button" class="plan-card active" onclick="selectPlan('Pro')" id="plan-Pro" aria-pressed="true">
                         <div class="plan-name">Pro</div>
                         <div class="plan-price">$69<span style="font-size:0.9rem;color:#A09B94;">/mo</span></div>
                         <div class="plan-desc">Unlimited jobs, invoicing, AI estimates & homeowner leads.</div>
-                    </div>
-                    <div class="plan-card" onclick="selectPlan('Elite')" id="plan-Elite">
+                    </button>
+                    <button type="button" class="plan-card" onclick="selectPlan('Elite')" id="plan-Elite" aria-pressed="false">
                         <div class="plan-name">Business</div>
                         <div class="plan-price">$129<span style="font-size:0.9rem;color:#A09B94;">/mo</span></div>
                         <div class="plan-desc">Up to 5 crews, demand forecasting & API access.</div>
-                    </div>
+                    </button>
                 </div>
                 
                 <input type="hidden" id="selectedPlan" value="Pro">
@@ -351,7 +361,7 @@
                 <div class="form-grid">
                     <div class="input-group">
                         <label>Password</label>
-                        <input type="password" id="password" required placeholder="Min. 6 characters">
+                        <input type="password" id="password" required minlength="8" placeholder="Min. 8 characters">
                     </div>
                     <div class="input-group">
                         <label>Confirm Password</label>
@@ -374,8 +384,11 @@
     <script>
         // Select plan UI
         function selectPlan(plan) {
-            document.querySelectorAll('.plan-card').forEach(el => el.classList.remove('active'));
-            document.getElementById('plan-' + plan).classList.add('active');
+            document.querySelectorAll('.plan-card').forEach(el => {
+                const isActive = el.id === 'plan-' + plan;
+                el.classList.toggle('active', isActive);
+                el.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+            });
             document.getElementById('selectedPlan').value = plan;
         }
 
@@ -415,8 +428,8 @@
             const expVal   = document.getElementById('experience').value.trim();
             const experience_years = expVal ? parseInt(expVal, 10) : null;
 
-            if (password.length < 6) {
-                return showToast('Password must be at least 6 characters.');
+            if (password.length < 8) {
+                return showToast('Password must be at least 8 characters.');
             }
             if (password !== confirm) {
                 return showToast('Passwords do not match.');

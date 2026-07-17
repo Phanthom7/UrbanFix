@@ -168,7 +168,7 @@ app.post('/api/auth/register/homeowner', authLimiter, async (req, res) => {
     const {
         name, email, password, phone,
         service, job_title, description,
-        urgency, property_type, home_size, budget_range, zip_code, photo_url
+        urgency, property_type, home_size, budget_range, zip_code, photo_url, availability
     } = req.body;
 
     if (!name || !email || !password || !service) {
@@ -205,6 +205,7 @@ app.post('/api/auth/register/homeowner', authLimiter, async (req, res) => {
             budget_range: budget_range || null,
             zip_code: zip_code || null,
             photo_url: photo_url || null,
+            availability: availability || null,
             status: 'New',
             assigned_contractor_id: null,
             createdAt: admin.firestore.FieldValue.serverTimestamp()
@@ -232,6 +233,9 @@ app.post('/api/auth/register/contractor', authLimiter, async (req, res) => {
 
     if (!name || !email || !password || !phone || !trade) {
         return res.status(400).json({ error: 'Name, email, password, phone, and trade are required.' });
+    }
+    if (password.length < 8) {
+        return res.status(400).json({ error: 'Password must be at least 8 characters.' });
     }
 
     const normalizedEmail = email.toLowerCase().trim();

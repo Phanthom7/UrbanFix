@@ -241,7 +241,6 @@
                 <li>Business name and license information</li>
                 <li>Insurance documentation</li>
                 <li>Service areas and trade specialties</li>
-                <li>Payment and banking information (collected and processed by Stripe; see Section 5)</li>
             </ul>
 
             <h3>Information Collected Automatically</h3>
@@ -260,7 +259,6 @@
             <ul>
                 <li><strong>Operate the platform:</strong> Match homeowners with qualified local contractors based on trade, location, and availability</li>
                 <li><strong>Facilitate communication:</strong> Enable messaging between homeowners and contractors through our in-app messaging system</li>
-                <li><strong>Process payments:</strong> Manage quotes, payment holds, and disbursements through Stripe</li>
                 <li><strong>Verify identity and trust:</strong> Confirm contractor credentials and maintain platform integrity</li>
                 <li><strong>Send transactional messages:</strong> Confirmations, quote notifications, appointment reminders, and status updates</li>
                 <li><strong>Improve the platform:</strong> Analyze usage data to fix bugs, improve features, and understand user behavior</li>
@@ -280,7 +278,6 @@
             <h3>Service Providers</h3>
             <p>We share data with trusted third-party service providers who help us operate the platform, including:</p>
             <ul>
-                <li><strong>Stripe:</strong> Payment processing and contractor payout management</li>
                 <li><strong>Google Analytics:</strong> Aggregated usage analytics</li>
                 <li><strong>Microsoft Clarity:</strong> Session recording and heatmap analytics</li>
                 <li><strong>Vercel:</strong> Website hosting and infrastructure</li>
@@ -297,9 +294,8 @@
 
         <div class="section" id="payments">
             <h2>5. Payment Processing</h2>
-            <p>All payments on UrbanFix are processed by <strong>Stripe, Inc.</strong>, a third-party payment processor. When you enter payment information, it is transmitted directly to Stripe using industry-standard encryption. UrbanFix does not store credit card numbers, bank account numbers, or other sensitive payment credentials on our servers.</p>
-            <p>Stripe's handling of your payment data is governed by their own privacy policy, available at <a href="https://stripe.com/privacy" target="_blank" rel="noopener">stripe.com/privacy</a>.</p>
-            <p>Payment for jobs is held by Stripe in escrow until the homeowner confirms the job is complete. At that point, funds are released to the contractor, less UrbanFix's service fee.</p>
+            <p><strong>UrbanFix does not process payments between homeowners and contractors</strong> and does not collect or store credit card numbers, bank account numbers, or other payment credentials on our servers. Payment for jobs is arranged directly between the homeowner and the contractor.</p>
+            <p>If we introduce on-platform payments in the future, this policy will be updated first, and payment data will be handled by a dedicated third-party payment processor rather than stored by UrbanFix.</p>
         </div>
 
         <div class="section" id="cookies">

@@ -1137,6 +1137,73 @@
             background: #991B1B;
         }
 
+        .share-link-card {
+            width: min(420px, calc(100vw - 40px));
+            background: var(--surface);
+            color: var(--ink);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: 0 18px 50px rgba(20, 18, 16, 0.22);
+            padding: 14px;
+            display: grid;
+            gap: 10px;
+            opacity: 0;
+            transform: translateY(6px);
+            transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+        }
+
+        .share-link-card.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .share-link-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .share-link-title {
+            font-weight: 700;
+            font-size: 0.92rem;
+        }
+
+        .share-link-sub {
+            color: var(--muted);
+            font-size: 0.8rem;
+            line-height: 1.4;
+            margin-top: 2px;
+        }
+
+        .share-link-close {
+            border: none;
+            background: transparent;
+            color: var(--muted);
+            cursor: pointer;
+            font: inherit;
+            font-size: 1.2rem;
+            line-height: 1;
+            padding: 2px 4px;
+        }
+
+        .share-link-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .share-link-input {
+            flex: 1;
+            min-width: 0;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
+            font: inherit;
+            font-size: 0.82rem;
+            color: var(--ink);
+            background: #FAFAF7;
+        }
+
         /* Scrollbar */
         ::-webkit-scrollbar {
             width: 6px;
@@ -1195,17 +1262,8 @@
         .lead-card[data-urgency="Today"],
         .lead-card[data-urgency="ASAP"],
         .lead-card[data-urgency="Emergency (today)"] {
-            border-left: 3px solid #E74C3C;
-        }
-        .lead-card[data-urgency="Today"]::before,
-        .lead-card[data-urgency="ASAP"]::before,
-        .lead-card[data-urgency="Emergency (today)"]::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; bottom: 0; width: 3px;
-            background: #E74C3C;
-            animation: uf-ring 2s ease-out infinite;
-            border-radius: 3px;
+            border-color: rgba(231, 76, 60, 0.55);
+            background: #FFF8F6;
         }
 
         /* Kanban — drag polish */
@@ -1725,8 +1783,11 @@
                     <div class="card-header">
                         <span class="card-title">Jobs Completed This Week</span>
                     </div>
-                    <div style="height: 220px; padding: 12px 16px;">
+                    <div id="overview-chart-wrap" style="height: 220px; padding: 12px 16px;">
                         <canvas id="overviewChart"></canvas>
+                    </div>
+                    <div id="overview-chart-empty" style="display: none; padding: 28px 20px 32px; text-align: center; color: var(--muted); font-size: 0.9rem;">
+                        Nothing completed yet this week. Jobs you move to <strong>Completed</strong> on the board show up here.
                     </div>
                 </div>
 
@@ -1829,7 +1890,6 @@
                 <div class="card">
                     <div class="card-header">
                         <span class="card-title">All Clients</span>
-                        <button class="btn btn-ghost btn-sm">+ Add Client</button>
                     </div>
                     <div class="table-wrap">
                         <table>
@@ -1838,13 +1898,12 @@
                                     <th>Name</th>
                                     <th>Contact</th>
                                     <th>Address</th>
-                                    <th>Total Jobs</th>
                                     <th>Status</th>
                                 </tr>
                             </thead>
                             <tbody id="clients-tbody">
                                 <tr>
-                                    <td colspan="5">
+                                    <td colspan="4">
                                         <div class="placeholder">
                                             <div class="placeholder-title">Loading clients…</div>
                                         </div>
@@ -1963,6 +2022,56 @@
             root.appendChild(el);
             requestAnimationFrame(() => { requestAnimationFrame(() => el.classList.add('show')); });
             setTimeout(dismiss, lifetime);
+        }
+
+        function copyText(value) {
+            if (navigator.clipboard && window.isSecureContext) {
+                return navigator.clipboard.writeText(value);
+            }
+            const ta = document.createElement('textarea');
+            ta.value = value;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            const ok = document.execCommand('copy');
+            ta.remove();
+            return ok ? Promise.resolve() : Promise.reject(new Error('Copy failed'));
+        }
+
+        function showHomeownerLink(url) {
+            const root = document.getElementById('toast-root');
+            const el = document.createElement('div');
+            el.className = 'share-link-card';
+            el.innerHTML = `
+                <div class="share-link-head">
+                    <div>
+                        <div class="share-link-title">Homeowner project link</div>
+                        <div class="share-link-sub">Email is still being sent. Copy this if the homeowner needs the link now.</div>
+                    </div>
+                    <button type="button" class="share-link-close" aria-label="Dismiss">&times;</button>
+                </div>
+                <div class="share-link-row">
+                    <input class="share-link-input" readonly aria-label="Homeowner project link" value="${escHtml(url)}">
+                    <button type="button" class="btn btn-primary btn-sm">Copy</button>
+                </div>
+            `;
+            const input = el.querySelector('.share-link-input');
+            el.querySelector('.share-link-close').addEventListener('click', () => el.remove());
+            input.addEventListener('focus', () => input.select());
+            el.querySelector('.btn').addEventListener('click', async () => {
+                try {
+                    await copyText(url);
+                    toast('Link copied.', 'success');
+                } catch {
+                    input.focus();
+                    input.select();
+                    toast('Select the link and copy it.', 'error');
+                }
+            });
+            root.appendChild(el);
+            requestAnimationFrame(() => { requestAnimationFrame(() => el.classList.add('show')); });
         }
 
         /* ══ UTILS ══ */
@@ -2460,7 +2569,14 @@
                 ? 'finished job waiting on an invoice'
                 : 'finished jobs waiting on an invoice';
 
-            if (window.Chart) {
+            const hasCompletions = dailyCompleted.some(n => n > 0);
+            const chartWrap = document.getElementById('overview-chart-wrap');
+            const chartEmpty = document.getElementById('overview-chart-empty');
+            if (chartWrap && chartEmpty) {
+                chartWrap.style.display = hasCompletions ? '' : 'none';
+                chartEmpty.style.display = hasCompletions ? 'none' : '';
+            }
+            if (window.Chart && hasCompletions) {
                 renderOverviewChart(dailyCompleted);
             }
 
@@ -2473,13 +2589,14 @@
             
             if (window.currentLeads) {
                 window.currentLeads.forEach(lead => {
+                    const t = (parseDate(lead.createdAt) || new Date()).getTime();
                     activities.push({
-                        timeVal: (parseDate(lead.createdAt) || new Date()).getTime(),
+                        timeVal: t,
                         html: `
                             <div class="activity-item">
                                 <div class="activity-dot dot-orange"></div>
                                 <div class="activity-text"><strong>New lead:</strong> ${escHtml(lead.job_title || lead.service)} · ZIP ${escHtml(lead.zip_code || 'N/A')}</div>
-                                <div class="activity-time" style="color: var(--orange); font-weight: 500;">Just now</div>
+                                <div class="activity-time" style="color: var(--orange); font-weight: 500;">${escHtml(notifTimeLabel(t))}</div>
                             </div>
                         `
                     });
@@ -2494,13 +2611,14 @@
                     if (job.stage === 'Completed') { dot = 'dot-green'; text = `<strong>${escHtml(job.title)}</strong> marked completed.`; }
                     if (job.stage === 'Invoiced') { dot = 'dot-green'; text = `<strong>Invoice sent</strong> for ${escHtml(job.title)}.`; }
 
+                    const jt = (parseDate(job.updatedAt || job.createdAt) || new Date(Date.now() - 86400000)).getTime();
                     activities.push({
-                        timeVal: (parseDate(job.createdAt) || new Date(Date.now() - 86400000)).getTime(), 
+                        timeVal: jt,
                         html: `
                             <div class="activity-item">
                                 <div class="activity-dot ${dot}"></div>
                                 <div class="activity-text">${text}</div>
-                                <div class="activity-time">${job.stage === 'New' ? 'Recently added' : 'Updated recently'}</div>
+                                <div class="activity-time">${escHtml(notifTimeLabel(jt))}</div>
                             </div>
                         `
                     });
@@ -2596,7 +2714,7 @@
                 if (!tbody) return;
 
                 if (clients.length === 0) {
-                    tbody.innerHTML = `<tr><td colspan="5"><div class="placeholder"><div class="placeholder-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div class="placeholder-title">No clients yet</div><div class="placeholder-sub">Completed jobs will appear here automatically.</div></div></td></tr>`;
+                    tbody.innerHTML = `<tr><td colspan="4"><div class="placeholder"><div class="placeholder-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div class="placeholder-title">No clients yet</div><div class="placeholder-sub">Completed jobs will appear here automatically.</div></div></td></tr>`;
                     return;
                 }
 
@@ -2608,7 +2726,6 @@
                         <td><span class="td-name">${escHtml(c.name)}</span></td>
                         <td><span>${escHtml(c.phone || '—')}</span><span class="td-sub">${escHtml(c.email || '')}</span></td>
                         <td><span>${escHtml(c.address || '—')}</span></td>
-                        <td class="td-bold">—</td>
                         <td><span class="badge ${statusClass}">${escHtml(c.status)}</span></td>
                     `;
                     tbody.appendChild(tr);
@@ -2617,7 +2734,7 @@
                 toast('Failed to load clients.', 'error');
                 const tbody = document.getElementById('clients-tbody');
                 if (tbody) {
-                    tbody.innerHTML = `<tr><td colspan="5"><div class="placeholder"><div class="placeholder-title">Could not load clients</div></div></td></tr>`;
+                    tbody.innerHTML = `<tr><td colspan="4"><div class="placeholder"><div class="placeholder-title">Could not load clients</div></div></td></tr>`;
                 }
             }
         }
@@ -2668,22 +2785,22 @@
             const delayN = Math.min((indexInBucket || 0) + 1, 5);
             card.classList.add('uf-animate-in', 'uf-animate-in-delay-' + delayN);
             if (lead.urgency) card.dataset.urgency = lead.urgency;
-            const budget = lead.budget_range ? escHtml(lead.budget_range) : 'TBD';
+            const dollarIcon = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>';
+            const pinIcon = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>';
+            const budgetMeta = lead.budget_range ? `<span>${dollarIcon} ${escHtml(lead.budget_range)}</span>` : '';
             const zip = lead.zip_code ? escHtml(lead.zip_code) : 'Unknown';
             const desc = lead.description || 'No description provided.';
             const availability = leadAvailabilitySummary(lead);
             const availabilityRow = availability
                 ? `<div class="lead-availability"><span class="lead-availability-label">Available</span><span>${escHtml(availability)}</span></div>`
                 : '';
-            const pinIcon = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>';
-            const dollarIcon = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>';
             card.innerHTML = `
                 <div class="lead-body">
                     <div class="lead-service">${escHtml(lead.service)}</div>
                     <div class="lead-title">${escHtml(lead.job_title || lead.service)}</div>
                     <div class="lead-meta">
                         <span>${pinIcon} ${zip}</span>
-                        <span>${dollarIcon} ${budget}</span>
+                        ${budgetMeta}
                     </div>
                     <div class="lead-desc">${escHtml(desc)}</div>
                     ${availabilityRow}
@@ -2822,7 +2939,7 @@
                 ['ZIP Code', lead.zip_code],
                 ['Urgency', lead.urgency],
                 ['Availability', leadAvailabilitySummary(lead)],
-                ['Budget', lead.budget_range],
+                ...(lead.budget_range ? [['Budget', lead.budget_range]] : []),
                 ['Property Type', lead.property_type],
                 ['Home Size', lead.home_size],
                 ['Submitted', shortDate(lead.createdAt || lead.created_at)]
@@ -2875,7 +2992,10 @@
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' }
                 });
-                if (!res) return;
+                if (!res) {
+                    btn.disabled = false; btn.textContent = 'Accept Lead';
+                    return;
+                }
                 if (!res.ok) {
                     const data = await res.json().catch(() => ({}));
                     toast(data.error || 'Failed to accept lead.', 'error');
@@ -2912,10 +3032,7 @@
                 if (data.magicLinkUrl) {
                     // Email is stubbed for now — surface the homeowner's link so the
                     // contractor can share it directly if email didn't reach them.
-                    setTimeout(() => {
-                        toast('Homeowner link ready — copy from console if email did not arrive.', '');
-                        console.log('Homeowner project link:', data.magicLinkUrl);
-                    }, 600);
+                    setTimeout(() => showHomeownerLink(data.magicLinkUrl), 600);
                 }
                 loadJobs();
                 loadClients();
@@ -3208,11 +3325,7 @@
         loadLeads();
         loadNotifications();
 
-        // Placeholder chart only if real data hasn't rendered one yet —
-        // never clobber a chart that updateDashboardOverview already drew.
-        setTimeout(() => {
-            if (window.Chart && !Chart.getChart('overviewChart')) renderOverviewChart();
-        }, 500);
+        // Chart rendering (and its empty state) is owned by updateDashboardOverview.
     </script>
 </body>
 

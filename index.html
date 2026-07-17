@@ -136,6 +136,51 @@
         }
         .trust-dot { width: 4px; height: 4px; background: rgba(245,240,232,0.45); border-radius: 50%; }
 
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .hero-action {
+            min-height: 46px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 999px;
+            padding: 12px 18px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background 0.18s var(--uf-ease), color 0.18s var(--uf-ease), border-color 0.18s var(--uf-ease), transform 0.18s var(--uf-ease);
+        }
+
+        .hero-action-primary {
+            background: var(--cream);
+            color: var(--ink);
+            border: 1px solid rgba(245,240,232,0.75);
+        }
+
+        .hero-action-secondary {
+            background: transparent;
+            color: var(--cream);
+            border: 1px solid rgba(245,240,232,0.34);
+        }
+
+        .hero-action:hover {
+            transform: translateY(-1px);
+        }
+
+        .hero-action-primary:hover {
+            background: #FFF8EF;
+        }
+
+        .hero-action-secondary:hover {
+            border-color: rgba(245,240,232,0.7);
+            background: rgba(245,240,232,0.08);
+        }
+
         /* Hero Quote Card — seated in a bezel tray, never floating flat */
         .quote-shell { grid-area: card; align-self: center; }
         .quote-card { padding: 34px 32px; }
@@ -218,20 +263,6 @@
         }
         .trust-item i { color: var(--orange); font-size: 1.15rem; }
 
-        /* ── SERVICES (informational coverage strip — the hero card is the picker) ── */
-        .services { background: var(--white); }
-        .trade-strip {
-            display: flex; flex-wrap: wrap;
-            gap: 14px 32px; margin-top: 40px;
-        }
-        .trade-strip span {
-            display: inline-flex; align-items: center; gap: 10px;
-            font-weight: 600; font-size: 1rem; color: var(--ink);
-        }
-        .trade-strip i { color: var(--orange); font-size: 1.3rem; line-height: 1; }
-        .services-note { margin-top: 28px; font-size: 0.92rem; color: var(--muted); }
-        .services-note a { color: var(--orange); font-weight: 600; }
-
         /* ── HOW IT WORKS (editorial timeline) ── */
         .how { background: var(--cream); }
         .steps {
@@ -312,7 +343,7 @@
             border-radius: 8px; margin-top: 10px; font-size: 0.9rem;
             opacity: 0; transform: translateY(20px);
             transition: opacity 0.35s var(--uf-ease), transform 0.35s var(--uf-ease);
-            border-left: 4px solid var(--orange);
+            box-shadow: inset 0 0 0 1px rgba(200, 90, 42, 0.6), 0 8px 30px rgba(20, 18, 16, 0.15);
         }
         .toast.show { opacity: 1; transform: translateY(0); }
 
@@ -365,9 +396,8 @@
     <nav>
         <a href="/" class="logo">Urban<span class="r">Fix</span></a>
         <div class="nav-links">
-            <a href="#services" class="nav-link">Services</a>
             <a href="#how" class="nav-link">How it Works</a>
-            <a href="login.html" class="nav-link">Sign In</a>
+            <a href="login.html" class="nav-link" id="nav-auth-link">Sign In</a>
             <a href="for-contractors.html" class="nav-btn"><span class="nav-btn-full">Are you a contractor?</span><span class="nav-btn-short">For contractors</span></a>
         </div>
     </nav>
@@ -385,6 +415,10 @@
                     <span>Free quotes</span>
                     <div class="trust-dot"></div>
                     <span>Local pros only</span>
+                </div>
+                <div class="hero-actions">
+                    <a id="hero-primary-cta" class="hero-action hero-action-primary" href="intake-funnel.html">Start a project</a>
+                    <a id="hero-return-cta" class="hero-action hero-action-secondary" href="login.html">Already have a project? Open it</a>
                 </div>
             </div>
 
@@ -412,7 +446,7 @@
             <div class="quote-shell uf-bezel-dark">
             <div class="quote-card uf-bezel-core">
                 <h3>What we do</h3>
-                <p>Pick a service to start your free request — takes about 2 minutes.</p>
+                <p>Emergency fix or long-planned renovation — pick a service to start your free request. Takes about 2 minutes.</p>
                 <div class="trade-picker">
                     <a class="trade-pick" href="intake-funnel.html?trade=Plumbing"><span class="tp-icon"><i class="ti ti-droplet"></i></span><span>Plumbing</span></a>
                     <a class="trade-pick" href="intake-funnel.html?trade=Electrical"><span class="tp-icon"><i class="ti ti-bolt"></i></span><span>Electrical</span></a>
@@ -437,26 +471,6 @@
             <!-- TODO(trust): enable once license verification is real — never before:
             <span class="trust-item"><i class="ti ti-certificate"></i> SC License #XXXXX — verified on every pro</span>
             -->
-        </div>
-    </section>
-
-    <!-- Services -->
-    <section id="services" class="section services" style="scroll-margin-top: 104px;">
-        <div class="container">
-            <div class="section-label">What we cover</div>
-            <h2 class="section-title uf-reveal">Every trade, one platform.</h2>
-            <p class="section-sub">Whether it's an emergency fix or a long-planned renovation, we've got pros ready.</p>
-            <div class="trade-strip uf-reveal">
-                <span><i class="ti ti-droplet"></i>Plumbing</span>
-                <span><i class="ti ti-bolt"></i>Electrical</span>
-                <span><i class="ti ti-wind"></i>HVAC</span>
-                <span><i class="ti ti-hammer"></i>Carpentry</span>
-                <span><i class="ti ti-brush"></i>Painting</span>
-                <span><i class="ti ti-plant"></i>Landscaping</span>
-                <span><i class="ti ti-sparkles"></i>Cleaning</span>
-                <span><i class="ti ti-tool"></i>General handyman</span>
-            </div>
-            <p class="services-note">Ready to start? <a href="intake-funnel.html">Describe your job</a> — it takes about 2 minutes.</p>
         </div>
     </section>
 
@@ -541,7 +555,6 @@
         <div class="container">
             <a href="/" class="footer-logo">Urban<span class="r">Fix</span></a>
             <div class="footer-links">
-                <a href="#services">Services</a>
                 <a href="#how">How It Works</a>
                 <a href="for-contractors.html">For Contractors</a>
                 <a href="login.html">Sign In</a>
@@ -580,9 +593,35 @@
       // ── Hero trade-pick stagger on initial load
       // Uses the inline @keyframes uf-tp-fadeUp so this works even if animations.css is missing.
       // Cards are visible by default; this is purely an entrance flourish.
-      (function () {
-        const cards = document.querySelectorAll('.trade-picker .trade-pick');
-        cards.forEach((card, i) => {
+	      (function () {
+	        const token = localStorage.getItem('urbanfix_token');
+	        const role = localStorage.getItem('urbanfix_role');
+	        if (!token) return;
+
+	        const destination = role === 'contractor' ? 'contractor-dashboard.html'
+	          : role === 'homeowner' ? 'homeowner-dashboard.html'
+	          : 'login.html';
+	        const navAuth = document.getElementById('nav-auth-link');
+	        const primary = document.getElementById('hero-primary-cta');
+	        const returning = document.getElementById('hero-return-cta');
+
+	        if (navAuth) {
+	          navAuth.href = destination;
+	          navAuth.textContent = 'Open dashboard';
+	        }
+	        if (primary) {
+	          primary.href = destination;
+	          primary.textContent = role === 'homeowner' ? 'Open your project' : 'Open dashboard';
+	        }
+	        if (returning) {
+	          returning.href = role === 'homeowner' ? 'intake-funnel.html' : 'for-contractors.html';
+	          returning.textContent = role === 'homeowner' ? 'Start another project' : 'View contractor page';
+	        }
+	      })();
+
+	      (function () {
+	        const cards = document.querySelectorAll('.trade-picker .trade-pick');
+	        cards.forEach((card, i) => {
           card.classList.add('tp-stagger');
           card.style.animation = `uf-tp-fadeUp 0.38s cubic-bezier(0.22,1,0.36,1) ${0.08 + i * 0.05}s both`;
         });

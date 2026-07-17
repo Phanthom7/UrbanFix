@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
       <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <meta property="og:title" content="Get Free Quotes — UrbanFix">
     <meta property="og:description" content="Describe your home project in about 2 minutes and get matched with local pros. No spam calls.">
@@ -18,7 +18,6 @@
   <link rel="stylesheet" href="animations.css" />
   <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-  <script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
   <link rel="stylesheet" href="urbanfix.css">
   <style>
     :root {
@@ -168,9 +167,16 @@
       font-size: 14px;
       font-weight: 500;
       color: var(--text);
+      font-family: inherit;
+      text-align: center;
     }
     .trade-card i { font-size: 28px; color: var(--text); }
     .trade-card:hover { border-color: var(--brand); }
+    .trade-card:focus-visible {
+      outline: none;
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px var(--brand-soft);
+    }
     .trade-card:active, .trade-card.pressing { transform: scale(0.97); }
 
     /* MCQ chips */
@@ -783,767 +789,883 @@
 <body>
   <div id="root"></div>
 
-  <script type="text/babel" data-presets="env,react">
-    const { useState, useEffect, useMemo, useRef } = React;
-
-    /* ---------- Data ---------- */
-    const TRADES = [
-      { key: 'Plumbing',    icon: 'ti-droplet' },
-      { key: 'Electrical',  icon: 'ti-bolt' },
-      { key: 'HVAC',        icon: 'ti-wind' },
-      { key: 'Carpentry',   icon: 'ti-hammer' },
-      { key: 'Painting',    icon: 'ti-brush' },
-      { key: 'Landscaping', icon: 'ti-plant' },
-      { key: 'Cleaning',    icon: 'ti-sparkles' },
-      { key: 'General',     icon: 'ti-tool' },
-    ];
-
-    const TRADE_ICON = Object.fromEntries(TRADES.map(t => [t.key, t.icon]));
-
-    const PROBLEMS = {
-      Plumbing:    ['Leaky faucet','Clogged drain','Water heater issue','Running toilet','Low water pressure','New installation'],
-      Electrical:  ['Outlet not working','Breaker keeps tripping','New light fixture','Rewiring needed','EV charger install','Panel upgrade'],
-      HVAC:        ['AC not cooling','Heater not working','Strange noises','New unit installation','Maintenance / tune-up','Thermostat issues'],
-      Carpentry:   ["Door won't close",'Deck repair','Cabinet installation','Flooring','Window repair','Custom shelving'],
-      Painting:    ['Interior painting','Exterior painting','Ceiling repair','Trim & molding','Deck staining','Color consultation'],
-      Landscaping: ['Lawn mowing','Tree trimming','Garden design','Sprinkler system','Mulching','Drainage issue'],
-      Cleaning:    ['Deep clean','Move-out clean','Post-construction','Window cleaning','Carpet cleaning','Regular housekeeping'],
-      General:     ['Handyman visit','Assembly & installation','Pressure washing','Gutter cleaning','Smart home setup','Other'],
-    };
-
-    const DETAILS = {
-      'Leaky faucet':        ['Kitchen','Bathroom','Outdoor','Multiple'],
-      'Clogged drain':       ['Sink','Shower or tub','Toilet','Multiple drains'],
-      'Water heater issue':  ['No hot water','Slow to heat','Leaking','Making noise'],
-      'Running toilet':      ['Runs constantly','Runs intermittently','Weak flush',"Won't flush"],
-      'Low water pressure':  ['One faucet','Whole house','Hot water only','Outdoor only'],
-      'Outlet not working':  ['Single outlet','Multiple outlets','Whole room','Outdoor outlet'],
-      'Breaker keeps tripping': ['One circuit','Multiple circuits','Main breaker','After storm'],
-      'New light fixture':   ['Ceiling fixture','Ceiling fan','Under-cabinet','Outdoor light'],
-      'Rewiring needed':     ['Single room','Whole house','Basement/attic','Old knob-and-tube'],
-      'AC not cooling':      ['One room','Whole house','Not turning on','Freezing up'],
-      'Heater not working':  ['No heat at all','Uneven heating','Pilot light issue',"Thermostat won't respond"],
-      'Strange noises':      ['Banging','Rattling','Squealing','Clicking'],
-      'Thermostat issues':   ["Won't turn on",'Wrong temperature','No display','Smart thermostat install'],
-    };
-
-    const URGENCIES = ['Emergency (today)','This week','Within a month','Just planning'];
-    const PROPS = ['House','Condo','Apartment','Commercial'];
-    const TIMES = [
-      { key: 'Morning',   label: 'Morning (8am–12pm)',  icon: 'ti-sunrise' },
-      { key: 'Afternoon', label: 'Afternoon (12pm–5pm)',icon: 'ti-sun' },
-      { key: 'Evening',   label: 'Evening (5pm–8pm)',   icon: 'ti-moon' },
-    ];
-
-    /* ---------- Helpers ---------- */
-    const TODAY = new Date();
-    const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-
-    function buildDays() {
-      const out = [];
-      for (let i = 0; i < 7; i++) {
-        const d = new Date(TODAY);
-        d.setDate(TODAY.getDate() + i);
-        out.push({
-          key: d.toISOString().slice(0,10),
-          dow: DOW[d.getDay()],
-          dnum: d.getDate(),
-          isToday: i === 0,
-          faded: false,
-        });
-      }
-      return out;
+  <script>
+const {
+  useState,
+  useEffect,
+  useMemo,
+  useRef
+} = React;
+const TRADES = [{
+  key: 'Plumbing',
+  icon: 'ti-droplet'
+}, {
+  key: 'Electrical',
+  icon: 'ti-bolt'
+}, {
+  key: 'HVAC',
+  icon: 'ti-wind'
+}, {
+  key: 'Carpentry',
+  icon: 'ti-hammer'
+}, {
+  key: 'Painting',
+  icon: 'ti-brush'
+}, {
+  key: 'Landscaping',
+  icon: 'ti-plant'
+}, {
+  key: 'Cleaning',
+  icon: 'ti-sparkles'
+}, {
+  key: 'General',
+  icon: 'ti-tool'
+}];
+const TRADE_ICON = Object.fromEntries(TRADES.map(t => [t.key, t.icon]));
+const PROBLEMS = {
+  Plumbing: ['Leaky faucet', 'Clogged drain', 'Water heater issue', 'Running toilet', 'Low water pressure', 'New installation'],
+  Electrical: ['Outlet not working', 'Breaker keeps tripping', 'New light fixture', 'Rewiring needed', 'EV charger install', 'Panel upgrade'],
+  HVAC: ['AC not cooling', 'Heater not working', 'Strange noises', 'New unit installation', 'Maintenance / tune-up', 'Thermostat issues'],
+  Carpentry: ["Door won't close", 'Deck repair', 'Cabinet installation', 'Flooring', 'Window repair', 'Custom shelving'],
+  Painting: ['Interior painting', 'Exterior painting', 'Ceiling repair', 'Trim & molding', 'Deck staining', 'Color consultation'],
+  Landscaping: ['Lawn mowing', 'Tree trimming', 'Garden design', 'Sprinkler system', 'Mulching', 'Drainage issue'],
+  Cleaning: ['Deep clean', 'Move-out clean', 'Post-construction', 'Window cleaning', 'Carpet cleaning', 'Regular housekeeping'],
+  General: ['Handyman visit', 'Assembly & installation', 'Pressure washing', 'Gutter cleaning', 'Smart home setup', 'Other']
+};
+const DETAILS = {
+  'Leaky faucet': ['Kitchen', 'Bathroom', 'Outdoor', 'Multiple'],
+  'Clogged drain': ['Sink', 'Shower or tub', 'Toilet', 'Multiple drains'],
+  'Water heater issue': ['No hot water', 'Slow to heat', 'Leaking', 'Making noise'],
+  'Running toilet': ['Runs constantly', 'Runs intermittently', 'Weak flush', "Won't flush"],
+  'Low water pressure': ['One faucet', 'Whole house', 'Hot water only', 'Outdoor only'],
+  'Outlet not working': ['Single outlet', 'Multiple outlets', 'Whole room', 'Outdoor outlet'],
+  'Breaker keeps tripping': ['One circuit', 'Multiple circuits', 'Main breaker', 'After storm'],
+  'New light fixture': ['Ceiling fixture', 'Ceiling fan', 'Under-cabinet', 'Outdoor light'],
+  'Rewiring needed': ['Single room', 'Whole house', 'Basement/attic', 'Old knob-and-tube'],
+  'AC not cooling': ['One room', 'Whole house', 'Not turning on', 'Freezing up'],
+  'Heater not working': ['No heat at all', 'Uneven heating', 'Pilot light issue', "Thermostat won't respond"],
+  'Strange noises': ['Banging', 'Rattling', 'Squealing', 'Clicking'],
+  'Thermostat issues': ["Won't turn on", 'Wrong temperature', 'No display', 'Smart thermostat install']
+};
+const URGENCIES = ['Emergency (today)', 'This week', 'Within a month', 'Just planning'];
+const PROPS = ['House', 'Condo', 'Apartment', 'Commercial'];
+const TIMES = [{
+  key: 'Morning',
+  label: 'Morning (8am–12pm)',
+  icon: 'ti-sunrise'
+}, {
+  key: 'Afternoon',
+  label: 'Afternoon (12pm–5pm)',
+  icon: 'ti-sun'
+}, {
+  key: 'Evening',
+  label: 'Evening (5pm–8pm)',
+  icon: 'ti-moon'
+}];
+const TODAY = new Date();
+const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+function buildDays() {
+  const out = [];
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(TODAY);
+    d.setDate(TODAY.getDate() + i);
+    out.push({
+      key: d.toISOString().slice(0, 10),
+      dow: DOW[d.getDay()],
+      dnum: d.getDate(),
+      isToday: i === 0,
+      faded: false
+    });
+  }
+  return out;
+}
+function fmtPhone(raw) {
+  const d = (raw || '').replace(/\D/g, '').slice(0, 10);
+  if (d.length === 0) return '';
+  if (d.length < 4) return '(' + d;
+  if (d.length < 7) return '(' + d.slice(0, 3) + ') ' + d.slice(3);
+  return '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6);
+}
+function availabilitySummary(lead) {
+  const {
+    availability
+  } = lead;
+  if (!availability) return '';
+  if (availability.flexible) return 'Flexible';
+  const days = availability.days || [];
+  const times = availability.times || [];
+  const dayLabels = days.map(k => {
+    const d = new Date(k + 'T00:00:00');
+    return DOW[d.getDay()] + ' ' + d.getDate();
+  });
+  const parts = [];
+  if (dayLabels.length) parts.push(dayLabels.join(', '));
+  if (times.length) parts.push(times.join(' or ') + ' preferred');
+  return parts.join(' · ');
+}
+function initials(name) {
+  if (!name) return '';
+  const parts = name.trim().split(/\s+/);
+  return (parts[0]?.[0] || '') + (parts[1]?.[0] || '');
+}
+function AvailabilityPicker({
+  value,
+  onChange
+}) {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const [viewYear, setViewYear] = useState(today.getFullYear());
+  const [viewMonth, setViewMonth] = useState(today.getMonth());
+  const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const DAY_LABELS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+  const TIME_SLOTS = ['Morning (8–12)', 'Afternoon (12–5)', 'Evening (5–8)'];
+  const TIME_KEYS = ['Morning', 'Afternoon', 'Evening'];
+  const TIME_ICONS = ['ti-sunrise', 'ti-sun', 'ti-sunset'];
+  function buildGrid() {
+    const first = new Date(viewYear, viewMonth, 1);
+    const last = new Date(viewYear, viewMonth + 1, 0);
+    const cells = [];
+    for (let i = 0; i < first.getDay(); i++) cells.push(null);
+    for (let d = 1; d <= last.getDate(); d++) cells.push(new Date(viewYear, viewMonth, d));
+    while (cells.length % 7 !== 0) cells.push(null);
+    return cells;
+  }
+  function toKey(d) {
+    if (!d) return null;
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function isPast(d) {
+    return d < today;
+  }
+  function isSelected(d) {
+    return d && value.days.includes(toKey(d));
+  }
+  function toggleDay(d) {
+    if (!d || isPast(d)) return;
+    const k = toKey(d);
+    const next = value.days.includes(k) ? value.days.filter(x => x !== k) : [...value.days, k];
+    onChange({
+      ...value,
+      days: next
+    });
+  }
+  function toggleTime(key) {
+    if (value.flexible) return;
+    const next = value.times.includes(key) ? value.times.filter(t => t !== key) : [...value.times, key];
+    onChange({
+      ...value,
+      times: next
+    });
+  }
+  function toggleFlexible(checked) {
+    onChange({
+      ...value,
+      flexible: checked,
+      times: checked ? [] : value.times
+    });
+  }
+  function prevMonth() {
+    if (viewMonth === 0) {
+      setViewMonth(11);
+      setViewYear(y => y - 1);
+    } else setViewMonth(m => m - 1);
+  }
+  function nextMonth() {
+    if (viewMonth === 11) {
+      setViewMonth(0);
+      setViewYear(y => y + 1);
+    } else setViewMonth(m => m + 1);
+  }
+  const atMinMonth = viewYear === today.getFullYear() && viewMonth === today.getMonth();
+  const cells = buildGrid();
+  return React.createElement("div", {
+    className: "avail-picker"
+  }, React.createElement("div", {
+    className: "cal-header"
+  }, React.createElement("button", {
+    type: "button",
+    className: "cal-nav",
+    onClick: prevMonth,
+    disabled: atMinMonth,
+    "aria-label": "Previous month"
+  }, React.createElement("i", {
+    className: "ti ti-chevron-left"
+  })), React.createElement("span", {
+    className: "cal-month-label"
+  }, MONTH_NAMES[viewMonth], " ", viewYear), React.createElement("button", {
+    type: "button",
+    className: "cal-nav",
+    onClick: nextMonth,
+    "aria-label": "Next month"
+  }, React.createElement("i", {
+    className: "ti ti-chevron-right"
+  }))), React.createElement("div", {
+    className: "cal-dow-row"
+  }, DAY_LABELS.map(l => React.createElement("div", {
+    key: l,
+    className: "cal-dow"
+  }, l))), React.createElement("div", {
+    className: "cal-grid",
+    key: `${viewYear}-${viewMonth}`
+  }, cells.map((d, i) => {
+    if (!d) return React.createElement("div", {
+      key: `blank-${i}`,
+      className: "cal-cell cal-blank"
+    });
+    const past = isPast(d);
+    const selected = isSelected(d);
+    const isToday = toKey(d) === toKey(today);
+    return React.createElement("button", {
+      type: "button",
+      key: toKey(d),
+      className: 'cal-cell' + (past ? ' cal-past' : '') + (selected ? ' cal-selected' : '') + (isToday ? ' cal-today' : ''),
+      onClick: () => toggleDay(d),
+      disabled: past,
+      "aria-label": d.toDateString(),
+      "aria-pressed": selected
+    }, d.getDate(), selected && React.createElement("span", {
+      className: "cal-check"
+    }, "✓"));
+  })), value.days.length > 0 && React.createElement("div", {
+    className: "cal-selection-summary"
+  }, React.createElement("i", {
+    className: "ti ti-calendar-check"
+  }), value.days.length === 1 ? '1 day selected' : `${value.days.length} days selected`, React.createElement("button", {
+    type: "button",
+    className: "cal-clear",
+    onClick: () => onChange({
+      ...value,
+      days: []
+    })
+  }, "Clear")), React.createElement("p", {
+    className: "field-label",
+    style: {
+      marginTop: 20
     }
-
-    function fmtPhone(raw) {
-      const d = (raw || '').replace(/\D/g, '').slice(0, 10);
-      if (d.length === 0) return '';
-      if (d.length < 4) return '(' + d;
-      if (d.length < 7) return '(' + d.slice(0,3) + ') ' + d.slice(3);
-      return '(' + d.slice(0,3) + ') ' + d.slice(3,6) + '-' + d.slice(6);
+  }, "Preferred time of day"), React.createElement("div", {
+    className: "time-slot-row"
+  }, TIME_SLOTS.map((label, i) => React.createElement("button", {
+    type: "button",
+    key: TIME_KEYS[i],
+    className: 'time-slot' + (value.times.includes(TIME_KEYS[i]) ? ' selected' : ''),
+    onClick: () => toggleTime(TIME_KEYS[i]),
+    disabled: value.flexible,
+    style: value.flexible ? {
+      opacity: 0.45,
+      cursor: 'not-allowed'
+    } : null
+  }, React.createElement("i", {
+    className: 'ti ' + TIME_ICONS[i] + ' time-slot-icon'
+  }), React.createElement("span", {
+    className: "time-slot-label"
+  }, label)))), React.createElement("label", {
+    className: "flexible-toggle"
+  }, React.createElement("input", {
+    type: "checkbox",
+    checked: value.flexible,
+    onChange: e => toggleFlexible(e.target.checked)
+  }), React.createElement("span", {
+    className: "flex-track"
+  }, React.createElement("span", {
+    className: "flex-thumb"
+  })), React.createElement("span", {
+    className: "flex-label"
+  }, "I'm flexible — any time works")));
+}
+function ProgressBar({
+  step,
+  total
+}) {
+  const pct = Math.min(100, Math.max(0, step / total * 100));
+  return React.createElement("div", {
+    className: "progress-track"
+  }, React.createElement("div", {
+    className: "progress-fill",
+    style: {
+      width: `${pct}%`
     }
-
-    function availabilitySummary(lead) {
-      const { availability } = lead;
-      if (!availability) return '';
-      if (availability.flexible) return 'Flexible';
-      const days = availability.days || [];
-      const times = availability.times || [];
-      const dayLabels = days.map(k => {
-        const d = new Date(k + 'T00:00:00');
-        return DOW[d.getDay()] + ' ' + d.getDate();
+  }));
+}
+function BackBtn({
+  onClick,
+  label
+}) {
+  return React.createElement("button", {
+    className: "back-btn",
+    onClick: onClick,
+    "aria-label": label || "Back",
+    title: label || "Back"
+  }, React.createElement("i", {
+    className: "ti ti-chevron-left"
+  }));
+}
+function Step1({
+  onPick
+}) {
+  const [pressed, setPressed] = useState(null);
+  return React.createElement("div", null, React.createElement("div", {
+    className: "head-row"
+  }, React.createElement(BackBtn, {
+    onClick: () => { window.location.href = '/'; },
+    label: "Back to home"
+  }), React.createElement("h1", {
+    className: "heading-xl",
+    style: { margin: 0 }
+  }, "What do you need help with?")), React.createElement("p", {
+    className: "sub"
+  }, "Select a category to get started"), React.createElement("div", {
+    className: "trade-grid"
+  }, TRADES.map(t => React.createElement("button", {
+    type: "button",
+    key: t.key,
+    className: 'trade-card' + (pressed === t.key ? ' pressing uf-pop' : ''),
+    onClick: () => {
+      setPressed(t.key);
+      setTimeout(() => onPick(t.key), 110);
+    }
+  }, React.createElement("i", {
+    className: 'ti ' + t.icon
+  }), React.createElement("span", null, t.key)))));
+}
+function Step2({
+  trade,
+  onPick,
+  onBack
+}) {
+  return React.createElement("div", null, React.createElement("div", {
+    className: "head-row"
+  }, React.createElement(BackBtn, {
+    onClick: onBack
+  }), React.createElement("h1", {
+    className: "heading-xl",
+    style: {
+      margin: 0
+    }
+  }, "What's the issue?")), React.createElement("span", {
+    className: "pill-trade"
+  }, React.createElement("i", {
+    className: 'ti ' + TRADE_ICON[trade]
+  }), trade), React.createElement("div", {
+    className: "chip-list"
+  }, PROBLEMS[trade].map(p => React.createElement("button", {
+    key: p,
+    className: "chip",
+    onClick: () => onPick(p)
+  }, React.createElement("span", null, p), React.createElement("i", {
+    className: "ti ti-chevron-right"
+  })))));
+}
+function Step3({
+  problem,
+  onPick,
+  onBack
+}) {
+  const opts = DETAILS[problem] || [];
+  return React.createElement("div", null, React.createElement("div", {
+    className: "head-row"
+  }, React.createElement(BackBtn, {
+    onClick: onBack
+  }), React.createElement("h1", {
+    className: "heading-xl",
+    style: {
+      margin: 0
+    }
+  }, "Tell us a bit more")), React.createElement("span", {
+    className: "pill-trade"
+  }, problem), React.createElement("div", {
+    className: "chip-list"
+  }, opts.map(o => React.createElement("button", {
+    key: o,
+    className: "chip",
+    onClick: () => onPick(o)
+  }, React.createElement("span", null, o), React.createElement("i", {
+    className: "ti ti-chevron-right"
+  })))));
+}
+function Step4({
+  lead,
+  setLead,
+  onContinue,
+  onBack,
+  submitting,
+  submitError,
+  ctaLabel
+}) {
+  const a = lead.availability || {
+    days: [],
+    times: [],
+    flexible: false
+  };
+  const anyChoice = a.days?.length || a.times?.length || a.flexible;
+  const summary = anyChoice ? (() => {
+    const days = a.days.map(k => {
+      const d = new Date(k + 'T00:00:00');
+      return DOW[d.getDay()] + ' ' + d.getDate();
+    });
+    if (a.flexible) {
+      return (days.length ? days.join(', ') + ' · ' : '') + 'Flexible — any time';
+    }
+    const parts = [];
+    if (days.length) parts.push(days.join(', '));
+    if (a.times.length) parts.push(a.times.join(' or ') + ' preferred');
+    return parts.join(' · ');
+  })() : '';
+  return React.createElement("div", null, React.createElement("div", {
+    className: "head-row"
+  }, React.createElement(BackBtn, {
+    onClick: onBack
+  }), React.createElement("h1", {
+    className: "heading-xl",
+    style: {
+      margin: 0
+    }
+  }, "Job details")), React.createElement("div", {
+    className: "section"
+  }, React.createElement("p", {
+    className: "field-label"
+  }, "How soon do you need this?"), React.createElement("div", {
+    className: "chip-row"
+  }, URGENCIES.map(u => React.createElement("button", {
+    key: u,
+    className: 'chip-inline' + (lead.urgency === u ? ' selected' : ''),
+    onClick: () => setLead({
+      ...lead,
+      urgency: u
+    })
+  }, u)))), React.createElement("div", {
+    className: "section"
+  }, React.createElement("p", {
+    className: "field-label"
+  }, "What type of property?"), React.createElement("div", {
+    className: "chip-row"
+  }, PROPS.map(p => React.createElement("button", {
+    key: p,
+    className: 'chip-inline' + (lead.propertyType === p ? ' selected' : ''),
+    onClick: () => setLead({
+      ...lead,
+      propertyType: p
+    })
+  }, p)))), React.createElement("div", {
+    className: "section"
+  }, React.createElement("p", {
+    className: "field-label"
+  }, "When are you available for a visit?"), React.createElement("p", {
+    className: "field-sub"
+  }, "Contractors will only reach out at times that work for you"), React.createElement(AvailabilityPicker, {
+    value: a,
+    onChange: next => setLead({
+      ...lead,
+      availability: next
+    })
+  })), anyChoice && React.createElement("div", {
+    className: "summary-pill"
+  }, summary), React.createElement("div", {
+    style: {
+      height: 16
+    }
+  }), submitError && React.createElement("div", {
+    className: "err-msg",
+    style: {
+      textAlign: 'center',
+      marginBottom: 8
+    }
+  }, submitError), React.createElement("button", {
+    className: "btn-primary",
+    disabled: !lead.urgency || submitting,
+    onClick: onContinue
+  }, submitting && React.createElement("span", {
+    className: "spinner"
+  }), React.createElement("span", null, ctaLabel || 'Continue')));
+}
+function Step5({
+  lead,
+  setLead,
+  onSubmit,
+  onBack
+}) {
+  const [name, setName] = useState(lead.name || '');
+  const [email, setEmail] = useState(lead.email || '');
+  const [password, setPassword] = useState('');
+  const [showPw, setShowPw] = useState(false);
+  const [phone, setPhone] = useState(fmtPhone(lead.phone || ''));
+  const [zip, setZip] = useState(lead.zip || '');
+  const [touched, setTouched] = useState({});
+  const [submitting, setSubmitting] = useState(false);
+  const [serverError, setServerError] = useState('');
+  const rawPhone = phone.replace(/\D/g, '');
+  const errors = {
+    name: name.trim().length < 2 ? 'Please enter your full name' : '',
+    email: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ? 'Enter a valid email address' : '',
+    password: password.length < 8 ? 'Password must be at least 8 characters' : '',
+    phone: rawPhone.length !== 10 ? 'Enter a valid 10-digit phone number' : '',
+    zip: !/^\d{5}$/.test(zip) ? 'Enter a 5-digit ZIP code' : ''
+  };
+  const valid = !errors.name && !errors.email && !errors.password && !errors.phone && !errors.zip;
+  const submit = async () => {
+    if (!valid || submitting) return;
+    setSubmitting(true);
+    setServerError('');
+    try {
+      const res = await fetch('/api/auth/register/homeowner', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim().toLowerCase(),
+          password,
+          phone: rawPhone,
+          service: lead.trade,
+          job_title: lead.problem || null,
+          description: lead.detail || null,
+          urgency: lead.urgency || null,
+          property_type: lead.propertyType || null,
+          zip_code: zip,
+          availability: lead.availability || null
+        })
       });
-      const parts = [];
-      if (dayLabels.length) parts.push(dayLabels.join(', '));
-      if (times.length) parts.push(times.join(' or ') + ' preferred');
-      return parts.join(' · ');
-    }
-
-    function initials(name) {
-      if (!name) return '';
-      const parts = name.trim().split(/\s+/);
-      return (parts[0]?.[0] || '') + (parts[1]?.[0] || '');
-    }
-
-    /* ---------- Sub-components ---------- */
-
-    function AvailabilityPicker({ value, onChange }) {
-      const today = new Date();
-      today.setHours(0,0,0,0);
-
-      const [viewYear,  setViewYear]  = useState(today.getFullYear());
-      const [viewMonth, setViewMonth] = useState(today.getMonth());
-
-      const MONTH_NAMES = ['January','February','March','April','May','June',
-                           'July','August','September','October','November','December'];
-      const DAY_LABELS  = ['Su','Mo','Tu','We','Th','Fr','Sa'];
-      const TIME_SLOTS  = ['Morning (8–12)', 'Afternoon (12–5)', 'Evening (5–8)'];
-      const TIME_KEYS   = ['Morning', 'Afternoon', 'Evening'];
-      const TIME_ICONS  = ['ti-sunrise', 'ti-sun', 'ti-sunset'];
-
-      function buildGrid() {
-        const first = new Date(viewYear, viewMonth, 1);
-        const last  = new Date(viewYear, viewMonth + 1, 0);
-        const cells = [];
-        for (let i = 0; i < first.getDay(); i++) cells.push(null);
-        for (let d = 1; d <= last.getDate(); d++) cells.push(new Date(viewYear, viewMonth, d));
-        while (cells.length % 7 !== 0) cells.push(null);
-        return cells;
+      const data = await res.json();
+      if (!res.ok) {
+        setServerError(data.error || 'Something went wrong. Please try again.');
+        setSubmitting(false);
+        return;
       }
-
-      function toKey(d) {
-        if (!d) return null;
-        return d.getFullYear() + '-' +
-               String(d.getMonth()+1).padStart(2,'0') + '-' +
-               String(d.getDate()).padStart(2,'0');
-      }
-
-      function isPast(d) { return d < today; }
-      function isSelected(d) { return d && value.days.includes(toKey(d)); }
-
-      function toggleDay(d) {
-        if (!d || isPast(d)) return;
-        const k = toKey(d);
-        const next = value.days.includes(k)
-          ? value.days.filter(x => x !== k)
-          : [...value.days, k];
-        onChange({ ...value, days: next });
-      }
-
-      function toggleTime(key) {
-        if (value.flexible) return;
-        const next = value.times.includes(key)
-          ? value.times.filter(t => t !== key)
-          : [...value.times, key];
-        onChange({ ...value, times: next });
-      }
-
-      function toggleFlexible(checked) {
-        onChange({ ...value, flexible: checked, times: checked ? [] : value.times });
-      }
-
-      function prevMonth() {
-        if (viewMonth === 0) { setViewMonth(11); setViewYear(y => y-1); }
-        else setViewMonth(m => m-1);
-      }
-      function nextMonth() {
-        if (viewMonth === 11) { setViewMonth(0); setViewYear(y => y+1); }
-        else setViewMonth(m => m+1);
-      }
-
-      const atMinMonth = viewYear === today.getFullYear() && viewMonth === today.getMonth();
-      const cells = buildGrid();
-
-      return (
-        <div className="avail-picker">
-          <div className="cal-header">
-            <button type="button" className="cal-nav" onClick={prevMonth} disabled={atMinMonth} aria-label="Previous month">
-              <i className="ti ti-chevron-left" />
-            </button>
-            <span className="cal-month-label">{MONTH_NAMES[viewMonth]} {viewYear}</span>
-            <button type="button" className="cal-nav" onClick={nextMonth} aria-label="Next month">
-              <i className="ti ti-chevron-right" />
-            </button>
-          </div>
-
-          <div className="cal-dow-row">
-            {DAY_LABELS.map(l => <div key={l} className="cal-dow">{l}</div>)}
-          </div>
-
-          <div className="cal-grid" key={`${viewYear}-${viewMonth}`}>
-            {cells.map((d, i) => {
-              if (!d) return <div key={`blank-${i}`} className="cal-cell cal-blank" />;
-              const past     = isPast(d);
-              const selected = isSelected(d);
-              const isToday  = toKey(d) === toKey(today);
-              return (
-                <button
-                  type="button"
-                  key={toKey(d)}
-                  className={
-                    'cal-cell' +
-                    (past     ? ' cal-past'     : '') +
-                    (selected ? ' cal-selected' : '') +
-                    (isToday  ? ' cal-today'    : '')
-                  }
-                  onClick={() => toggleDay(d)}
-                  disabled={past}
-                  aria-label={d.toDateString()}
-                  aria-pressed={selected}
-                >
-                  {d.getDate()}
-                  {selected && <span className="cal-check">✓</span>}
-                </button>
-              );
-            })}
-          </div>
-
-          {value.days.length > 0 && (
-            <div className="cal-selection-summary">
-              <i className="ti ti-calendar-check" />
-              {value.days.length === 1 ? '1 day selected' : `${value.days.length} days selected`}
-              <button type="button" className="cal-clear" onClick={() => onChange({ ...value, days: [] })}>Clear</button>
-            </div>
-          )}
-
-          <p className="field-label" style={{ marginTop: 20 }}>Preferred time of day</p>
-          <div className="time-slot-row">
-            {TIME_SLOTS.map((label, i) => (
-              <button
-                type="button"
-                key={TIME_KEYS[i]}
-                className={'time-slot' + (value.times.includes(TIME_KEYS[i]) ? ' selected' : '')}
-                onClick={() => toggleTime(TIME_KEYS[i])}
-                disabled={value.flexible}
-                style={value.flexible ? { opacity: 0.45, cursor: 'not-allowed' } : null}
-              >
-                <i className={'ti ' + TIME_ICONS[i] + ' time-slot-icon'} />
-                <span className="time-slot-label">{label}</span>
-              </button>
-            ))}
-          </div>
-
-          <label className="flexible-toggle">
-            <input
-              type="checkbox"
-              checked={value.flexible}
-              onChange={e => toggleFlexible(e.target.checked)}
-            />
-            <span className="flex-track">
-              <span className="flex-thumb" />
-            </span>
-            <span className="flex-label">I'm flexible — any time works</span>
-          </label>
-        </div>
-      );
-    }
-
-    function ProgressBar({ step }) {
-      return (
-        <div className="progress-track">
-          <div className="progress-fill" style={{ width: `${(step / 6) * 100}%` }} />
-        </div>
-      );
-    }
-
-    function BackBtn({ onClick }) {
-      return (
-        <button className="back-btn" onClick={onClick} aria-label="Back">
-          <i className="ti ti-chevron-left" />
-        </button>
-      );
-    }
-
-    /* ---------- Steps ---------- */
-
-    function Step1({ onPick }) {
-      const [pressed, setPressed] = useState(null);
-      return (
-        <div>
-          <h1 className="heading-xl">What do you need help with?</h1>
-          <p className="sub">Select a category to get started</p>
-          <div className="trade-grid">
-            {TRADES.map(t => (
-              <div
-                key={t.key}
-                className={'trade-card' + (pressed === t.key ? ' pressing uf-pop' : '')}
-                onClick={() => {
-                  setPressed(t.key);
-                  setTimeout(() => onPick(t.key), 110);
-                }}
-              >
-                <i className={'ti ' + t.icon} />
-                <span>{t.key}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      );
-    }
-
-    function Step2({ trade, onPick, onBack }) {
-      return (
-        <div>
-          <div className="head-row">
-            <BackBtn onClick={onBack} />
-            <h1 className="heading-xl" style={{ margin: 0 }}>What's the issue?</h1>
-          </div>
-          <span className="pill-trade">
-            <i className={'ti ' + TRADE_ICON[trade]} />
-            {trade}
-          </span>
-          <div className="chip-list">
-            {PROBLEMS[trade].map(p => (
-              <button key={p} className="chip" onClick={() => onPick(p)}>
-                <span>{p}</span>
-                <i className="ti ti-chevron-right" />
-              </button>
-            ))}
-          </div>
-        </div>
-      );
-    }
-
-    function Step3({ problem, onPick, onBack }) {
-      const opts = DETAILS[problem] || [];
-      return (
-        <div>
-          <div className="head-row">
-            <BackBtn onClick={onBack} />
-            <h1 className="heading-xl" style={{ margin: 0 }}>Tell us a bit more</h1>
-          </div>
-          <span className="pill-trade">{problem}</span>
-          <div className="chip-list">
-            {opts.map(o => (
-              <button key={o} className="chip" onClick={() => onPick(o)}>
-                <span>{o}</span>
-                <i className="ti ti-chevron-right" />
-              </button>
-            ))}
-          </div>
-        </div>
-      );
-    }
-
-    function Step4({ lead, setLead, onContinue, onBack, submitting, submitError, ctaLabel }) {
-      const a = lead.availability || { days: [], times: [], flexible: false };
-
-      const anyChoice = (a.days?.length || a.times?.length || a.flexible);
-      const summary = anyChoice ? (() => {
-        const days = a.days.map(k => {
-          const d = new Date(k + 'T00:00:00');
-          return DOW[d.getDay()] + ' ' + d.getDate();
-        });
-        if (a.flexible) {
-          return (days.length ? days.join(', ') + ' · ' : '') + 'Flexible — any time';
-        }
-        const parts = [];
-        if (days.length) parts.push(days.join(', '));
-        if (a.times.length) parts.push(a.times.join(' or ') + ' preferred');
-        return parts.join(' · ');
-      })() : '';
-
-      return (
-        <div>
-          <div className="head-row">
-            <BackBtn onClick={onBack} />
-            <h1 className="heading-xl" style={{ margin: 0 }}>Job details</h1>
-          </div>
-
-          <div className="section">
-            <p className="field-label">How soon do you need this?</p>
-            <div className="chip-row">
-              {URGENCIES.map(u => (
-                <button
-                  key={u}
-                  className={'chip-inline' + (lead.urgency === u ? ' selected' : '')}
-                  onClick={() => setLead({ ...lead, urgency: u })}
-                >{u}</button>
-              ))}
-            </div>
-          </div>
-
-          <div className="section">
-            <p className="field-label">What type of property?</p>
-            <div className="chip-row">
-              {PROPS.map(p => (
-                <button
-                  key={p}
-                  className={'chip-inline' + (lead.propertyType === p ? ' selected' : '')}
-                  onClick={() => setLead({ ...lead, propertyType: p })}
-                >{p}</button>
-              ))}
-            </div>
-          </div>
-
-          <div className="section">
-            <p className="field-label">When are you available for a visit?</p>
-            <p className="field-sub">Contractors will only reach out at times that work for you</p>
-            <AvailabilityPicker
-              value={a}
-              onChange={(next) => setLead({ ...lead, availability: next })}
-            />
-          </div>
-
-          {anyChoice && (
-            <div className="summary-pill">{summary}</div>
-          )}
-
-          <div style={{ height: 16 }} />
-          {submitError && (
-            <div className="err-msg" style={{ textAlign: 'center', marginBottom: 8 }}>{submitError}</div>
-          )}
-          <button
-            className="btn-primary"
-            disabled={!lead.urgency || submitting}
-            onClick={onContinue}
-          >
-            {submitting && <span className="spinner" />}
-            <span>{ctaLabel || 'Continue'}</span>
-          </button>
-        </div>
-      );
-    }
-
-    function Step5({ lead, setLead, onSubmit, onBack }) {
-      const [name, setName] = useState(lead.name || '');
-      const [email, setEmail] = useState(lead.email || '');
-      const [password, setPassword] = useState('');
-      const [showPw, setShowPw] = useState(false);
-      const [phone, setPhone] = useState(fmtPhone(lead.phone || ''));
-      const [zip, setZip] = useState(lead.zip || '');
-      const [touched, setTouched] = useState({});
-      const [submitting, setSubmitting] = useState(false);
-      const [serverError, setServerError] = useState('');
-
-      const rawPhone = phone.replace(/\D/g, '');
-
-      const errors = {
-        name:     name.trim().length < 2 ? 'Please enter your full name' : '',
-        email:    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ? 'Enter a valid email address' : '',
-        password: password.length < 8 ? 'Password must be at least 8 characters' : '',
-        phone:    rawPhone.length !== 10 ? 'Enter a valid 10-digit phone number' : '',
-        zip:      !/^\d{5}$/.test(zip) ? 'Enter a 5-digit ZIP code' : '',
-      };
-      const valid = !errors.name && !errors.email && !errors.password && !errors.phone && !errors.zip;
-
-      const submit = async () => {
-        if (!valid || submitting) return;
-        setSubmitting(true);
-        setServerError('');
-        try {
-          const res = await fetch('/api/auth/register/homeowner', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              name:          name.trim(),
-              email:         email.trim().toLowerCase(),
-              password,
-              phone:         rawPhone,
-              service:       lead.trade,
-              job_title:     lead.problem    || null,
-              description:   lead.detail     || null,
-              urgency:       lead.urgency    || null,
-              property_type: lead.propertyType || null,
-              zip_code:      zip,
-              availability:  lead.availability || null,
-            }),
-          });
-          const data = await res.json();
-          if (!res.ok) {
-            setServerError(data.error || 'Something went wrong. Please try again.');
-            setSubmitting(false);
-            return;
-          }
-          localStorage.setItem('urbanfix_token',  data.token);
-          localStorage.setItem('urbanfix_userId', data.userId);
-          localStorage.setItem('urbanfix_role',   data.role);
-          localStorage.setItem('urbanfix_name',   data.name);
-          setLead({ ...lead, name: name.trim(), email: email.trim(), phone: rawPhone, zip });
-          onSubmit();
-        } catch (err) {
-          setServerError('Could not connect. Please try again.');
-          setSubmitting(false);
-        }
-      };
-
-      return (
-        <div>
-          <div className="head-row">
-            <BackBtn onClick={onBack} />
-            <h1 className="heading-xl" style={{ margin: 0, fontSize: 20 }}>Almost there</h1>
-          </div>
-          <p className="sub">Create your free account to track quotes and message contractors.</p>
-
-          <div className="lead-summary">
-            <div className="row">
-              <i className={'ti ' + (TRADE_ICON[lead.trade] || 'ti-tool')} />
-              <span>{[lead.trade, lead.problem, lead.detail].filter(Boolean).join(' · ')}</span>
-            </div>
-            <div className="row">
-              <i className="ti ti-calendar" />
-              <span>{lead.urgency}{availabilitySummary(lead) ? ' · ' + availabilitySummary(lead) : ''}</span>
-            </div>
-          </div>
-
-          <div className="field">
-            <div className="input-wrap">
-              <input
-                className={'input'
-                  + (touched.name && errors.name ? ' has-error' : '')
-                  + (!errors.name ? ' has-success' : '')}
-                type="text"
-                autoComplete="name"
-                placeholder="Your full name"
-                value={name}
-                onChange={e => setName(e.target.value)}
-                onBlur={() => setTouched(t => ({ ...t, name: true }))}
-              />
-              {!errors.name && <i className="ti ti-check input-check" />}
-            </div>
-            {touched.name && errors.name && <div className="err-msg">{errors.name}</div>}
-          </div>
-
-          <div className="field">
-            <div className="input-wrap">
-              <input
-                className={'input'
-                  + (touched.email && errors.email ? ' has-error' : '')
-                  + (!errors.email ? ' has-success' : '')}
-                type="email"
-                autoComplete="email"
-                placeholder="Email address"
-                value={email}
-                onChange={e => setEmail(e.target.value)}
-                onBlur={() => setTouched(t => ({ ...t, email: true }))}
-              />
-              {!errors.email && <i className="ti ti-check input-check" />}
-            </div>
-            {touched.email && errors.email && <div className="err-msg">{errors.email}</div>}
-          </div>
-
-          <div className="field">
-            <div className="input-wrap">
-              <input
-                className={'input pw-input'
-                  + (touched.password && errors.password ? ' has-error' : '')}
-                type={showPw ? 'text' : 'password'}
-                autoComplete="new-password"
-                placeholder="Create a password (8+ characters)"
-                value={password}
-                onChange={e => setPassword(e.target.value)}
-                onBlur={() => setTouched(t => ({ ...t, password: true }))}
-              />
-              <button type="button" className="pw-toggle" onClick={() => setShowPw(s => !s)} tabIndex={-1}>
-                <i className={'ti ' + (showPw ? 'ti-eye-off' : 'ti-eye')} />
-              </button>
-            </div>
-            {touched.password && errors.password && <div className="err-msg">{errors.password}</div>}
-          </div>
-
-          <div className="field">
-            <div className="input-wrap">
-              <input
-                className={'input'
-                  + (touched.phone && errors.phone ? ' has-error' : '')
-                  + (!errors.phone ? ' has-success' : '')}
-                type="tel"
-                autoComplete="tel"
-                placeholder="(555) 867-5309"
-                value={phone}
-                onChange={e => setPhone(fmtPhone(e.target.value))}
-                onBlur={() => setTouched(t => ({ ...t, phone: true }))}
-              />
-              {!errors.phone && <i className="ti ti-check input-check" />}
-            </div>
-            {touched.phone && errors.phone && <div className="err-msg">{errors.phone}</div>}
-          </div>
-
-          <div className="field">
-            <div className="input-wrap">
-              <input
-                className={'input'
-                  + (touched.zip && errors.zip ? ' has-error' : '')
-                  + (!errors.zip ? ' has-success' : '')}
-                type="text"
-                inputMode="numeric"
-                maxLength={5}
-                autoComplete="postal-code"
-                placeholder="ZIP code"
-                value={zip}
-                onChange={e => setZip(e.target.value.replace(/\D/g, '').slice(0,5))}
-                onBlur={() => setTouched(t => ({ ...t, zip: true }))}
-              />
-              {!errors.zip && <i className="ti ti-check input-check" />}
-            </div>
-            {touched.zip && errors.zip && <div className="err-msg">{errors.zip}</div>}
-          </div>
-
-          {serverError && (
-            <div className="err-msg" style={{ textAlign: 'center', marginBottom: 8 }}>{serverError}</div>
-          )}
-
-          <div className="trust-line">
-            <i className="ti ti-lock" />
-            <span>All UrbanFix contractors are background-checked and insured</span>
-          </div>
-
-          <button className="btn-primary" disabled={!valid || submitting} onClick={submit}>
-            {submitting ? (
-              <>
-                <span className="spinner" />
-                <span>Creating your account…</span>
-              </>
-            ) : (
-              <>
-                <span>Create account & find contractors</span>
-                <i className="ti ti-arrow-right" />
-              </>
-            )}
-          </button>
-        </div>
-      );
-    }
-
-    /* ---------- App ---------- */
-
-    function App() {
-      const initialTrade = (() => {
-        const p = new URLSearchParams(window.location.search).get('trade');
-        return TRADES.some(t => t.key === p) ? p : null;
-      })();
-
-      // Logged-in homeowner reusing the funnel from their dashboard — skip the
-      // account-creation step at the end and post the lead under their existing
-      // userId.
-      const authToken = localStorage.getItem('urbanfix_token');
-      const authRole  = localStorage.getItem('urbanfix_role');
-      const isAuthedHomeowner = !!authToken && authRole === 'homeowner';
-
-      const [currentStep, setCurrentStep] = useState(initialTrade ? 2 : 1);
-      const [direction, setDirection] = useState('forward');
-      const [submitting, setSubmitting] = useState(false);
-      const [submitError, setSubmitError] = useState('');
-      const [lead, setLead] = useState({
-        trade: initialTrade,
-        problem: null,
-        detail: null,
-        urgency: null,
-        propertyType: null,
-        availability: { days: [], times: [], flexible: false },
-        name: '',
-        phone: '',
-        zip: '',
+      localStorage.setItem('urbanfix_token', data.token);
+      localStorage.setItem('urbanfix_userId', data.userId);
+      localStorage.setItem('urbanfix_role', data.role);
+      localStorage.setItem('urbanfix_name', data.name);
+      setLead({
+        ...lead,
+        name: name.trim(),
+        email: email.trim(),
+        phone: rawPhone,
+        zip
       });
-
-      const TOTAL_STEPS = isAuthedHomeowner ? 4 : 5;
-      const advance = (to) => { setDirection('forward'); setCurrentStep(to); };
-      const back = (to) => { setDirection('back'); setCurrentStep(to); };
-
-      const pickTrade = (trade) => {
-        setLead(l => ({ ...l, trade, problem: null, detail: null }));
-        advance(2);
-      };
-
-      const pickProblem = (problem) => {
-        const hasDetail = !!DETAILS[problem];
-        setLead(l => ({ ...l, problem, detail: hasDetail ? null : null }));
-        advance(hasDetail ? 3 : 4);
-      };
-
-      const pickDetail = (detail) => {
-        setLead(l => ({ ...l, detail }));
-        advance(4);
-      };
-
-      const backFrom4 = () => {
-        const hasDetail = !!DETAILS[lead.problem];
-        back(hasDetail ? 3 : 2);
-      };
-
-      const submitAsAuthedHomeowner = async () => {
-        if (submitting) return;
-        setSubmitting(true);
-        setSubmitError('');
-        try {
-          const res = await fetch('/api/leads', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Authorization': 'Bearer ' + authToken
-            },
-            body: JSON.stringify({
-              service:       lead.trade,
-              job_title:     lead.problem || null,
-              description:   lead.detail || null,
-              urgency:       lead.urgency || null,
-              property_type: lead.propertyType || null,
-              availability:  lead.availability || null,
-            }),
-          });
-          if (res.status === 401) {
-            localStorage.clear();
-            window.location.href = 'login.html?session=expired';
-            return;
-          }
-          const data = await res.json().catch(() => ({}));
-          if (!res.ok) {
-            setSubmitError(data.error || 'Could not submit your request. Please try again.');
-            setSubmitting(false);
-            return;
-          }
-          window.location.href = 'homeowner-dashboard.html?newJob=1';
-        } catch (err) {
-          setSubmitError('Could not connect. Please try again.');
-          setSubmitting(false);
-        }
-      };
-
-      const handleStep4Continue = () => {
-        if (isAuthedHomeowner) {
-          submitAsAuthedHomeowner();
-        } else {
-          advance(5);
-        }
-      };
-
-      const stepEl = (() => {
-        switch (currentStep) {
-          case 1: return <Step1 onPick={pickTrade} />;
-          case 2: return <Step2 trade={lead.trade} onPick={pickProblem} onBack={() => back(1)} />;
-          case 3: return <Step3 problem={lead.problem} onPick={pickDetail} onBack={() => back(2)} />;
-          case 4: return <Step4
-                            lead={lead}
-                            setLead={setLead}
-                            onContinue={handleStep4Continue}
-                            onBack={backFrom4}
-                            submitting={submitting}
-                            submitError={submitError}
-                            ctaLabel={isAuthedHomeowner ? (submitting ? 'Submitting…' : 'Submit request') : 'Continue'}
-                          />;
-          case 5: return <Step5 lead={lead} setLead={setLead} onSubmit={() => { window.location.href = 'homeowner-dashboard.html?newJob=1'; }} onBack={() => back(4)} />;
-          default: return null;
-        }
-      })();
-
-      return (
-        <div className="page">
-          <a className="funnel-brand" href="/">Urban<span className="r">Fix</span></a>
-          <div className="shell">
-            <div className="card">
-              <ProgressBar step={currentStep} />
-              <div className="card-body">
-                <div key={currentStep} className={'step-wrap ' + direction}>
-                  {stepEl}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      );
+      onSubmit();
+    } catch (err) {
+      setServerError('Could not connect. Please try again.');
+      setSubmitting(false);
     }
-
-    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  };
+  return React.createElement("div", null, React.createElement("div", {
+    className: "head-row"
+  }, React.createElement(BackBtn, {
+    onClick: onBack
+  }), React.createElement("h1", {
+    className: "heading-xl",
+    style: {
+      margin: 0,
+      fontSize: 20
+    }
+  }, "Almost there")), React.createElement("p", {
+    className: "sub"
+  }, "Create your free account to track quotes and message contractors."), React.createElement("div", {
+    className: "lead-summary"
+  }, React.createElement("div", {
+    className: "row"
+  }, React.createElement("i", {
+    className: 'ti ' + (TRADE_ICON[lead.trade] || 'ti-tool')
+  }), React.createElement("span", null, [lead.trade, lead.problem, lead.detail].filter(Boolean).join(' · '))), React.createElement("div", {
+    className: "row"
+  }, React.createElement("i", {
+    className: "ti ti-calendar"
+  }), React.createElement("span", null, lead.urgency, availabilitySummary(lead) ? ' · ' + availabilitySummary(lead) : ''))), React.createElement("div", {
+    className: "field"
+  }, React.createElement("div", {
+    className: "input-wrap"
+  }, React.createElement("input", {
+    className: 'input' + (touched.name && errors.name ? ' has-error' : '') + (!errors.name ? ' has-success' : ''),
+    type: "text",
+    autoComplete: "name",
+    placeholder: "Your full name",
+    value: name,
+    onChange: e => setName(e.target.value),
+    onBlur: () => setTouched(t => ({
+      ...t,
+      name: true
+    }))
+  }), !errors.name && React.createElement("i", {
+    className: "ti ti-check input-check"
+  })), touched.name && errors.name && React.createElement("div", {
+    className: "err-msg"
+  }, errors.name)), React.createElement("div", {
+    className: "field"
+  }, React.createElement("div", {
+    className: "input-wrap"
+  }, React.createElement("input", {
+    className: 'input' + (touched.email && errors.email ? ' has-error' : '') + (!errors.email ? ' has-success' : ''),
+    type: "email",
+    autoComplete: "email",
+    placeholder: "Email address",
+    value: email,
+    onChange: e => setEmail(e.target.value),
+    onBlur: () => setTouched(t => ({
+      ...t,
+      email: true
+    }))
+  }), !errors.email && React.createElement("i", {
+    className: "ti ti-check input-check"
+  })), touched.email && errors.email && React.createElement("div", {
+    className: "err-msg"
+  }, errors.email)), React.createElement("div", {
+    className: "field"
+  }, React.createElement("div", {
+    className: "input-wrap"
+  }, React.createElement("input", {
+    className: 'input pw-input' + (touched.password && errors.password ? ' has-error' : ''),
+    type: showPw ? 'text' : 'password',
+    autoComplete: "new-password",
+    placeholder: "Create a password (8+ characters)",
+    value: password,
+    onChange: e => setPassword(e.target.value),
+    onBlur: () => setTouched(t => ({
+      ...t,
+      password: true
+    }))
+  }), React.createElement("button", {
+    type: "button",
+    className: "pw-toggle",
+    onClick: () => setShowPw(s => !s),
+    "aria-label": showPw ? 'Hide password' : 'Show password',
+    "aria-pressed": showPw
+  }, React.createElement("i", {
+    className: 'ti ' + (showPw ? 'ti-eye-off' : 'ti-eye'),
+    "aria-hidden": true
+  }))), touched.password && errors.password && React.createElement("div", {
+    className: "err-msg"
+  }, errors.password)), React.createElement("div", {
+    className: "field"
+  }, React.createElement("div", {
+    className: "input-wrap"
+  }, React.createElement("input", {
+    className: 'input' + (touched.phone && errors.phone ? ' has-error' : '') + (!errors.phone ? ' has-success' : ''),
+    type: "tel",
+    autoComplete: "tel",
+    placeholder: "(555) 867-5309",
+    value: phone,
+    onChange: e => setPhone(fmtPhone(e.target.value)),
+    onBlur: () => setTouched(t => ({
+      ...t,
+      phone: true
+    }))
+  }), !errors.phone && React.createElement("i", {
+    className: "ti ti-check input-check"
+  })), touched.phone && errors.phone && React.createElement("div", {
+    className: "err-msg"
+  }, errors.phone)), React.createElement("div", {
+    className: "field"
+  }, React.createElement("div", {
+    className: "input-wrap"
+  }, React.createElement("input", {
+    className: 'input' + (touched.zip && errors.zip ? ' has-error' : '') + (!errors.zip ? ' has-success' : ''),
+    type: "text",
+    inputMode: "numeric",
+    maxLength: 5,
+    autoComplete: "postal-code",
+    placeholder: "ZIP code",
+    value: zip,
+    onChange: e => setZip(e.target.value.replace(/\D/g, '').slice(0, 5)),
+    onBlur: () => setTouched(t => ({
+      ...t,
+      zip: true
+    }))
+  }), !errors.zip && React.createElement("i", {
+    className: "ti ti-check input-check"
+  })), touched.zip && errors.zip && React.createElement("div", {
+    className: "err-msg"
+  }, errors.zip)), serverError && React.createElement("div", {
+    className: "err-msg",
+    style: {
+      textAlign: 'center',
+      marginBottom: 8
+    }
+  }, serverError), React.createElement("div", {
+    className: "trust-line"
+  }, React.createElement("i", {
+    className: "ti ti-lock"
+  }), React.createElement("span", null, "Your project details stay in UrbanFix so you can compare replies in one place")), React.createElement("button", {
+    className: "btn-primary",
+    disabled: !valid || submitting,
+    onClick: submit
+  }, submitting ? React.createElement(React.Fragment, null, React.createElement("span", {
+    className: "spinner"
+  }), React.createElement("span", null, "Creating your account…")) : React.createElement(React.Fragment, null, React.createElement("span", null, "Create account & find contractors"), React.createElement("i", {
+    className: "ti ti-arrow-right"
+  }))));
+}
+function App() {
+  const initialTrade = (() => {
+    const p = new URLSearchParams(window.location.search).get('trade');
+    return TRADES.some(t => t.key === p) ? p : null;
+  })();
+  const authToken = localStorage.getItem('urbanfix_token');
+  const authRole = localStorage.getItem('urbanfix_role');
+  const isAuthedHomeowner = !!authToken && authRole === 'homeowner';
+  const [currentStep, setCurrentStep] = useState(initialTrade ? 2 : 1);
+  const [direction, setDirection] = useState('forward');
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+  const [lead, setLead] = useState({
+    trade: initialTrade,
+    problem: null,
+    detail: null,
+    urgency: null,
+    propertyType: null,
+    availability: {
+      days: [],
+      times: [],
+      flexible: false
+    },
+    name: '',
+    phone: '',
+    zip: ''
+  });
+  const TOTAL_STEPS = isAuthedHomeowner ? 4 : 5;
+  const advance = to => {
+    setDirection('forward');
+    setCurrentStep(to);
+  };
+  const back = to => {
+    setDirection('back');
+    setCurrentStep(to);
+  };
+  const pickTrade = trade => {
+    setLead(l => ({
+      ...l,
+      trade,
+      problem: null,
+      detail: null
+    }));
+    advance(2);
+  };
+  const pickProblem = problem => {
+    const hasDetail = !!DETAILS[problem];
+    setLead(l => ({
+      ...l,
+      problem,
+      detail: hasDetail ? null : null
+    }));
+    advance(hasDetail ? 3 : 4);
+  };
+  const pickDetail = detail => {
+    setLead(l => ({
+      ...l,
+      detail
+    }));
+    advance(4);
+  };
+  const backFrom4 = () => {
+    const hasDetail = !!DETAILS[lead.problem];
+    back(hasDetail ? 3 : 2);
+  };
+  const submitAsAuthedHomeowner = async () => {
+    if (submitting) return;
+    setSubmitting(true);
+    setSubmitError('');
+    try {
+      const res = await fetch('/api/leads', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + authToken
+        },
+        body: JSON.stringify({
+          service: lead.trade,
+          job_title: lead.problem || null,
+          description: lead.detail || null,
+          urgency: lead.urgency || null,
+          property_type: lead.propertyType || null,
+          availability: lead.availability || null
+        })
+      });
+      if (res.status === 401) {
+        localStorage.clear();
+        window.location.href = 'login.html?session=expired';
+        return;
+      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setSubmitError(data.error || 'Could not submit your request. Please try again.');
+        setSubmitting(false);
+        return;
+      }
+      window.location.href = 'homeowner-dashboard.html?newJob=1';
+    } catch (err) {
+      setSubmitError('Could not connect. Please try again.');
+      setSubmitting(false);
+    }
+  };
+  const handleStep4Continue = () => {
+    if (isAuthedHomeowner) {
+      submitAsAuthedHomeowner();
+    } else {
+      advance(5);
+    }
+  };
+  const stepEl = (() => {
+    switch (currentStep) {
+      case 1:
+        return React.createElement(Step1, {
+          onPick: pickTrade
+        });
+      case 2:
+        return React.createElement(Step2, {
+          trade: lead.trade,
+          onPick: pickProblem,
+          onBack: () => back(1)
+        });
+      case 3:
+        return React.createElement(Step3, {
+          problem: lead.problem,
+          onPick: pickDetail,
+          onBack: () => back(2)
+        });
+      case 4:
+        return React.createElement(Step4, {
+          lead: lead,
+          setLead: setLead,
+          onContinue: handleStep4Continue,
+          onBack: backFrom4,
+          submitting: submitting,
+          submitError: submitError,
+          ctaLabel: isAuthedHomeowner ? submitting ? 'Submitting…' : 'Submit request' : 'Continue'
+        });
+      case 5:
+        return React.createElement(Step5, {
+          lead: lead,
+          setLead: setLead,
+          onSubmit: () => {
+            window.location.href = 'homeowner-dashboard.html?newJob=1';
+          },
+          onBack: () => back(4)
+        });
+      default:
+        return null;
+    }
+  })();
+  return React.createElement("div", {
+    className: "page"
+  }, React.createElement("a", {
+    className: "funnel-brand",
+    href: "/"
+  }, "Urban", React.createElement("span", {
+    className: "r"
+  }, "Fix")), React.createElement("div", {
+    className: "shell"
+  }, React.createElement("div", {
+    className: "card"
+  }, React.createElement(ProgressBar, {
+    step: currentStep,
+    total: TOTAL_STEPS
+  }), React.createElement("div", {
+    className: "card-body"
+  }, React.createElement("div", {
+    key: currentStep,
+    className: 'step-wrap ' + direction
+  }, stepEl)))));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App, null));
   </script>
 </body>
 </html>

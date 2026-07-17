@@ -130,6 +130,42 @@
             font-weight: 500;
         }
 
+        .login-links {
+            display: grid;
+            gap: 8px;
+            margin-top: 18px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #6C665D;
+        }
+
+        .login-links a {
+            color: var(--orange);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .login-links a:hover {
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .form-error {
+            display: none;
+            margin: -4px 0 18px;
+            padding: 12px 14px;
+            border: 1px solid rgba(231, 76, 60, 0.45);
+            border-radius: 8px;
+            background: #FEF2F2;
+            color: #991B1B;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .form-error.show {
+            display: block;
+        }
+
         .btn {
             display: block;
             width: 100%;
@@ -198,7 +234,7 @@
         }
 
         .toast.error {
-            border-left: 4px solid #E74C3C;
+            box-shadow: inset 0 0 0 1px rgba(231, 76, 60, 0.75), 0 10px 40px rgba(0,0,0,0.15);
         }
         .btn:active { transform: scale(0.98); }
     </style>
@@ -210,19 +246,27 @@
             <a href="index.html" class="logo">Urban<span class="accent">Fix</span></a>
             <p class="subtitle">Welcome back.</p>
 
-            <div class="input-group">
-                <label>Email Address</label>
-                <input type="email" id="email" placeholder="mike@example.com" onkeydown="if(event.key === 'Enter') handleLogin()">
+            <form id="login-form" onsubmit="event.preventDefault(); handleLogin();">
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" autocomplete="email" placeholder="mike@example.com" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" autocomplete="current-password" placeholder="Password" required>
+                </div>
+
+                <a href="forgot-password.html" class="forgot-link">Forgot password?</a>
+                <div id="login-error" class="form-error" role="alert"></div>
+
+                <button type="submit" class="btn" id="login-btn">Sign In</button>
+            </form>
+
+            <div class="login-links">
+                <span>Need a contractor? <a href="intake-funnel.html">Start a project</a></span>
+                <span>Contractor? <a href="signup.html">Create an account</a></span>
             </div>
-
-            <div class="input-group">
-                <label>Password</label>
-                <input type="password" id="password" placeholder="••••••••" onkeydown="if(event.key === 'Enter') handleLogin()">
-            </div>
-
-            <a href="forgot-password.html" class="forgot-link">Forgot password?</a>
-
-            <button class="btn" id="login-btn" onclick="handleLogin()">Sign In</button>
             
             <a href="index.html" class="back-link">&larr; Back to UrbanFix Home</a>
         </div>
@@ -250,12 +294,25 @@
             }, 3800);
         }
 
+        function showLoginError(message) {
+            const el = document.getElementById('login-error');
+            el.textContent = message;
+            el.classList.add('show');
+        }
+
+        function clearLoginError() {
+            const el = document.getElementById('login-error');
+            el.textContent = '';
+            el.classList.remove('show');
+        }
+
         async function handleLogin() {
             const email    = document.getElementById('email').value.trim();
             const password = document.getElementById('password').value;
+            clearLoginError();
 
             if (!email || !password) {
-                showToast('Please enter both email and password.');
+                showLoginError('Please enter both email and password.');
                 return;
             }
 
@@ -289,11 +346,13 @@
                         window.location.href = 'index.html';
                     }
                 } else {
+                    showLoginError(data.error || 'Login failed.');
                     showToast(data.error || 'Login failed.');
                 }
             } catch (err) {
                 console.error(err);
-                showToast('Could not connect to the server. Is it running?');
+                showLoginError('Could not connect to the server. Please try again.');
+                showToast('Could not connect to the server. Please try again.');
             } finally {
                 btn.disabled = false;
                 btn.textContent = 'Sign In';

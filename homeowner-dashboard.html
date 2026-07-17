@@ -75,7 +75,7 @@
         /* ── LEAD CARDS ── */
         .lead-card {
             background: #fff;
-            border-left: 4px solid var(--orange); border-radius: 12px;
+            border: 1px solid var(--border); border-radius: 12px;
             padding: 22px 24px; margin-bottom: 14px;
             box-shadow: var(--uf-shadow-sm);
             transition: box-shadow 0.18s;
@@ -151,32 +151,8 @@
             transition: opacity 0.3s var(--uf-ease), transform 0.3s var(--uf-ease); max-width: 320px;
         }
         .toast.show { transform: translateY(0); opacity: 1; }
-        .toast.success { border-left: 4px solid #2ECC71; }
-        .toast.error   { border-left: 4px solid #E74C3C; }
-
-        /* ── Job stage progress bar ── */
-        .job-progress {
-            margin-top: 14px;
-        }
-        .job-progress-label {
-            display: flex; align-items: center; justify-content: space-between;
-            font-size: 0.72rem; font-weight: 600; color: var(--muted);
-            margin-bottom: 6px;
-            letter-spacing: 0.04em; text-transform: uppercase;
-        }
-        .job-progress-track {
-            height: 6px;
-            background: var(--border);
-            border-radius: 3px;
-            overflow: hidden;
-        }
-        .job-progress-fill {
-            height: 100%;
-            width: 0%;
-            border-radius: 3px;
-            background: linear-gradient(90deg, var(--orange), #E8823A);
-            transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-        }
+        .toast.success { box-shadow: inset 0 0 0 1px rgba(46, 204, 113, 0.7), 0 8px 30px rgba(20,18,16,0.15); }
+        .toast.error   { box-shadow: inset 0 0 0 1px rgba(231, 76, 60, 0.7), 0 8px 30px rgba(20,18,16,0.15); }
 
         /* ── Inline icons on lead-meta (replaces emojis) ── */
         .meta-icon {
@@ -417,36 +393,6 @@
         return `<div class="lead-pending-hint">Waiting for a contractor to accept your request. We'll email you the moment they do.</div>`;
     }
 
-    // Job-stage % mapping for the progress bar
-    function stageProgressPct(status) {
-        const map = {
-            'New':         15,
-            'Open':        15,
-            'declined':    0,
-            'Matched':     35,
-            'Accepted':    55,
-            'Scheduled':   70,
-            'In Progress': 85,
-            'Complete':    100,
-            'Completed':   100,
-        };
-        return map[status] != null ? map[status] : 15;
-    }
-    function stageLabel(status) {
-        const map = {
-            'New':         'Looking for a contractor',
-            'Open':        'Looking for a contractor',
-            'declined':    'Resubmit needed',
-            'Matched':     'Contractor accepted',
-            'Accepted':    'Contractor accepted',
-            'Scheduled':   'Visit scheduled',
-            'In Progress': 'Work in progress',
-            'Complete':    'Completed',
-            'Completed':   'Completed',
-        };
-        return map[status] || status || 'In review';
-    }
-
     // Meta icons (SVG, no emojis)
     const ICONS = {
         pin:        '<svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>',
@@ -472,9 +418,8 @@
         }
         wrap.innerHTML = userLeads.map((l, idx) => {
             const delayN = Math.min(idx + 1, 5);
-            const pct = stageProgressPct(l.status);
             return `
-            <div class="lead-card uf-animate-in uf-animate-in-delay-${delayN}" data-stage-pct="${pct}">
+            <div class="lead-card uf-animate-in uf-animate-in-delay-${delayN}">
                 <div class="lead-card-header">
                     <div>
                         <div class="lead-service">${escHtml(l.service)}</div>
@@ -490,26 +435,10 @@
                     <span>${ICONS.calendar}${parseDate(l.createdAt || l.created_at).toLocaleDateString()}</span>
                 </div>
                 ${l.description ? `<div class="lead-desc">${escHtml(l.description).slice(0, 160)}${l.description.length > 160 ? '…' : ''}</div>` : ''}
-                <div class="job-progress">
-                    <div class="job-progress-label">
-                        <span>${escHtml(stageLabel(l.status))}</span>
-                        <span>${pct}%</span>
-                    </div>
-                    <div class="job-progress-track"><div class="job-progress-fill"></div></div>
-                </div>
                 ${customerStatusTrack(l.status)}
                 ${leadAction(l)}
             </div>`;
         }).join('');
-
-        // Animate the progress fills on next frame so the transition plays
-        requestAnimationFrame(() => {
-            wrap.querySelectorAll('.lead-card').forEach(card => {
-                const pct = card.dataset.stagePct || 0;
-                const fill = card.querySelector('.job-progress-fill');
-                if (fill) fill.style.width = pct + '%';
-            });
-        });
     }
 
     function logout() {

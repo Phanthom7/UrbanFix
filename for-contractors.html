@@ -160,49 +160,6 @@
                 0 16px 40px -16px rgba(20, 18, 16, 0.18);
         }
 
-        /* ── PRICING ── */
-        .pricing { background: linear-gradient(180deg, var(--ink) 0%, #36180A 100%); color: var(--cream); }
-        .pricing .section-title { color: var(--cream); }
-        .pricing .section-sub { color: var(--muted-dark); }
-        .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; align-items: start; }
-        .price-card {
-            background: var(--ink-light); border: 1px solid rgba(200,90,42,0.22);
-            border-radius: 16px; padding: 36px 28px; position: relative; transition: border-color var(--uf-dur-fast) var(--uf-ease);
-        }
-        .price-card:hover { border-color: rgba(200,90,42,0.5); }
-        .price-card.popular {
-            border-color: var(--orange);
-            background: #25211D;
-            transform: scale(1.04);
-        }
-        .popular-tag {
-            position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
-            background: var(--orange); color: #fff;
-            padding: 4px 14px; border-radius: 100px;
-            font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
-        }
-        .plan-label { font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; }
-        .plan-amount { font-family: var(--font-heading); font-size: 3rem; color: var(--orange); }
-        .plan-amount span { font-family: var(--font-body); font-size: 0.9rem; color: var(--muted-dark); font-weight: 400; }
-        .plan-tagline { font-size: 0.85rem; color: var(--muted-dark); margin: 8px 0 28px; min-height: 40px; }
-        .plan-items { list-style: none; margin-bottom: 32px; }
-        .plan-items li {
-            display: flex; gap: 10px; align-items: flex-start;
-            padding: 10px 0; border-bottom: 1px solid var(--border-dark);
-            font-size: 0.88rem;
-        }
-        .plan-items li:last-child { border-bottom: none; }
-        .plan-items li::before { content: '✓'; color: var(--orange); font-weight: 700; flex-shrink: 0; }
-        .plan-btn {
-            display: block; width: 100%; padding: 14px; text-align: center;
-            border-radius: 999px; font-weight: 700; font-size: 0.95rem;
-            text-decoration: none; transition: background var(--uf-dur-fast) var(--uf-ease), border-color var(--uf-dur-fast) var(--uf-ease); cursor: pointer; border: none;
-        }
-        .plan-btn-primary { background: var(--orange); color: #fff; }
-        .plan-btn-primary:hover { background: var(--orange-hover); }
-        .plan-btn-outline { background: transparent; color: var(--cream); border: 1px solid rgba(255,255,255,0.2); }
-        .plan-btn-outline:hover { border-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.05); }
-
         /* ── TESTIMONIAL ── */
         .contractor-quote { background: var(--orange); color: #fff; text-align: center; }
         .cq-inner { max-width: 760px; margin: 0 auto; }
@@ -243,7 +200,6 @@
         <a href="index.html" class="logo">Urban<span class="r">Fix</span></a>
         <div class="nav-links">
             <a href="#features" class="nav-link">Features</a>
-            <a href="#pricing" class="nav-link">Pricing</a>
             <a href="login.html" class="nav-link">Sign In</a>
             <a href="signup.html" class="nav-btn">Start Free Trial</a>
         </div>
@@ -385,7 +341,7 @@
                         <ul class="feature-checks">
                             <li>Materials + labor + SC tax auto-calculated</li>
                             <li>Professional PDF output — no Word docs</li>
-                            <li>Stripe payment collection (Pro+)</li>
+                            <li>Track quote acceptance job by job</li>
                         </ul>
                     </div>
                     <div class="feature-visual" aria-hidden="true"><div class="feature-visual-core">
@@ -420,66 +376,12 @@
     </section>
     -->
 
-    <!-- Pricing -->
-    <section id="pricing" class="section pricing" style="scroll-margin-top: 104px;">
-        <div class="container">
-            <div class="section-label">Pricing</div>
-            <h2 class="section-title">Simple, transparent pricing.</h2>
-            <p class="section-sub">Start with a 14-day free trial. No credit card required.</p>
-            <div class="pricing-grid">
-                <!-- Starter -->
-                <div class="price-card">
-                    <div class="plan-label">Starter</div>
-                    <div class="plan-amount">$29<span>/mo</span></div>
-                    <div class="plan-tagline">For the solo pro just getting organized.</div>
-                    <ul class="plan-items">
-                        <li>Up to 20 active jobs</li>
-                        <li>Job Pipeline (Kanban)</li>
-                        <li>Client history</li>
-                        <li>Quote Builder</li>
-                    </ul>
-                    <a href="signup.html?plan=Starter" class="plan-btn plan-btn-outline">Start Free Trial</a>
-                </div>
-                <!-- Pro -->
-                <div class="price-card popular">
-                    <div class="popular-tag">Most Popular</div>
-                    <div class="plan-label">Pro</div>
-                    <div class="plan-amount">$69<span>/mo</span></div>
-                    <div class="plan-tagline">Everything you need to run a full-time business.</div>
-                    <ul class="plan-items">
-                        <li><strong>Unlimited active jobs</strong></li>
-                        <li><strong>Invoicing &amp; Payments</strong></li>
-                        <li>Earnings Analytics</li>
-                        <li>AI Quote Estimator (Beta)</li>
-                        <li>Homeowner Lead Marketplace</li>
-                    </ul>
-                    <a href="signup.html?plan=Pro" class="plan-btn plan-btn-primary">Start Free Trial</a>
-                </div>
-                <!-- Business -->
-                <div class="price-card">
-                    <div class="plan-label">Business</div>
-                    <div class="plan-amount">$129<span>/mo</span></div>
-                    <div class="plan-tagline">For small crews ready to scale up.</div>
-                    <ul class="plan-items">
-                        <li>Everything in Pro</li>
-                        <li>Up to 5 team members</li>
-                        <li>Crew Scheduling</li>
-                        <li>Demand Forecasting</li>
-                        <li>API Access</li>
-                    </ul>
-                    <a href="signup.html?plan=Elite" class="plan-btn plan-btn-outline">Start Free Trial</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <footer>
         <div class="container">
             <a href="index.html" class="footer-logo">Urban<span class="r">Fix</span></a>
             <div class="footer-links">
                 <a href="index.html">For Homeowners</a>
                 <a href="#features">Features</a>
-                <a href="#pricing">Pricing</a>
                 <a href="login.html">Sign In</a>
                 <a href="signup.html">Start Free Trial</a>
             </div>
