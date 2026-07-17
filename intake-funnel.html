@@ -548,6 +548,7 @@
       outline: none;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
+    textarea.input { height: auto; min-height: 120px; padding: 12px 14px; resize: vertical; font-family: inherit; line-height: 1.5; }
     .input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(200,90,42,0.12); }
     .input.has-error { border-color: var(--error); }
     .input.has-success { padding-right: 38px; }
@@ -818,8 +819,8 @@ const TRADES = [{
   key: 'Cleaning',
   icon: 'ti-sparkles'
 }, {
-  key: 'General',
-  icon: 'ti-tool'
+  key: 'Roofing',
+  icon: 'ti-home'
 }];
 const TRADE_ICON = Object.fromEntries(TRADES.map(t => [t.key, t.icon]));
 const PROBLEMS = {
@@ -830,7 +831,7 @@ const PROBLEMS = {
   Painting: ['Interior painting', 'Exterior painting', 'Ceiling repair', 'Trim & molding', 'Deck staining', 'Color consultation'],
   Landscaping: ['Lawn mowing', 'Tree trimming', 'Garden design', 'Sprinkler system', 'Mulching', 'Drainage issue'],
   Cleaning: ['Deep clean', 'Move-out clean', 'Post-construction', 'Window cleaning', 'Carpet cleaning', 'Regular housekeeping'],
-  General: ['Handyman visit', 'Assembly & installation', 'Pressure washing', 'Gutter cleaning', 'Smart home setup', 'Other']
+  Roofing: ['Roof leak', 'Missing/damaged shingles', 'Full roof replacement', 'Gutter or flashing issue', 'Roof inspection', 'Other']
 };
 const DETAILS = {
   'Leaky faucet': ['Kitchen', 'Bathroom', 'Outdoor', 'Multiple'],
@@ -849,6 +850,7 @@ const DETAILS = {
 };
 const URGENCIES = ['Emergency (today)', 'This week', 'Within a month', 'Just planning'];
 const PROPS = ['House', 'Condo', 'Apartment', 'Commercial'];
+const BUDGETS = ['$200–500', '$500–1,500', '$1,500+', 'Not sure yet'];
 const TIMES = [{
   key: 'Morning',
   label: 'Morning (8am–12pm)',
@@ -1132,6 +1134,35 @@ function Step2({
   onPick,
   onBack
 }) {
+  if (trade === 'Other') {
+    const [text, setText] = useState('');
+    return React.createElement("div", null, React.createElement("div", {
+      className: "head-row"
+    }, React.createElement(BackBtn, {
+      onClick: onBack
+    }), React.createElement("h1", {
+      className: "heading-xl",
+      style: {
+        margin: 0
+      }
+    }, "Tell us what you need")), React.createElement("p", {
+      className: "field-sub"
+    }, "Describe the job in your own words — we'll match you with the right pro."), React.createElement("div", {
+      className: "field"
+    }, React.createElement("div", {
+      className: "input-wrap"
+    }, React.createElement("textarea", {
+      className: "input",
+      rows: 5,
+      placeholder: "e.g. My kitchen sink has been leaking for a week and I think the pipe under it needs replacing.",
+      value: text,
+      onChange: e => setText(e.target.value)
+    }))), React.createElement("button", {
+      className: "btn-primary",
+      disabled: !text.trim(),
+      onClick: () => onPick(text.trim())
+    }, React.createElement("span", null, "Continue")));
+  }
   return React.createElement("div", null, React.createElement("div", {
     className: "head-row"
   }, React.createElement(BackBtn, {
@@ -1196,6 +1227,10 @@ function Step4({
     times: [],
     flexible: false
   };
+  const isPresetBudget = BUDGETS.includes(lead.budgetRange);
+  const isCustomBudget = !!lead.budgetRange && !isPresetBudget;
+  const [showCustomBudget, setShowCustomBudget] = useState(isCustomBudget);
+  const [customBudgetValue, setCustomBudgetValue] = useState(isCustomBudget ? lead.budgetRange.replace(/[^0-9.]/g, '') : '');
   const anyChoice = a.days?.length || a.times?.length || a.flexible;
   const summary = anyChoice ? (() => {
     const days = a.days.map(k => {
@@ -1246,6 +1281,54 @@ function Step4({
       propertyType: p
     })
   }, p)))), React.createElement("div", {
+    className: "section"
+  }, React.createElement("p", {
+    className: "field-label"
+  }, "What's your budget? (optional)"), React.createElement("div", {
+    className: "chip-row"
+  }, React.createElement("button", {
+    key: "custom",
+    className: 'chip-inline' + (showCustomBudget ? ' selected' : ''),
+    onClick: () => {
+      setShowCustomBudget(true);
+      setLead({
+        ...lead,
+        budgetRange: customBudgetValue ? '$' + customBudgetValue : null
+      });
+    }
+  }, "Enter amount"), BUDGETS.map(b => React.createElement("button", {
+    key: b,
+    className: 'chip-inline' + (!showCustomBudget && lead.budgetRange === b ? ' selected' : ''),
+    onClick: () => {
+      setShowCustomBudget(false);
+      setLead({
+        ...lead,
+        budgetRange: b
+      });
+    }
+  }, b))), showCustomBudget && React.createElement("div", {
+    className: "field",
+    style: {
+      marginTop: 10
+    }
+  }, React.createElement("div", {
+    className: "input-wrap"
+  }, React.createElement("input", {
+    className: "input",
+    type: "number",
+    min: "0",
+    inputMode: "numeric",
+    placeholder: "e.g. 150",
+    value: customBudgetValue,
+    onChange: e => {
+      const v = e.target.value;
+      setCustomBudgetValue(v);
+      setLead({
+        ...lead,
+        budgetRange: v ? '$' + v : null
+      });
+    }
+  })))), React.createElement("div", {
     className: "section"
   }, React.createElement("p", {
     className: "field-label"
@@ -1321,6 +1404,7 @@ function Step5({
           description: lead.detail || null,
           urgency: lead.urgency || null,
           property_type: lead.propertyType || null,
+          budget_range: lead.budgetRange || null,
           zip_code: zip,
           availability: lead.availability || null
         })
@@ -1497,7 +1581,7 @@ function Step5({
 function App() {
   const initialTrade = (() => {
     const p = new URLSearchParams(window.location.search).get('trade');
-    return TRADES.some(t => t.key === p) ? p : null;
+    return (TRADES.some(t => t.key === p) || p === 'Other') ? p : null;
   })();
   const authToken = localStorage.getItem('urbanfix_token');
   const authRole = localStorage.getItem('urbanfix_role');
@@ -1512,6 +1596,7 @@ function App() {
     detail: null,
     urgency: null,
     propertyType: null,
+    budgetRange: null,
     availability: {
       days: [],
       times: [],
@@ -1576,6 +1661,7 @@ function App() {
           description: lead.detail || null,
           urgency: lead.urgency || null,
           property_type: lead.propertyType || null,
+          budget_range: lead.budgetRange || null,
           availability: lead.availability || null
         })
       });

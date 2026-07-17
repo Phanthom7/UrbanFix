@@ -189,6 +189,9 @@
             font-size: 1.4rem; margin-bottom: 6px;
         }
         .quote-card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 28px; }
+        .quote-card .describe-link { margin: 16px 0 0; font-size: 0.85rem; color: var(--muted); }
+        .quote-card .describe-link a { color: var(--orange); font-weight: 600; text-decoration: none; }
+        .quote-card .describe-link a:hover { text-decoration: underline; }
         .nav-btn:active { transform: scale(0.98); }
 
         .trade-picker { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -397,7 +400,7 @@
         <a href="/" class="logo">Urban<span class="r">Fix</span></a>
         <div class="nav-links">
             <a href="#how" class="nav-link">How it Works</a>
-            <a href="login.html" class="nav-link" id="nav-auth-link">Sign In</a>
+            <a href="login.html" class="nav-link" id="nav-auth-link">View Your Projects</a>
             <a href="for-contractors.html" class="nav-btn"><span class="nav-btn-full">Are you a contractor?</span><span class="nav-btn-short">For contractors</span></a>
         </div>
     </nav>
@@ -455,8 +458,9 @@
                     <a class="trade-pick" href="intake-funnel.html?trade=Painting"><span class="tp-icon"><i class="ti ti-brush"></i></span><span>Painting</span></a>
                     <a class="trade-pick" href="intake-funnel.html?trade=Landscaping"><span class="tp-icon"><i class="ti ti-plant"></i></span><span>Landscaping</span></a>
                     <a class="trade-pick" href="intake-funnel.html?trade=Cleaning"><span class="tp-icon"><i class="ti ti-sparkles"></i></span><span>Cleaning</span></a>
-                    <a class="trade-pick" href="intake-funnel.html?trade=General"><span class="tp-icon"><i class="ti ti-tool"></i></span><span>General</span></a>
+                    <a class="trade-pick" href="intake-funnel.html?trade=Roofing"><span class="tp-icon"><i class="ti ti-home"></i></span><span>Roofing</span></a>
                 </div>
+                <p class="describe-link"><a href="intake-funnel.html?trade=Other">Don't see your problem? Describe it to us</a></p>
             </div>
             </div>
         </div>
