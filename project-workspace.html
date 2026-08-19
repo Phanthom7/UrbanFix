@@ -440,6 +440,33 @@
       border-bottom: 1px solid var(--border-soft);
     }
     .docs-row:last-child { border-bottom: none; }
+    /* Bill rows carry several actions; keep them in the row's third grid cell
+       instead of spilling into new columns. */
+    .bill-actions { display: flex; align-items: center; gap: 6px; justify-content: flex-end; }
+    /* Text-labelled sibling of .docs-download, which is a fixed 36px icon box. */
+    .bill-btn {
+      height: 34px; padding: 0 12px; border-radius: 8px;
+      background: #fff; border: 1px solid var(--border);
+      display: inline-flex; align-items: center; justify-content: center;
+      color: var(--muted); text-decoration: none;
+      font: inherit; font-size: 0.8rem; font-weight: 600;
+      white-space: nowrap; cursor: pointer;
+    }
+    .bill-btn:hover { color: var(--orange); border-color: var(--orange); background: var(--orange-light); }
+    .bill-btn:disabled { opacity: .55; cursor: default; }
+    .bill-edit { padding: 0 18px 14px; }
+    .bill-edit-row { display: flex; gap: 6px; margin-top: 6px; align-items: center; }
+    .bill-edit-row input, .bill-edit-row select {
+      font: inherit; font-size: 0.85rem; padding: 7px 9px;
+      border: 1px solid var(--border-soft); border-radius: 8px; background: #fff; min-width: 0;
+    }
+    .bill-edit-row input[data-field="description"] { flex: 2; }
+    .bill-edit-row select { flex: 1; }
+    .bill-edit-row input[data-field="amount"] { width: 88px; flex: none; }
+    @media (max-width: 640px) {
+      .bill-edit-row { flex-wrap: wrap; }
+      .bill-edit-row input[data-field="description"] { flex: 1 0 100%; }
+    }
     .docs-icon {
       width: 38px; height: 38px;
       background: var(--orange-light); color: var(--orange);
@@ -2079,11 +2106,11 @@
         statusHtml = '<span class="docs-cat">Could not read this one</span>';
       }
       const fixBtn = (isContractor && r.status === 'extracted')
-        ? `<button class="docs-download" onclick="toggleBillEdit('${id}')">Fix items</button>` : '';
+        ? `<button class="bill-btn" onclick="toggleBillEdit('${id}')">Fix items</button>` : '';
       const rescanBtn = isContractor
-        ? `<button class="docs-download" onclick="rescanReceipt('${id}', this)">Rescan</button>` : '';
+        ? `<button class="bill-btn" onclick="rescanReceipt('${id}', this)">Rescan</button>` : '';
       const dl = r.download_url
-        ? `<a class="docs-download" href="${escHtml(r.download_url)}" target="_blank" rel="noopener">View</a>` : '';
+        ? `<a class="bill-btn" href="${escHtml(r.download_url)}" target="_blank" rel="noopener">View</a>` : '';
       return `
         <div class="docs-row">
           <div class="docs-icon">RCT</div>
@@ -2091,7 +2118,7 @@
             <div class="docs-name">${escHtml(r.name)}</div>
             <div class="docs-sub">${statusHtml}</div>
           </div>
-          ${fixBtn}${rescanBtn}${dl}
+          <div class="bill-actions">${fixBtn}${rescanBtn}${dl}</div>
         </div>
         <div class="bill-edit" id="bill-edit-${id}" hidden></div>`;
     }).join('');
@@ -2115,13 +2142,13 @@
   // ── Inline line item editor (contractor only) ──
   function billEditRowHtml(it) {
     return `
-      <div class="bill-edit-row" style="display:flex;gap:6px;margin-top:6px;">
-        <input type="text" data-field="description" value="${it ? escHtml(it.description) : ''}" placeholder="Item" style="flex:2;min-width:0;">
-        <select data-field="category" style="flex:1;">
+      <div class="bill-edit-row">
+        <input type="text" data-field="description" value="${it ? escHtml(it.description) : ''}" placeholder="Item">
+        <select data-field="category">
           ${BILL_CATS.map(c => `<option${it && c === it.category ? ' selected' : ''}>${escHtml(c)}</option>`).join('')}
         </select>
-        <input type="number" step="0.01" min="0" data-field="amount" value="${it ? (it.amount_cents / 100).toFixed(2) : ''}" placeholder="0.00" style="width:90px;">
-        <button class="docs-download" onclick="this.parentElement.remove()">Remove</button>
+        <input type="number" step="0.01" min="0" data-field="amount" value="${it ? (it.amount_cents / 100).toFixed(2) : ''}" placeholder="0.00">
+        <button class="bill-btn" onclick="this.parentElement.remove()">Remove</button>
       </div>`;
   }
 
@@ -2132,9 +2159,9 @@
     const r = billState.receipts.find(x => x.document_id === docId);
     if (!r || r.status !== 'extracted') return;
     box.innerHTML = r.data.line_items.map(billEditRowHtml).join('')
-      + `<div style="margin-top:8px;display:flex;gap:8px;">
-           <button class="docs-download" onclick="addBillEditRow('${escHtml(docId)}')">Add item</button>
-           <button class="docs-upload-btn" style="padding:7px 12px;font-size:0.8rem;" onclick="saveBillEdit('${escHtml(docId)}', this)">Save</button>
+      + `<div style="margin-top:10px;display:flex;gap:8px;">
+           <button class="bill-btn" onclick="addBillEditRow('${escHtml(docId)}')">Add item</button>
+           <button class="bill-btn" style="background:var(--orange);border-color:var(--orange);color:#fff;" onclick="saveBillEdit('${escHtml(docId)}', this)">Save</button>
          </div>`;
     box.hidden = false;
   }

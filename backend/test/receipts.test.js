@@ -48,6 +48,22 @@ test('normalizeExtraction fills missing total from line item sum', () => {
     assert.equal(out.vendor, null);
 });
 
+test('normalizeExtraction re-adds tax when total is missing', () => {
+    // A contractor edit sends total: null so the receipt total follows the
+    // edited items. Tax still has to land in that total, or the bill shows
+    // items + tax that do not add up to the stated total.
+    const out = normalizeExtraction({
+        is_receipt: true, vendor: 'Lowes', purchase_date: null,
+        subtotal: null, tax: 4.20, total: null,
+        line_items: [
+            { description: 'Lumber', quantity: 10, unit_price: 6, amount: 60, category: 'Materials' },
+            { description: 'Haul away', quantity: null, unit_price: null, amount: 10, category: 'Disposal' },
+        ],
+    });
+    assert.equal(out.tax_cents, 420);
+    assert.equal(out.total_cents, 7420);
+});
+
 test('normalizeExtraction drops invalid items and unknown categories fall back to Other', () => {
     const out = normalizeExtraction({
         is_receipt: true, vendor: 'X', purchase_date: null,

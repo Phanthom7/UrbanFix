@@ -31,6 +31,7 @@ function normalizeExtraction(raw) {
     if (!items.length) throw new Error('no_line_items');
 
     const itemSum = items.reduce((sum, it) => sum + it.amount_cents, 0);
+    const tax = toCents(raw.tax);
     const total = toCents(raw.total);
 
     return {
@@ -40,8 +41,11 @@ function normalizeExtraction(raw) {
             ? raw.purchase_date.trim().slice(0, 40) : null,
         currency: 'USD',
         subtotal_cents: toCents(raw.subtotal),
-        tax_cents: toCents(raw.tax),
-        total_cents: total === null ? itemSum : total,
+        tax_cents: tax,
+        // No stated total (contractor edits send null so the total follows the
+        // edited items): rebuild it as items + tax, so a bill never shows an
+        // items line and a tax line that don't add up to its own total.
+        total_cents: total === null ? itemSum + (tax || 0) : total,
         line_items: items,
     };
 }
