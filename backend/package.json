@@ -11,6 +11,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@anthropic-ai/sdk": "^0.117.1",
     "bcryptjs": "^3.0.3",
     "busboy": "^1.6.0",
     "cors": "^2.8.6",
