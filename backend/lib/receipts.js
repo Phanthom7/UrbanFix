@@ -46,4 +46,42 @@ function normalizeExtraction(raw) {
     };
 }
 
-module.exports = { ITEM_CATEGORIES, normalizeExtraction };
+// Aggregates normalized extractions into one itemized bill.
+// receipts: [{ document_id, data }] where data is a normalizeExtraction result.
+function consolidateReceipts(receipts) {
+    const byCategory = new Map();
+    let grandTotal = 0;
+    let taxTotal = 0;
+
+    for (const r of receipts) {
+        grandTotal += r.data.total_cents;
+        taxTotal += r.data.tax_cents || 0;
+        for (const it of r.data.line_items) {
+            if (!byCategory.has(it.category)) {
+                byCategory.set(it.category, { category: it.category, amount_cents: 0, items: [] });
+            }
+            const bucket = byCategory.get(it.category);
+            bucket.amount_cents += it.amount_cents;
+            bucket.items.push({
+                description: it.description,
+                amount_cents: it.amount_cents,
+                quantity: it.quantity,
+                vendor: r.data.vendor,
+                document_id: r.document_id,
+            });
+        }
+    }
+
+    const categories = [...byCategory.values()].sort((a, b) => b.amount_cents - a.amount_cents);
+    for (const c of categories) c.items.sort((a, b) => b.amount_cents - a.amount_cents);
+
+    return {
+        receipt_count: receipts.length,
+        items_subtotal_cents: categories.reduce((s, c) => s + c.amount_cents, 0),
+        tax_total_cents: taxTotal,
+        grand_total_cents: grandTotal,
+        categories,
+    };
+}
+
+module.exports = { ITEM_CATEGORIES, normalizeExtraction, consolidateReceipts };
