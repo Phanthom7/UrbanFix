@@ -948,6 +948,7 @@
 <nav class="ws-tabs">
   <button class="ws-tab active" data-tab="messages" onclick="switchTab('messages')">Messages</button>
   <button class="ws-tab" data-tab="documents" onclick="switchTab('documents')">Documents</button>
+  <button class="ws-tab" data-tab="bill" onclick="switchTab('bill')">Bill</button>
   <button class="ws-tab" data-tab="plan" onclick="switchTab('plan')">Plan</button>
 </nav>
 
@@ -992,6 +993,25 @@
       <div id="docs-list">
         <div class="empty">Loading…</div>
       </div>
+    </div>
+  </section>
+
+  <!-- ── BILL ── -->
+  <section class="ws-panel" id="panel-bill">
+    <div class="ws-card">
+      <div class="docs-toolbar">
+        <span class="docs-toolbar-title">Itemized bill</span>
+        <span class="docs-sub" id="bill-subtitle"></span>
+      </div>
+      <div id="bill-summary">
+        <div class="empty">Loading…</div>
+      </div>
+    </div>
+    <div class="ws-card" id="bill-receipts-card" style="margin-top: 16px;">
+      <div class="docs-toolbar">
+        <span class="docs-toolbar-title">Receipts behind this bill</span>
+      </div>
+      <div id="bill-receipts"></div>
     </div>
   </section>
 
@@ -1425,6 +1445,8 @@
       loadMessages();
     } else if (targetTab === 'documents') {
       loadDocs();
+    } else if (targetTab === 'bill') {
+      loadBill();
     } else if (targetTab === 'plan') {
       loadPlan();
     }
@@ -1963,6 +1985,204 @@
       e.target.value = '';
     }
   });
+
+  /* ══ BILL TAB ══ */
+  // The bill is computed live from every scanned receipt on the job. Both
+  // sides always see the same numbers; there is no draft or publish step.
+  const billState = { summary: null, receipts: [] };
+  const BILL_CATS = ['Materials', 'Labor', 'Equipment rental', 'Permits & fees', 'Disposal', 'Other'];
+
+  function fmtMoney(cents) {
+    return (typeof cents === 'number') ? '$' + (cents / 100).toFixed(2) : '—';
+  }
+
+  async function loadBill() {
+    const wrap = document.getElementById('bill-summary');
+    try {
+      const res = await api('/api/jobs/' + encodeURIComponent(projectId) + '/bill');
+      if (!res || !res.ok) throw new Error('bill fetch failed');
+      const payload = await res.json();
+      billState.summary = payload.summary;
+      billState.receipts = payload.receipts;
+      renderBill();
+      renderBillReceipts();
+    } catch (err) {
+      console.warn('[bill] load failed', err);
+      wrap.innerHTML = '<div class="empty">Could not load the bill. Reload to try again.</div>';
+    }
+  }
+
+  function renderBill() {
+    const wrap = document.getElementById('bill-summary');
+    const sub = document.getElementById('bill-subtitle');
+    const s = billState.summary;
+    const urlByDoc = new Map(billState.receipts.map(r => [r.document_id, r.download_url]));
+
+    if (!s || !s.receipt_count) {
+      sub.textContent = '';
+      wrap.innerHTML = `<div class="empty">${project.role === 'contractor'
+        ? 'No scanned receipts yet. Upload receipts in the Documents tab and this bill builds itself.'
+        : 'No receipts on this job yet. As your contractor adds them, the itemized bill shows up here.'}</div>`;
+      return;
+    }
+    sub.textContent = 'Updates automatically as receipts are added.';
+
+    const sections = s.categories.map(c => `
+      <div style="margin-top:14px;">
+        <div class="docs-name" style="display:flex;justify-content:space-between;">
+          <span>${escHtml(c.category)}</span><span>${fmtMoney(c.amount_cents)}</span>
+        </div>
+        ${c.items.map(it => {
+          const url = urlByDoc.get(it.document_id);
+          const desc = escHtml(it.description)
+            + (it.vendor ? ` <span style="opacity:.6;">(${escHtml(it.vendor)})</span>` : '');
+          const linked = url
+            ? `<a href="${escHtml(url)}" target="_blank" rel="noopener" style="color:inherit;">${desc}</a>`
+            : desc;
+          return `<div class="docs-sub" style="display:flex;justify-content:space-between;padding:3px 0;">
+                    <span>${linked}</span><span>${fmtMoney(it.amount_cents)}</span>
+                  </div>`;
+        }).join('')}
+      </div>`).join('');
+
+    wrap.innerHTML = sections + `
+      <div style="margin-top:16px;border-top:1px solid rgba(0,0,0,.08);padding-top:10px;">
+        <div class="docs-sub" style="display:flex;justify-content:space-between;">
+          <span>Items</span><span>${fmtMoney(s.items_subtotal_cents)}</span></div>
+        <div class="docs-sub" style="display:flex;justify-content:space-between;">
+          <span>Tax</span><span>${fmtMoney(s.tax_total_cents)}</span></div>
+        <div class="docs-name" style="display:flex;justify-content:space-between;margin-top:4px;">
+          <span>Total across ${s.receipt_count} receipt${s.receipt_count === 1 ? '' : 's'}</span>
+          <span>${fmtMoney(s.grand_total_cents)}</span></div>
+      </div>`;
+  }
+
+  function renderBillReceipts() {
+    const wrap = document.getElementById('bill-receipts');
+    const card = document.getElementById('bill-receipts-card');
+    const isContractor = project.role === 'contractor';
+    if (!billState.receipts.length) {
+      card.style.display = 'none';
+      return;
+    }
+    card.style.display = '';
+    wrap.innerHTML = billState.receipts.map(r => {
+      const id = escHtml(r.document_id);
+      let statusHtml;
+      if (r.status === 'extracted') {
+        statusHtml = `<span>${escHtml(r.data.vendor || 'Unknown vendor')}</span>`
+          + (r.data.purchase_date ? `<span>· ${escHtml(r.data.purchase_date)}</span>` : '')
+          + `<span>· ${fmtMoney(r.data.total_cents)}</span>`
+          + `<span>· ${r.data.line_items.length} item${r.data.line_items.length === 1 ? '' : 's'}</span>`
+          + (r.edited ? '<span class="docs-cat">edited</span>' : '');
+      } else {
+        statusHtml = '<span class="docs-cat">Could not read this one</span>';
+      }
+      const fixBtn = (isContractor && r.status === 'extracted')
+        ? `<button class="docs-download" onclick="toggleBillEdit('${id}')">Fix items</button>` : '';
+      const rescanBtn = isContractor
+        ? `<button class="docs-download" onclick="rescanReceipt('${id}', this)">Rescan</button>` : '';
+      const dl = r.download_url
+        ? `<a class="docs-download" href="${escHtml(r.download_url)}" target="_blank" rel="noopener">View</a>` : '';
+      return `
+        <div class="docs-row">
+          <div class="docs-icon">RCT</div>
+          <div class="docs-meta">
+            <div class="docs-name">${escHtml(r.name)}</div>
+            <div class="docs-sub">${statusHtml}</div>
+          </div>
+          ${fixBtn}${rescanBtn}${dl}
+        </div>
+        <div class="bill-edit" id="bill-edit-${id}" hidden></div>`;
+    }).join('');
+  }
+
+  async function rescanReceipt(docId, btn) {
+    btn.disabled = true;
+    const prev = btn.textContent;
+    btn.textContent = 'Scanning…';
+    try {
+      await processDocument(docId, true);
+      showToast('Rescanned.', 'success');
+      await loadBill();
+    } catch (err) {
+      showToast(err.message || 'Rescan failed.', 'error');
+      btn.disabled = false;
+      btn.textContent = prev;
+    }
+  }
+
+  // ── Inline line item editor (contractor only) ──
+  function billEditRowHtml(it) {
+    return `
+      <div class="bill-edit-row" style="display:flex;gap:6px;margin-top:6px;">
+        <input type="text" data-field="description" value="${it ? escHtml(it.description) : ''}" placeholder="Item" style="flex:2;min-width:0;">
+        <select data-field="category" style="flex:1;">
+          ${BILL_CATS.map(c => `<option${it && c === it.category ? ' selected' : ''}>${escHtml(c)}</option>`).join('')}
+        </select>
+        <input type="number" step="0.01" min="0" data-field="amount" value="${it ? (it.amount_cents / 100).toFixed(2) : ''}" placeholder="0.00" style="width:90px;">
+        <button class="docs-download" onclick="this.parentElement.remove()">Remove</button>
+      </div>`;
+  }
+
+  function toggleBillEdit(docId) {
+    const box = document.getElementById('bill-edit-' + docId);
+    if (!box) return;
+    if (!box.hidden) { box.hidden = true; box.innerHTML = ''; return; }
+    const r = billState.receipts.find(x => x.document_id === docId);
+    if (!r || r.status !== 'extracted') return;
+    box.innerHTML = r.data.line_items.map(billEditRowHtml).join('')
+      + `<div style="margin-top:8px;display:flex;gap:8px;">
+           <button class="docs-download" onclick="addBillEditRow('${escHtml(docId)}')">Add item</button>
+           <button class="docs-upload-btn" style="padding:7px 12px;font-size:0.8rem;" onclick="saveBillEdit('${escHtml(docId)}', this)">Save</button>
+         </div>`;
+    box.hidden = false;
+  }
+
+  function addBillEditRow(docId) {
+    const box = document.getElementById('bill-edit-' + docId);
+    const holder = document.createElement('div');
+    holder.innerHTML = billEditRowHtml(null);
+    box.insertBefore(holder.firstElementChild, box.lastElementChild);
+  }
+
+  async function saveBillEdit(docId, btn) {
+    const box = document.getElementById('bill-edit-' + docId);
+    const r = billState.receipts.find(x => x.document_id === docId);
+    if (!r) return;
+    const line_items = [...box.querySelectorAll('.bill-edit-row')].map(row => ({
+      description: row.querySelector('[data-field="description"]').value,
+      quantity: null,
+      unit_price: null,
+      amount: parseFloat(row.querySelector('[data-field="amount"]').value),
+      category: row.querySelector('[data-field="category"]').value,
+    }));
+    btn.disabled = true;
+    try {
+      const res = await api('/api/jobs/' + encodeURIComponent(projectId)
+        + '/documents/' + encodeURIComponent(docId) + '/extraction', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          vendor: r.data.vendor,
+          purchase_date: r.data.purchase_date,
+          tax: r.data.tax_cents === null ? null : r.data.tax_cents / 100,
+          // Null total means the backend re-adds the edited items, so the
+          // receipt total always matches what is shown.
+          total: null,
+          line_items,
+        }),
+      });
+      if (!res) throw new Error('No response from server.');
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Could not save.');
+      showToast('Receipt updated. Bill recalculated.', 'success');
+      await loadBill();
+    } catch (err) {
+      showToast(err.message || 'Could not save.', 'error');
+      btn.disabled = false;
+    }
+  }
 
   /* ══ PLAN TAB ══ */
   // Visits are proposed through the customer's original request (lead). Jobs
