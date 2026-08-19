@@ -12,6 +12,8 @@ const rateLimit = require('express-rate-limit');
 
 const jwt = require('jsonwebtoken');
 const { sendMagicLink, buildMagicLinkUrl, sendPasswordReset, buildPasswordResetUrl } = require('./lib/email');
+const { normalizeExtraction, consolidateReceipts } = require('./lib/receipts');
+const { classifyDocument, DOC_TYPES, VISION_MIMES } = require('./lib/classify-document');
 
 // ── Firebase Init ─────────────────────────────────────────────────────────────
 const parseFirebaseServiceAccount = (raw) => {
@@ -1449,7 +1451,7 @@ const ALLOWED_DOC_MIMES = new Set([
     'image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'image/heic', 'image/heif', 'image/gif'
 ]);
 const MAX_DOC_BYTES = 15 * 1024 * 1024;
-const DOC_CATEGORIES = ['Receipt', 'Invoice', 'Permit', 'Photo', 'Other'];
+const DOC_CATEGORIES = ['Receipt', 'Invoice', 'Plan', 'Permit', 'Photo', 'Other'];
 // Homeowners can share the same file types as contractors via chat.
 const HOMEOWNER_ALLOWED_MIMES = ALLOWED_DOC_MIMES;
 
@@ -1870,6 +1872,199 @@ app.delete('/api/jobs/:jobId/documents/:docId', requireAuth, async (req, res) =>
         if (err.status) return res.status(err.status).json({ error: err.message });
         console.error('docs delete error', err);
         res.status(500).json({ error: 'Failed to delete document.' });
+    }
+});
+
+// ── SMART DOCUMENTS + LIVE BILL ──────────────────────────────────────────────
+// Every upload gets classified by AI (Photo/Plan/Receipt/Permit/Other) via the
+// process endpoint, called by the frontend right after /complete. Receipts get
+// line items extracted in the same model call, stored in receipt_extractions
+// (doc id = document id). The bill is computed live from those extractions.
+
+async function resolveDocsParticipant(req, res) {
+    try {
+        return await getJobForParticipant(req.params.jobId, req.user.userId);
+    } catch (err) {
+        if (err.status) res.status(err.status).json({ error: err.message });
+        else res.status(500).json({ error: 'Authorization failed.' });
+        return null;
+    }
+}
+
+// Classify one document (and extract it if it is a receipt). Idempotent.
+app.post('/api/jobs/:jobId/documents/:docId/process', requireAuth, async (req, res) => {
+    if (!bucket) return res.status(503).json({ error: 'Document storage is not configured yet.' });
+    const participant = await resolveDocsParticipant(req, res);
+    if (!participant) return;
+
+    const docRef = db.collection('job_documents').doc(req.params.docId);
+    const docSnap = await docRef.get();
+    if (!docSnap.exists || docSnap.data().job_id !== participant.jobId) {
+        return res.status(404).json({ error: 'Document not found.' });
+    }
+    const docData = docSnap.data();
+    if (docData.status !== 'ready') {
+        return res.status(409).json({ error: 'That file has not finished uploading.' });
+    }
+    if (docData.classified === true && req.query.force !== '1') {
+        const extSnap = await db.collection('receipt_extractions').doc(req.params.docId).get();
+        return res.json({
+            document: { id: req.params.docId, ...docData },
+            extraction: extSnap.exists ? { id: req.params.docId, ...extSnap.data() } : null,
+        });
+    }
+
+    // Files the model cannot look at: rule-based fallback, no AI call.
+    if (!VISION_MIMES.has(docData.mime)) {
+        const fallback = (docData.mime || '').startsWith('image/') ? 'Photo' : 'Other';
+        await docRef.update({ category: fallback, classified: true, classify_error: null });
+        return res.json({
+            document: { id: req.params.docId, ...docData, category: fallback, classified: true },
+            extraction: null,
+        });
+    }
+
+    if (!process.env.ANTHROPIC_API_KEY) {
+        return res.status(503).json({ error: 'Document sorting is not configured yet.' });
+    }
+
+    const extRef = db.collection('receipt_extractions').doc(req.params.docId);
+    try {
+        const [buf] = await bucket.file(docData.storage_path).download();
+        const result = await classifyDocument({
+            data: buf.toString('base64'),
+            mime: docData.mime,
+            filename: docData.original_name || 'file',
+        });
+        const docType = DOC_TYPES.includes(result.doc_type) ? result.doc_type : 'Other';
+        await docRef.update({ category: docType, classified: true, classify_error: null });
+
+        let extraction = null;
+        if (docType === 'Receipt') {
+            try {
+                const data = normalizeExtraction({ is_receipt: true, ...(result.receipt || {}) });
+                extraction = {
+                    job_id: participant.jobId,
+                    document_id: req.params.docId,
+                    status: 'extracted',
+                    edited: false,
+                    data,
+                    model: 'claude-opus-5',
+                    error: null,
+                    extractedAt: admin.firestore.FieldValue.serverTimestamp(),
+                };
+            } catch (err) {
+                // Classified as a receipt but nothing readable on it. Keep the
+                // folder assignment; record the failed extraction.
+                extraction = {
+                    job_id: participant.jobId,
+                    document_id: req.params.docId,
+                    status: 'failed',
+                    edited: false,
+                    data: null,
+                    model: 'claude-opus-5',
+                    error: err.message === 'no_line_items' ? 'no_line_items' : 'extraction_failed',
+                    extractedAt: admin.firestore.FieldValue.serverTimestamp(),
+                };
+            }
+            await extRef.set(extraction);
+        }
+
+        res.json({
+            document: { id: req.params.docId, ...docData, category: docType, classified: true },
+            extraction: extraction ? { id: req.params.docId, ...extraction } : null,
+        });
+    } catch (err) {
+        console.error('document process error:', err);
+        await docRef.update({ classify_error: 'process_failed' }).catch(() => {});
+        res.status(502).json({ error: "Couldn't sort that file right now. It will retry next time the tab loads." });
+    }
+});
+
+// Live itemized bill for both parties.
+app.get('/api/jobs/:jobId/bill', requireAuth, async (req, res) => {
+    const participant = await resolveDocsParticipant(req, res);
+    if (!participant) return;
+    try {
+        const extSnap = await db.collection('receipt_extractions')
+            .where('job_id', '==', participant.jobId)
+            .get();
+        const rows = extSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+        const extracted = rows.filter(r => r.status === 'extracted');
+        const summary = consolidateReceipts(
+            extracted.map(r => ({ document_id: r.document_id, data: r.data }))
+        );
+
+        // Attach names and fresh download links for every referenced receipt.
+        const docIds = rows.map(r => r.document_id);
+        const docsById = new Map();
+        await Promise.all(docIds.map(async (id) => {
+            const snap = await db.collection('job_documents').doc(id).get();
+            if (snap.exists) docsById.set(id, snap.data());
+        }));
+        const receipts = rows.map(r => {
+            const d = docsById.get(r.document_id) || {};
+            return {
+                document_id: r.document_id,
+                name: d.original_name || 'Receipt',
+                storage_path: d.storage_path || null,
+                status: r.status,
+                edited: !!r.edited,
+                error: r.error || null,
+                data: r.data || null,
+            };
+        });
+        await attachSignedUrls(receipts);
+        receipts.forEach(r => { delete r.storage_path; });
+
+        res.json({ summary, receipts });
+    } catch (err) {
+        console.error('bill error:', err);
+        res.status(500).json({ error: 'Could not load the bill.' });
+    }
+});
+
+// Contractor corrects an extraction. Body is dollars; revalidated the same
+// way as model output so bad edits cannot corrupt the bill.
+app.patch('/api/jobs/:jobId/documents/:docId/extraction', requireAuth, async (req, res) => {
+    const participant = await resolveDocsParticipant(req, res);
+    if (!participant) return;
+    if (participant.role !== 'contractor') {
+        return res.status(403).json({ error: 'Only the contractor can edit receipts.' });
+    }
+    const ref = db.collection('receipt_extractions').doc(req.params.docId);
+    const snap = await ref.get();
+    if (!snap.exists || snap.data().job_id !== participant.jobId) {
+        return res.status(404).json({ error: 'No scanned data for that file yet.' });
+    }
+    const body = req.body || {};
+    let data;
+    try {
+        data = normalizeExtraction({
+            is_receipt: true,
+            vendor: typeof body.vendor === 'string' ? body.vendor : null,
+            purchase_date: typeof body.purchase_date === 'string' ? body.purchase_date : null,
+            subtotal: typeof body.subtotal === 'number' ? body.subtotal : null,
+            tax: typeof body.tax === 'number' ? body.tax : null,
+            total: typeof body.total === 'number' ? body.total : null,
+            line_items: body.line_items,
+        });
+    } catch (err) {
+        return res.status(400).json({ error: 'Each line item needs a description and a dollar amount.' });
+    }
+    try {
+        await ref.update({
+            status: 'extracted',
+            edited: true,
+            data,
+            error: null,
+            editedAt: admin.firestore.FieldValue.serverTimestamp(),
+        });
+        const updated = await ref.get();
+        res.json({ id: req.params.docId, ...updated.data() });
+    } catch (err) {
+        console.error('extraction edit error:', err);
+        res.status(500).json({ error: 'Could not save your changes.' });
     }
 });
 
