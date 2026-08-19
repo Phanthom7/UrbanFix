@@ -1728,6 +1728,9 @@
     setChatUploadStatus(`Uploading ${noun}…`);
     try {
       const docRow = await uploadViaSignedUrl(file, { category: isImage ? 'Photo' : 'Other' });
+      // Sort it into the right Documents folder in the background. A receipt
+      // snapped into chat should still reach the bill.
+      processDocument(docRow.id).catch(() => {});
       const msgRes = await api('/api/messages', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -1829,49 +1832,105 @@
     return (n / 1048576).toFixed(1) + ' MB';
   }
 
+  // Folders shown in the Documents tab. Every upload is sorted into one of
+  // these by AI (see processDocument). Invoice is legacy data filed with
+  // receipts; anything the model can't place lands in Other.
+  const DOC_GROUPS = [
+    { label: 'Receipts', cats: ['Receipt', 'Invoice'] },
+    { label: 'Plans',    cats: ['Plan'] },
+    { label: 'Photos',   cats: ['Photo'] },
+    { label: 'Permits',  cats: ['Permit'] },
+    { label: 'Other',    cats: ['Other'] },
+  ];
+
+  // Ask the backend to classify (and, for receipts, scan) one document.
+  async function processDocument(docId, force) {
+    const res = await api('/api/jobs/' + encodeURIComponent(projectId)
+      + '/documents/' + encodeURIComponent(docId) + '/process' + (force ? '?force=1' : ''),
+      { method: 'POST' });
+    if (!res || !res.ok) {
+      const data = res ? await res.json().catch(() => ({})) : {};
+      throw new Error(data.error || 'Could not sort that file.');
+    }
+    return res.json();
+  }
+
+  function docRowHtml(d) {
+    const label = DOC_LABELS[(d.mime || '').toLowerCase()] || 'DOC';
+    const created = parseDate(d.createdAt || d.created_at);
+    const when = created ? created.toLocaleDateString([], { month: 'short', day: 'numeric' }) : '';
+    const uploader = d.uploader_role === project.role ? 'You' : (d.uploader_name || (d.uploader_role === 'contractor' ? 'Contractor' : 'Customer'));
+    const sizeStr = bytesLabel(d.size || 0);
+    const safeName = escHtml(d.original_name || 'file');
+    const sorting = d.classified ? '' : '<span class="docs-cat">Sorting…</span>';
+    const dlAttrs = d.download_url
+      ? `href="${escHtml(d.download_url)}" download="${safeName}" target="_blank" rel="noopener"`
+      : `href="#" onclick="event.preventDefault();"`;
+    return `
+      <div class="docs-row">
+        <div class="docs-icon">${escHtml(label)}</div>
+        <div class="docs-meta">
+          <div class="docs-name">${safeName}</div>
+          <div class="docs-sub">
+            ${sorting}
+            <span>${escHtml(uploader)}</span>
+            <span>· ${escHtml(when)}</span>
+            <span>· ${escHtml(sizeStr)}</span>
+          </div>
+        </div>
+        <a class="docs-download" ${dlAttrs} aria-label="Download ${safeName}">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </a>
+      </div>
+    `;
+  }
+
+  function renderDocsGrouped(docs) {
+    const wrap = document.getElementById('docs-list');
+    if (!docs.length) {
+      wrap.innerHTML = `<div class="empty"><div class="icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg></div>No files yet. ${project.role === 'contractor' ? 'Upload anything and it gets sorted for you: receipts, plans, photos, permits. Photos shared in chat land here too.' : 'Photos and files shared on this project will appear here, sorted into folders.'}</div>`;
+      return;
+    }
+    // Anything with an unrecognized category still needs a home.
+    const known = DOC_GROUPS.flatMap(g => g.cats);
+    wrap.innerHTML = DOC_GROUPS.map(group => {
+      const rows = docs.filter(d => group.label === 'Other'
+        ? (group.cats.includes(d.category) || !known.includes(d.category))
+        : group.cats.includes(d.category));
+      if (!rows.length) return '';
+      return `<div class="docs-name" style="margin-top:14px;">${escHtml(group.label)} (${rows.length})</div>`
+        + rows.map(docRowHtml).join('');
+    }).join('');
+  }
+
+  // Sort files that have never been classified (old uploads, chat photos, or
+  // an upload whose sort call failed). Capped per load so a long-running job
+  // doesn't fire a burst of AI calls; repeat visits finish the backlog.
+  async function processUnclassified(docs) {
+    const pending = docs.filter(d => d.status !== 'pending' && d.classified !== true).slice(0, 3);
+    if (!pending.length) return false;
+    await Promise.all(pending.map(d => processDocument(d.id).catch(err =>
+      console.warn('[docs] sort failed', d.id, err))));
+    return true;
+  }
+
+  async function fetchDocs() {
+    const res = await api('/api/jobs/' + encodeURIComponent(projectId) + '/documents');
+    if (!res || !res.ok) throw new Error('docs fetch failed');
+    return res.json();
+  }
+
   async function loadDocs() {
     const wrap = document.getElementById('docs-list');
     wrap.innerHTML = '<div class="empty">Loading…</div>';
     try {
-      const res = await api('/api/jobs/' + encodeURIComponent(projectId) + '/documents');
-      if (!res || !res.ok) {
-        wrap.innerHTML = '<div class="empty">Could not load files.</div>';
-        return;
+      const docs = await fetchDocs();
+      renderDocsGrouped(docs);
+      if (await processUnclassified(docs)) {
+        renderDocsGrouped(await fetchDocs());
       }
-      const docs = await res.json();
-      if (!docs.length) {
-        wrap.innerHTML = `<div class="empty"><div class="icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg></div>No files yet. ${project.role === 'contractor' ? 'Upload receipts, invoices, or permits with the button above. Photos shared in chat will also appear here.' : 'Photos and files you share in chat will appear here.'}</div>`;
-        return;
-      }
-      wrap.innerHTML = docs.map(d => {
-        const label = DOC_LABELS[(d.mime || '').toLowerCase()] || 'DOC';
-        const created = parseDate(d.createdAt || d.created_at);
-        const when = created ? created.toLocaleDateString([], { month: 'short', day: 'numeric' }) : '';
-        const uploader = d.uploader_role === project.role ? 'You' : (d.uploader_name || (d.uploader_role === 'contractor' ? 'Contractor' : 'Customer'));
-        const sizeStr = bytesLabel(d.size || 0);
-        const safeName = escHtml(d.original_name || 'file');
-        const dlAttrs = d.download_url
-          ? `href="${escHtml(d.download_url)}" download="${safeName}" target="_blank" rel="noopener"`
-          : `href="#" onclick="event.preventDefault();"`;
-        return `
-          <div class="docs-row">
-            <div class="docs-icon">${escHtml(label)}</div>
-            <div class="docs-meta">
-              <div class="docs-name">${safeName}</div>
-              <div class="docs-sub">
-                <span class="docs-cat">${escHtml(d.category || 'Other')}</span>
-                <span>${escHtml(uploader)}</span>
-                <span>· ${escHtml(when)}</span>
-                <span>· ${escHtml(sizeStr)}</span>
-              </div>
-            </div>
-            <a class="docs-download" ${dlAttrs} aria-label="Download ${safeName}">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            </a>
-          </div>
-        `;
-      }).join('');
-    } catch {
+    } catch (err) {
+      console.warn('[docs] load failed', err);
       wrap.innerHTML = '<div class="empty">Could not load files.</div>';
     }
   }
@@ -1884,12 +1943,19 @@
       e.target.value = '';
       return;
     }
+    // Provisional category only. The sort call below replaces it with what
+    // the model actually sees in the file.
     const cat = file.type.startsWith('image/') ? 'Photo' : 'Other';
     showToast('Uploading…');
     try {
-      await uploadViaSignedUrl(file, { category: cat });
-      showToast('Uploaded.', 'success');
+      const docRow = await uploadViaSignedUrl(file, { category: cat });
       e.target.value = '';
+      showToast('Uploaded. Sorting…');
+      try {
+        await processDocument(docRow.id);
+      } catch (err) {
+        console.warn('[docs] sort failed', err);
+      }
       loadDocs();
     } catch (err) {
       console.warn('[upload] doc tab failed', err);
