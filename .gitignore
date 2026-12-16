@@ -8,3 +8,8 @@ backend/firebase-service-account.json
 
 .claude/
 backend/test-resend.js
+
+# Local inputs and generated output, never committed
+from-downloads/
+graphify-out/
+*.fuse_hidden*
