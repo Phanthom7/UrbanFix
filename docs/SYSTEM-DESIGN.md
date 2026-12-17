@@ -425,8 +425,57 @@ get wrong, because both numbers are called "tax".
 **Receipt tax** is a historical fact. The contractor paid it at the register.
 It is extracted from the receipt, stored on the receipt, and never recomputed by
 anything, ever. When only part of a receipt is billable, a share of that paid
-tax passes through to the client as part of material cost, apportioned pro rata
-against the billable base. That pass-through is a cost line, not a tax line.
+tax passes through to the client as part of material cost. That pass-through is
+a cost line, not a tax line.
+
+**Correction, 17 Dec 2026: pro rata is the fallback, not the rule.** Earlier
+revisions said the pass-through share is apportioned pro rata against the
+billable base. Checked against a real receipt, that rule under-bills, because
+real registers tax per line and print the flag.
+
+From the Walmart receipt on invoice INV-1001:
+
+```
+REDBULLDRINK   611269002700    3.14 N     not taxed
+BODY FIL GAL   076308424570   59.97 X     taxed
+HT 5PC HOLE    076812126640    7.86 X     taxed
+SUBTOTAL                      70.97
+TAX1  7.0000 %                 4.75       7% of 67.83, the X lines only
+TOTAL                         75.72
+```
+
+The drink is excluded from the bill. It also carried no tax: the `N` flag says
+so, and 7% of the two `X` lines is exactly the $4.75 printed. So the billable
+share of the paid tax is the whole $4.75, and the billed total is
+`67.83 + 4.75 = $72.58`, which is the figure on the invoice.
+
+Pro rata would have apportioned `4.75 × 67.83 / 70.97 = $4.54` and billed
+`$72.37`. **21 cents short, on one receipt**, because it spreads tax onto an
+item the register never taxed. On a job with a dozen receipts and a few
+excluded personal items, that is a systematic under-bill that reconciles
+against nothing.
+
+The rule is therefore:
+
+```
+1. Receipt states per-line taxability   attribute the paid tax by flag, exactly
+2. Receipt states only a tax total      apportion pro rata over the billable base
+3. Receipt states no tax                purchased_tax_cents: 0, infer nothing (A7)
+```
+
+This needs a field the system does not have yet. `receipt_items` gains
+`purchased_taxable` as a tri-state, `true`, `false` or `null` for unknown, and
+it is **not** the same field as `taxable`. `purchased_taxable` records what the
+register did, which is history. `taxable` decides whether this contractor levies
+tax on that line, which is a choice. Collapsing them repeats the exact mistake
+this section exists to prevent, one field called "tax" meaning two things.
+
+`normalizeExtraction` currently discards this. Its `line_items` carry
+description, quantity, unit price, amount and category, and nothing else, so the
+`X` and `N` flags are thrown away at normalization, before billable selection
+ever sees them. The extraction schema and the normalizer both have to carry the
+flag through. That lands in phase 3, and phase 5 pricing cannot be correct
+without it.
 
 **Invoice tax** is tax the contractor levies on this invoice, derived from the
 job's tax configuration and each line's taxability. It may legitimately be zero:
@@ -452,7 +501,8 @@ invoices.snapshot.invoice_tax_cents      levied, from job config + line taxabili
 | `tax_jurisdiction` | job | free text, printed on the invoice, not validated |
 | `tax_category_defaults` | business | category map, **owner only** (A8) |
 | `tax_category_overrides` | job | same shape, owner and admin (A8) |
-| `taxable` | receipt_items, invoice_adjustments | per-line, owner and admin (A5) |
+| `taxable` | receipt_items, invoice_adjustments | per-line levied taxability, owner and admin (A5) |
+| `purchased_taxable` | receipt_items | tri-state fact from the receipt's own flag, never edited to change billing |
 
 No tax rate table and no tax engine. The contractor enters the rate for the job
 and it is snapshotted onto the invoice at finalization. Looking rates up by
@@ -835,10 +885,47 @@ draft ──► finalized ──► sent ──┬──► part_paid ──► 
 
 ## 5. Document generation
 
-**Pending your PDF.** The structure below is derived from the requirements. The
-typographic hierarchy, column widths and exact wording should be calibrated
-against your reference once I have it, and I have deliberately not invented a
-visual spec in its absence.
+**Calibrated against the reference, 17 Dec 2026.** A real contractor invoice
+and its five-receipt packet, held outside this repository. Every figure on both
+documents reconciles, checked line by line. Where the reference and the earlier
+derived structure disagree, the reference wins: it is a document that was
+actually sent to a paying client.
+
+The parties are not named here, nor anywhere else in this repository. See the
+extraction corpus note in section 7.
+
+Four things the reference changed:
+
+- **Three parties, not two.** `FROM`, `BILL TO` and `JOB SITE` are separate
+  blocks, and the job site carries the work dates. The earlier structure had
+  only business and client, which cannot express a client billed at an office
+  for work done at a restaurant.
+- **Materials appear twice, at two altitudes, inside the invoice.** Page 1 is a
+  vendor roll-up with a single `AMOUNT (INCL. TAX)` column. Page 2 is the full
+  itemisation, grouped by vendor, with each vendor's sales tax and total. The
+  earlier structure put itemisation only in the packet. A client who wants the
+  detail should not have to open a second document.
+- **The total goes last, not first.** The earlier structure said state the
+  amount due early. The reference puts it bottom right in large type after the
+  work is laid out, and that is the convention a contractor's client expects.
+- **Labour is grouped by day, not by person.** Columns are `DAY`, `HOURS`,
+  `WORKERS`, `CREW HRS`, `AMOUNT`, with the rate stated in a sentence above the
+  table. Per-person lines never appear, so crew pay stays out of the client's
+  hands by structure. The reference does disclose the hourly rate in that
+  sentence, so rate disclosure is a per-invoice option, defaulting to on.
+
+**Visual direction.** Warm off-white paper, not white. A high-contrast
+transitional serif for the business name and the grand total, including an
+italic within the name, set against a humanist sans for everything else.
+Column heads and eyebrows in letterspaced uppercase at small size. One rust
+accent, used three times only: the `INVOICE` eyebrow, the italic in the
+business name, and the grand total. Table headers sit on a faint warm band,
+rows separated by hairlines, with a heavier rule above the total. The exact
+families should be matched from the reference file rather than guessed from a
+render; what is load-bearing is the pairing and the restraint of the accent.
+
+**Zero is absent, not printed.** The reference carries no markup line and no
+levied tax line, because this contractor adds neither. Nothing prints `$0.00`.
 
 ### Two documents, one snapshot
 
@@ -873,6 +960,14 @@ regenerating it produces an identical document.
    date, purchased total, billed total, excluded total. The index totals
    reconcile to the invoice's materials figure, and that reconciliation is
    stated on the page.
+
+   The reference packet's index has a single total column, since it was built
+   before billable selection existed and every receipt was billed whole. The
+   three columns stay: they are the only place a client can see that something
+   on a receipt was not charged to them. The reference's own page proves the
+   need, since it carries that fact as a hand-written caption, `The $3.14 drink
+   on this receipt is not billed`, which is exactly the sentence this system
+   should generate rather than ask a contractor to type.
 2. **One section per receipt.** The original image at full page width, then the
    extracted item table beside or beneath it, with each item marked billable,
    partly billable, or excluded, and the reason shown for anything not fully
@@ -1023,6 +1118,30 @@ traffic that never passes through it.
 
 Keep `node:test`. `AGENTS.md` says add no new test framework, and the existing
 receipt tests pass.
+
+### The extraction corpus (added 17 Dec 2026)
+
+Five real receipts arrived with the reference invoice. They are the bake-off set for D32 and
+the fixture source for phase 3, and between them they cover most of what makes
+extraction hard:
+
+| Receipt | What it tests |
+| --- | --- |
+| Amazon | A phone screenshot of an app, **in Spanish**. `Impuestos`, `Total (I.V.A. Incluido)`. Extraction cannot assume English. |
+| Lowe's | An order record with **no itemisation at all** and no stated tax, just `$333.67 including tax`. The whole order is one line. A7 in the wild: store zero tax, infer nothing. |
+| Walmart | A **photograph of thermal paper** on a metal surface, curled, with glare. Carries the per-line `X` and `N` tax flags, and the excluded personal item. The hardest and most important one. |
+| Home Depot | An app screenshot with **no date and no order number**. `purchase_date` must stay nullable, and it already is. |
+| Sherwin-Williams | A photograph of a long thermal receipt, angled, small type, custom colour formula lines that are **not** line items. Tests knowing what to ignore. |
+
+Two of five are photographs of thermal paper and three are app screenshots, so
+neither mode can be treated as the exception.
+
+**These files are never committed.** They carry a real client's name and
+address, a card's last four digits, store and transaction numbers, and the
+contractor's own phone number. They stay at `~/Desktop/construction/`, outside
+the repository. Fixtures checked into the repo are the **derived JSON only**,
+with the client identity and payment details stripped. The repository is on
+GitHub; committing the images would publish a customer's data.
 
 ### Environments
 
