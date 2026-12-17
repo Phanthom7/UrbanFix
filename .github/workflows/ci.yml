@@ -1,0 +1,46 @@
+# CI for the contractor back office.
+#
+# Decision A6: a type error, a lint error or a failing test fails the build,
+# with no override flag. The three steps are separate so a red build says
+# which one broke without opening the log.
+#
+# Integration tests against the Firebase emulator are not here yet. They
+# arrive with the staging project, which does not exist. Adding an emulator
+# job now would mean a green check that proves nothing.
+
+name: CI
+
+on:
+  push:
+    branches: [main, 'feat/**', 'fix/**']
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - run: npm ci
+
+      - name: Types
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      # Builds first, then runs the compiled platform tests alongside the
+      # original JavaScript receipt engine tests. Both suites must be green:
+      # the receipt engine is the one thing this pivot is built on preserving.
+      - name: Tests
+        run: npm test

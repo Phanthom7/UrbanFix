@@ -145,6 +145,33 @@ app.use((err, req, res, next) => {
 const frontendRoot = path.join(__dirname, '../');
 app.use(express.static(frontendRoot));
 
+// ── LEGACY API PREFIX ─────────────────────────────────────────────────────────
+// Decision A1: /api/legacy/* is a permanent compatibility boundary, not
+// temporary scaffolding. It lets the new app own /api/* while Express keeps
+// answering the same handlers under the prefix, so both can serve traffic
+// during the migration. Rewriting here, ahead of every route, means no handler
+// below has to know the prefix exists.
+//
+// The log line is the point of keeping it: per-path usage tells us which
+// legacy paths are still called, which is the only honest way to know when one
+// can be retired.
+const LEGACY_PREFIX = '/api/legacy/';
+app.use((req, _res, next) => {
+    if (req.url.startsWith(LEGACY_PREFIX)) {
+        const rewritten = '/api/' + req.url.slice(LEGACY_PREFIX.length);
+        console.log(JSON.stringify({
+            level: 'info',
+            message: 'legacy api path',
+            from: req.path,
+            to: rewritten.split('?')[0],
+            method: req.method,
+            time: new Date().toISOString(),
+        }));
+        req.url = rewritten;
+    }
+    next();
+});
+
 console.log('✅ Firebase Admin connected to project:', serviceAccount.project_id);
 
 // ── AUTH MIDDLEWARE ───────────────────────────────────────────────────────────
