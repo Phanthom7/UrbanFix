@@ -3,6 +3,7 @@
   "builds": [
     { "src": "*.{css,svg,png}", "use": "@vercel/static" },
     { "src": "assets/**", "use": "@vercel/static" },
+    { "src": "web/package.json", "use": "@vercel/next" },
     { "src": "backend/server.js", "use": "@vercel/node" }
   ],
   "routes": [

@@ -1,0 +1,123 @@
+:root {
+  color-scheme: light dark;
+
+  --paper: #fbfaf7;
+  --ink: #16150f;
+  --ink-soft: #55524a;
+  --line: #e2ded2;
+  --raised: #ffffff;
+  --accent: #1f5c3d;
+  --warn: #8a5a12;
+  --radius: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #12120f;
+    --ink: #f2f0e8;
+    --ink-soft: #a09c92;
+    --line: #2b2a24;
+    --raised: #1a1915;
+    --accent: #7bbd96;
+    --warn: #d4a35c;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+body {
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2 {
+  font-family: var(--font-display), var(--font-body), sans-serif;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin: 0;
+}
+
+code, .mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.875em;
+}
+
+main {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 5rem;
+}
+
+.eyebrow {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 0 0 0.75rem;
+}
+
+.lede {
+  color: var(--ink-soft);
+  margin: 1rem 0 0;
+  max-width: 34rem;
+}
+
+.card {
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.card h2 {
+  font-size: 1.0625rem;
+}
+
+.rows {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.rows li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: baseline;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.rows li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.rows span:last-child {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+  text-align: right;
+}
+
+.ok { color: var(--accent); }
+.pending { color: var(--warn); }
+
+footer {
+  margin-top: 2.5rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}

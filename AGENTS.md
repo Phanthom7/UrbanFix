@@ -7,7 +7,8 @@
 - `docs/SYSTEM-DESIGN.md` is the approved spec for the contractor back office pivot. Section 8 is the build order and says which phase a piece of work belongs to.
 
 ## Commands
-- Backend: `cd backend && npm install && npm start`
+- Backend: `cd backend && npm install && npm start` (Express, port 3000, owns every path outside `/app`)
+- Web: `cd web && npm install && npm run dev` (Next.js, port 3100, owns `/app` only via `basePath`)
 - Tests: `cd backend && npm test` (Node `node:test`; add no new test framework). Builds `src/` first, then runs the compiled platform tests and the original JavaScript receipt engine tests together.
 - Types: `cd backend && npm run typecheck`
 - Lint: `cd backend && npm run lint` (only `src/`; the legacy JavaScript is not linted)
@@ -24,3 +25,4 @@
 - Secrets come from environment variables only. Never commit `.env`, service-account JSON, or recovery codes.
 - Copy is plain and human, matching `PRODUCT.md`. No em dashes.
 - Ask before deploying, pushing, or changing `vercel.json`.
+- `vercel.json` uses the legacy `builds` plus `routes` form. `handle: filesystem` runs before the Express catch-all, which is what lets the Next build under `/app` be served without a route rule of its own. Explicit `routes` disable framework-generated routing, so a Next route that is not statically prerendered needs a route entry adding. Today every page under `/app` is static.
