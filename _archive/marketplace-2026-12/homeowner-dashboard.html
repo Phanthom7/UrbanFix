@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta name="robots" content="noindex">
+    <title>My Dashboard — UrbanFix</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="animations.css" />
+    <link rel="stylesheet" href="urbanfix.css">
+    <style>
+        :root {
+            --cream: var(--uf-cream); --ink: var(--uf-ink); --orange: var(--uf-brand);
+            --orange-light: var(--uf-brand-soft); --border: var(--uf-border); --muted: var(--uf-muted);
+            --font-heading: var(--uf-font-head); --font-body: var(--uf-font-body);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-body); background: #F0EBE0; color: var(--ink); min-height: 100vh; min-height: 100dvh; }
+
+        /* ── TOP BAR ── */
+        .topbar {
+            background: #fff; border-bottom: 1px solid var(--border);
+            padding: 0 32px; height: 60px;
+            display: flex; align-items: center; justify-content: space-between;
+            position: sticky; top: 0; z-index: 50;
+        }
+        .logo { font-family: var(--font-heading); font-size: 1.6rem; font-weight: 700; text-decoration: none; color: var(--ink); }
+        .logo .accent { color: var(--orange); font-weight: 800; }
+        .topbar-right { display: flex; align-items: center; gap: 16px; }
+        .user-pill {
+            display: flex; align-items: center; gap: 8px;
+            background: var(--cream); border: 1px solid var(--border);
+            border-radius: 100px; padding: 6px 14px 6px 6px;
+            font-size: 0.85rem; font-weight: 500;
+        }
+        .user-avatar {
+            width: 28px; height: 28px; border-radius: 50%;
+            background: var(--orange); color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.7rem; font-weight: 700; font-family: var(--font-heading);
+        }
+        .btn-logout {
+            font-size: 0.8rem; color: var(--muted); background: none;
+            border: none; cursor: pointer; font-family: var(--font-body);
+            padding: 0; transition: color 0.2s;
+        }
+        .btn-logout:hover { color: var(--ink); }
+
+        /* ── MAIN ── */
+        .main { max-width: 880px; margin: 0 auto; padding: 40px 24px 80px; }
+        .page-header {
+            margin-bottom: 28px;
+            display: flex; align-items: flex-start; justify-content: space-between;
+            gap: 16px; flex-wrap: wrap;
+        }
+        .page-header h1 { font-family: var(--font-heading); font-size: 2rem; font-weight: 600; margin-bottom: 4px; }
+        .page-header .sub { font-size: 0.9rem; color: var(--muted); }
+        .btn-new-project {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 11px 18px;
+            background: var(--orange); color: #fff;
+            border: none; border-radius: 10px;
+            font-family: var(--font-body); font-size: 0.9rem; font-weight: 600;
+            text-decoration: none; cursor: pointer;
+            transition: background 0.2s, transform 0.15s;
+            white-space: nowrap;
+            box-shadow: 0 2px 8px rgba(200,90,42,0.18);
+        }
+        .btn-new-project:hover { background: #A34821; transform: translateY(-1px); }
+        .btn-new-project svg { width: 16px; height: 16px; }
+
+        /* ── LEAD CARDS ── */
+        .lead-card {
+            background: #fff;
+            border: 1px solid var(--border); border-radius: 12px;
+            padding: 22px 24px; margin-bottom: 14px;
+            box-shadow: var(--uf-shadow-sm);
+            transition: box-shadow 0.18s;
+        }
+        .lead-card:hover { box-shadow: var(--uf-shadow-md); }
+        .lead-card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+        .lead-service { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--orange); margin-bottom: 4px; }
+        .lead-title { font-family: var(--font-heading); font-size: 1.1rem; font-weight: 600; }
+        .lead-meta { font-size: 0.8rem; color: var(--muted); margin-top: 6px; display: flex; gap: 16px; flex-wrap: wrap; }
+        .lead-desc { font-size: 0.875rem; color: #4A4641; margin-top: 10px; line-height: 1.5; }
+
+        .status-track {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 8px; margin-top: 16px; padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+        .status-step {
+            position: relative; display: flex; flex-direction: column;
+            gap: 6px; color: var(--muted);
+            font-size: 0.72rem; font-weight: 700;
+        }
+        .status-step::before {
+            content: ''; height: 5px;
+            border-radius: 999px; background: var(--border);
+        }
+        .status-step.done, .status-step.active { color: var(--ink); }
+        .status-step.done::before, .status-step.active::before { background: var(--orange); }
+
+        .lead-actions {
+            display: flex; justify-content: flex-end;
+            gap: 10px; margin-top: 16px;
+        }
+        .lead-pending-hint {
+            margin-top: 16px;
+            padding: 10px 12px;
+            background: var(--cream);
+            border-radius: 8px;
+            font-size: 0.82rem;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block; padding: 4px 12px; border-radius: 100px;
+            font-size: 0.7rem; font-weight: 700; white-space: nowrap;
+        }
+        .badge-new      { background: #EFF6FF; color: #1D4ED8; }
+        .badge-matched  { background: var(--orange-light); color: #a34821; }
+        .badge-progress { background: #FEF3C7; color: #92400E; }
+        .badge-done     { background: #D1FAE5; color: #065F46; }
+
+        .empty-state {
+            text-align: center; padding: 60px 20px;
+            background: #fff; border: 1px solid var(--border); border-radius: 12px;
+        }
+        .empty-state h3 { font-family: var(--font-heading); font-size: 1.2rem; margin-bottom: 8px; }
+        .empty-state p { font-size: 0.875rem; color: var(--muted); margin-bottom: 20px; }
+        .btn-cta {
+            display: inline-block; padding: 12px 24px;
+            background: var(--orange); color: #fff; border-radius: 8px;
+            font-family: var(--font-body); font-size: 0.9rem; font-weight: 600;
+            text-decoration: none; transition: background 0.2s;
+            border: none; cursor: pointer;
+        }
+        .btn-cta:hover { background: #A34821; }
+
+        /* ── TOAST ── */
+        #toast-container { position: fixed; bottom: 24px; right: 24px; display: flex; flex-direction: column; gap: 10px; z-index: 1000; }
+        .toast {
+            background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 8px;
+            box-shadow: 0 8px 30px rgba(20,18,16,0.15); display: flex; align-items: center;
+            gap: 10px; font-size: 0.875rem; transform: translateY(60px); opacity: 0;
+            transition: opacity 0.3s var(--uf-ease), transform 0.3s var(--uf-ease); max-width: 320px;
+        }
+        .toast.show { transform: translateY(0); opacity: 1; }
+        .toast.success { box-shadow: inset 0 0 0 1px rgba(46, 204, 113, 0.7), 0 8px 30px rgba(20,18,16,0.15); }
+        .toast.error   { box-shadow: inset 0 0 0 1px rgba(231, 76, 60, 0.7), 0 8px 30px rgba(20,18,16,0.15); }
+
+        /* ── Inline icons on lead-meta (replaces emojis) ── */
+        .meta-icon {
+            width: 13px; height: 13px; display: inline-block; vertical-align: -2px;
+            margin-right: 4px; color: var(--muted);
+        }
+
+        /* ── Lead card entrance ──
+           Default visible so cards still appear if animations.css is missing or JS fails.
+           The uf-animate-in class (added in animations.css) plays the entrance flourish. */
+        .lead-card { opacity: 1; }
+
+        /* ── Success banner ── */
+        .success-banner {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            background: #1F9D5C;
+            color: #fff;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            z-index: 999;
+            transform: translateY(-100%);
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 4px 16px rgba(20,18,16,0.15);
+        }
+        .success-banner.show { transform: translateY(0); }
+        .success-check {
+            width: 26px; height: 26px;
+            flex-shrink: 0;
+        }
+        .success-check circle, .success-check path {
+            stroke: #fff;
+            fill: none;
+            stroke-width: 2.4;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .success-check circle {
+            stroke-dasharray: 80;
+            stroke-dashoffset: 80;
+            animation: uf-check-circle 0.45s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+        }
+        .success-check path {
+            stroke-dasharray: 28;
+            stroke-dashoffset: 28;
+            animation: uf-check-draw 0.35s cubic-bezier(0.65, 0, 0.45, 1) 0.35s forwards;
+        }
+        @keyframes uf-check-circle { to { stroke-dashoffset: 0; } }
+        @keyframes uf-check-draw   { to { stroke-dashoffset: 0; } }
+
+        /* Success particle burst */
+        .success-burst {
+            position: relative;
+            width: 26px; height: 26px;
+            display: inline-block;
+        }
+        .success-burst span {
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 4px; height: 4px;
+            border-radius: 50%;
+            opacity: 0;
+            transform: translate(-50%, -50%);
+            animation: uf-burst 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards;
+        }
+        .success-burst span:nth-child(1) { background: #FFD600; --bx: -28px; --by: -20px; }
+        .success-burst span:nth-child(2) { background: #FF9B6A; --bx:  28px; --by: -18px; }
+        .success-burst span:nth-child(3) { background: #6AE0B4; --bx: -32px; --by:  12px; }
+        .success-burst span:nth-child(4) { background: #FFFFFF; --bx:  30px; --by:  18px; }
+        .success-burst span:nth-child(5) { background: #FFD600; --bx:   0px; --by: -32px; }
+        .success-burst span:nth-child(6) { background: #FFFFFF; --bx:   0px; --by:  30px; }
+        @keyframes uf-burst {
+            0%   { opacity: 1; transform: translate(-50%, -50%) scale(0.8); }
+            100% { opacity: 0; transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by))) scale(1.4); }
+        }
+
+        /* ── Empty state float ── */
+        .empty-state-icon {
+            display: inline-flex;
+            color: var(--orange);
+            animation: uf-float 3s ease-in-out infinite;
+            margin-bottom: 12px;
+        }
+
+        /* ── MOBILE ── */
+        @media (max-width: 720px) {
+            .topbar { padding: 0 16px; }
+            .main { padding: 24px 16px 64px; }
+            .page-header h1 { font-size: 1.6rem; }
+            .lead-card { padding: 18px 16px; }
+            .lead-card-header { flex-wrap: wrap; gap: 8px; }
+            .lead-meta { gap: 10px; }
+            .lead-actions { flex-wrap: wrap; justify-content: stretch; }
+            .status-step { font-size: 0.62rem; }
+            #toast-container { left: 16px; right: 16px; bottom: 16px; }
+            .toast { max-width: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <a href="index.html" class="logo">Urban<span class="accent">Fix</span></a>
+    <div class="topbar-right">
+        <div class="user-pill">
+            <div class="user-avatar" id="avatar-initials">?</div>
+            <span id="user-name-display">Loading…</span>
+        </div>
+        <button class="btn-logout" onclick="logout()">Sign out</button>
+    </div>
+</div>
+
+<div class="main">
+    <div class="page-header">
+        <div>
+            <h1 id="welcome-heading">My Dashboard</h1>
+            <div class="sub">Track your requests and open your project space.</div>
+        </div>
+        <a href="intake-funnel.html" class="btn-new-project">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            New Project
+        </a>
+    </div>
+
+    <div id="leads-container">
+        <div class="empty-state">
+            <div class="empty-state-icon">
+                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <h3>Loading your requests…</h3>
+        </div>
+    </div>
+</div>
+
+<div id="toast-container"></div>
+
+<script>
+    const userId = localStorage.getItem('urbanfix_userId');
+    const role   = localStorage.getItem('urbanfix_role');
+    const name   = localStorage.getItem('urbanfix_name') || 'You';
+    const token  = localStorage.getItem('urbanfix_token');
+
+    if (!userId || role !== 'homeowner') {
+        window.location.href = 'login.html';
+    }
+
+    function escHtml(str) {
+        if (str == null) return '';
+        return String(str)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+    }
+
+    function parseDate(ts) {
+        if (!ts) return new Date();
+        if (ts._seconds) return new Date(ts._seconds * 1000);
+        return new Date(ts);
+    }
+
+    // Header chrome
+    document.getElementById('user-name-display').textContent = name;
+    const initials = name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
+    document.getElementById('avatar-initials').textContent = initials;
+    document.getElementById('welcome-heading').textContent = `Welcome back, ${name.split(' ')[0]}`;
+
+    let userLeads = [];
+
+    function statusBadge(status) {
+        const map = {
+            'New':         'badge-new',
+            'Open':        'badge-new',
+            'Matched':     'badge-matched',
+            'Accepted':    'badge-matched',
+            'Scheduled':   'badge-progress',
+            'In Progress': 'badge-progress',
+            'Completed':   'badge-done',
+            'Complete':    'badge-done',
+            'declined':    'badge-new'
+        };
+        const label = status === 'Matched' ? 'Accepted' : (status === 'declined' ? 'Declined' : status);
+        return `<span class="badge ${map[status] || 'badge-new'}">${escHtml(label)}</span>`;
+    }
+
+    const CUSTOMER_STAGES = ['Accepted', 'Scheduled', 'In Progress', 'Complete'];
+    function customerStatusTrack(status) {
+        const normalized = status === 'New' || status === 'Open' || status === 'Matched'
+            ? 'Accepted'
+            : (status === 'Completed' ? 'Complete' : status);
+        const activeIdx = Math.max(0, CUSTOMER_STAGES.indexOf(normalized));
+        return `<div class="status-track" aria-label="Project progress">
+            ${CUSTOMER_STAGES.map((stage, idx) => `
+                <div class="status-step ${idx < activeIdx ? 'done' : (idx === activeIdx ? 'active' : '')}">
+                    <span>${escHtml(stage)}</span>
+                </div>
+            `).join('')}
+        </div>`;
+    }
+
+    async function loadLeads() {
+        try {
+            const res = await fetch(`/api/homeowner/leads/${userId}`, {
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            if (!res.ok) throw new Error('API error');
+            userLeads = await res.json();
+            renderLeads();
+        } catch (e) {
+            document.getElementById('leads-container').innerHTML =
+                `<div class="empty-state">
+                    <div class="empty-state-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+                    <h3>Could not load requests</h3>
+                    <p>Check your connection and try again.</p>
+                 </div>`;
+        }
+    }
+
+    // Status buckets so we can render the right action in each state.
+    const PENDING_STATUSES   = ['New', 'Open'];
+    const DECLINED_STATUSES  = ['declined'];
+
+    function leadAction(l) {
+        const status = l.status || 'New';
+        if (l.job_id) {
+            return `<div class="lead-actions"><a class="btn-cta" href="project-workspace.html?id=${escHtml(l.job_id)}">Open Project Space</a></div>`;
+        }
+        if (DECLINED_STATUSES.includes(status)) {
+            return `<div class="lead-pending-hint">A contractor declined this request. <a href="intake-funnel.html" style="color: var(--orange); font-weight: 600;">Submit a new one</a>.</div>`;
+        }
+        if (!PENDING_STATUSES.includes(status)) {
+            // Status says accepted but no job_id attached — backend hiccup, surface a refresh affordance.
+            return `<div class="lead-pending-hint">Your contractor accepted — finishing setup of your project space. <button onclick="loadLeads()" style="background:none;border:none;color:var(--orange);font-weight:600;cursor:pointer;padding:0;">Refresh</button>.</div>`;
+        }
+        return `<div class="lead-pending-hint">Waiting for a contractor to accept your request. We'll email you the moment they do.</div>`;
+    }
+
+    // Meta icons (SVG, no emojis)
+    const ICONS = {
+        pin:        '<svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+        clock:      '<svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+        dollar:     '<svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>',
+        hardhat:    '<svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 18h20"/><path d="M4 18a8 8 0 0116 0"/><path d="M10 10V5a2 2 0 014 0v5"/></svg>',
+        calendar:   '<svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+    };
+
+    function renderLeads() {
+        const wrap = document.getElementById('leads-container');
+        if (!userLeads.length) {
+            wrap.innerHTML = `
+                <div class="empty-state">
+                    <div class="empty-state-icon">
+                        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>
+                    </div>
+                    <h3>No requests yet</h3>
+                    <p>Submit your first project request to be matched with a local pro.</p>
+                    <a href="intake-funnel.html" class="btn-cta">Submit a Request</a>
+                </div>`;
+            return;
+        }
+        wrap.innerHTML = userLeads.map((l, idx) => {
+            const delayN = Math.min(idx + 1, 5);
+            return `
+            <div class="lead-card uf-animate-in uf-animate-in-delay-${delayN}">
+                <div class="lead-card-header">
+                    <div>
+                        <div class="lead-service">${escHtml(l.service)}</div>
+                        <div class="lead-title">${escHtml(l.job_title || l.service)}</div>
+                    </div>
+                    ${statusBadge(l.status)}
+                </div>
+                <div class="lead-meta">
+                    <span>${ICONS.pin}${escHtml(l.zip_code) || '—'}</span>
+                    ${l.urgency      ? `<span>${ICONS.clock}${escHtml(l.urgency)}</span>` : ''}
+                    ${l.budget_range ? `<span>${ICONS.dollar}${escHtml(l.budget_range)}</span>` : ''}
+                    ${l.contractor_name ? `<span>${ICONS.hardhat}${escHtml(l.contractor_name)}</span>` : ''}
+                    <span>${ICONS.calendar}${parseDate(l.createdAt || l.created_at).toLocaleDateString()}</span>
+                </div>
+                ${l.description ? `<div class="lead-desc">${escHtml(l.description).slice(0, 160)}${l.description.length > 160 ? '…' : ''}</div>` : ''}
+                ${customerStatusTrack(l.status)}
+                ${leadAction(l)}
+            </div>`;
+        }).join('');
+    }
+
+    function logout() {
+        localStorage.removeItem('urbanfix_userId');
+        localStorage.removeItem('urbanfix_role');
+        localStorage.removeItem('urbanfix_name');
+        localStorage.removeItem('urbanfix_token');
+        window.location.href = 'index.html';
+    }
+
+    function showToast(msg, type = 'error') {
+        const c = document.getElementById('toast-container');
+        const t = document.createElement('div');
+        t.className = `toast ${type}`;
+        const iconSvg = type === 'success'
+            ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2ECC71" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
+            : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E74C3C" stroke-width="2.4"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
+        t.innerHTML = `<span style="display:inline-flex;align-items:center;">${iconSvg}</span><span>${escHtml(msg)}</span>`;
+        c.appendChild(t);
+        setTimeout(() => t.classList.add('show'), 10);
+        setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 400); }, 4000);
+    }
+
+    // Top success banner — slides down from top with animated check + particle burst
+    function showSuccessBanner(msg, durationMs) {
+        durationMs = durationMs || 4000;
+        const banner = document.createElement('div');
+        banner.className = 'success-banner';
+        banner.innerHTML = `
+            <svg class="success-check" viewBox="0 0 52 52">
+                <circle cx="26" cy="26" r="24" />
+                <path d="M14 27l8 8 16-18" />
+            </svg>
+            <span>${escHtml(msg)}</span>
+            <span class="success-burst" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+            </span>
+        `;
+        document.body.appendChild(banner);
+        requestAnimationFrame(() => banner.classList.add('show'));
+        setTimeout(() => {
+            banner.classList.remove('show');
+            setTimeout(() => banner.remove(), 500);
+        }, durationMs);
+    }
+
+    loadLeads();
+
+    // Confirmation banner when landing from the intake funnel
+    if (new URLSearchParams(window.location.search).get('newJob') === '1') {
+        setTimeout(() => showSuccessBanner('Your request is live — a contractor will be in touch soon.'), 400);
+        history.replaceState(null, '', window.location.pathname);
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,1757 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+      <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta property="og:title" content="Get Free Quotes — UrbanFix">
+    <meta property="og:description" content="Describe your home project in about 2 minutes and get matched with local pros. No spam calls.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://urbanfixsc.com/intake-funnel">
+    <meta property="og:image" content="https://urbanfixsc.com/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>UrbanFix — Get a Contractor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
+  <link rel="stylesheet" href="animations.css" />
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <link rel="stylesheet" href="urbanfix.css">
+  <style>
+    :root {
+      --brand: var(--uf-brand);
+      --brand-hover: var(--uf-brand-dim);
+      --brand-soft: var(--uf-brand-soft);
+      --success: var(--uf-green);
+      --success-soft: var(--uf-green-tint);
+      --error: var(--uf-red);
+      --page-bg: var(--uf-cream);
+      --card-bg: var(--uf-surface);
+      --border: var(--uf-border);
+      --text: var(--uf-ink);
+      --muted: var(--uf-muted);
+    }
+
+    * { box-sizing: border-box; }
+    html, body, #root { height: 100%; }
+    body {
+      margin: 0;
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      background: var(--page-bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .heading { font-family: var(--uf-font-head); font-weight: 600; }
+
+    .page {
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 16px 72px;
+      position: relative;
+    }
+    /* Warm field behind the card so the funnel lives in the brand world */
+    .page::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 90% 55% at 50% -10%, rgba(200, 90, 42, 0.13), transparent 68%);
+      pointer-events: none;
+    }
+    .funnel-brand {
+      position: relative;
+      font-family: var(--uf-font-head);
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--text);
+      text-decoration: none;
+      margin: 4px 0 18px;
+      letter-spacing: -0.02em;
+    }
+    .funnel-brand .r { color: var(--brand); font-weight: 800; }
+    @media (min-width: 640px) {
+      .page { padding-top: 48px; }
+      .funnel-brand { margin-bottom: 26px; }
+    }
+    .shell {
+      width: 100%;
+      max-width: 432px;
+    }
+
+    /* Double-bezel: the shell is the tray, the card is the core */
+    .shell {
+      padding: 6px;
+      border-radius: calc(var(--uf-r-xl, 24px) + 6px);
+      background: rgba(20, 18, 16, 0.045);
+      box-shadow: inset 0 0 0 1px rgba(20, 18, 16, 0.06);
+    }
+
+    .card {
+      position: relative;
+      background: var(--card-bg);
+      border-radius: var(--uf-r-xl, 24px);
+      overflow: hidden;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        0 1px 2px rgba(20, 18, 16, 0.05),
+        0 24px 64px -28px rgba(20, 18, 16, 0.28);
+    }
+
+    .progress-track {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--brand-soft);
+      z-index: 2;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--brand), #E07B4C);
+      transition: width 0.4s var(--uf-ease, ease);
+    }
+
+    .card-body { padding: 24px; padding-top: 28px; }
+
+    .back-btn {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      cursor: pointer;
+      transition: border-color 0.15s var(--uf-ease), background 0.15s var(--uf-ease), color 0.15s var(--uf-ease), box-shadow 0.15s var(--uf-ease), transform 0.15s var(--uf-ease);
+      padding: 0;
+    }
+    .back-btn:hover { border-color: var(--brand); color: var(--brand); }
+
+    .head-row { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; min-height: 36px; }
+
+    .heading-xl { font-family: var(--uf-font-head); font-weight: 600; font-size: 24px; line-height: 1.25; margin: 0 0 6px; }
+    .sub { font-size: 14px; color: var(--muted); margin: 0 0 18px; }
+
+    .pill-trade {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-size: 12px; font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    /* Trade grid */
+    .trade-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .trade-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 12px;
+      height: 92px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.1s ease, background 0.15s ease;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      font-family: inherit;
+      text-align: center;
+    }
+    .trade-card i { font-size: 28px; color: var(--text); }
+    .trade-card:hover { border-color: var(--brand); }
+    .trade-card:focus-visible {
+      outline: none;
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px var(--brand-soft);
+    }
+    .trade-card:active, .trade-card.pressing { transform: scale(0.97); }
+
+    /* MCQ chips */
+    .chip-list { display: flex; flex-direction: column; gap: 8px; }
+    .chip-list .chip { animation: uf-fadeUp 0.3s var(--uf-ease, ease) both; }
+    .chip-list .chip:nth-child(2) { animation-delay: 0.04s; }
+    .chip-list .chip:nth-child(3) { animation-delay: 0.08s; }
+    .chip-list .chip:nth-child(4) { animation-delay: 0.12s; }
+    .chip-list .chip:nth-child(5) { animation-delay: 0.16s; }
+    .chip-list .chip:nth-child(6) { animation-delay: 0.20s; }
+    .chip {
+      display: flex; align-items: center; justify-content: space-between;
+      width: 100%;
+      min-height: 48px;
+      padding: 0 14px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.15s var(--uf-ease), background 0.15s var(--uf-ease), color 0.15s var(--uf-ease), box-shadow 0.15s var(--uf-ease), transform 0.15s var(--uf-ease);
+      text-align: left;
+    }
+    .chip:hover { border-color: rgba(200,90,42,0.5); }
+    .chip.selected { background: var(--brand-soft); border: 1.5px solid var(--brand); color: var(--brand); }
+    .chip i.ti-chevron-right { color: var(--muted); font-size: 18px; }
+    .chip.selected i.ti-chevron-right { color: var(--brand); }
+
+    .chip-inline {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s var(--uf-ease), background 0.15s var(--uf-ease), color 0.15s var(--uf-ease), box-shadow 0.15s var(--uf-ease), transform 0.15s var(--uf-ease);
+    }
+    .chip-inline:hover { border-color: rgba(200,90,42,0.5); }
+    .chip-inline.selected { background: var(--brand-soft); border: 1.5px solid var(--brand); color: var(--brand); }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .field-label { font-size: 13px; font-weight: 500; color: var(--text); margin: 0 0 8px; }
+    .field-sub { font-size: 12px; color: var(--muted); margin: -4px 0 8px; }
+
+    .section { margin-bottom: 18px; }
+
+    /* ── Availability Calendar Picker ── */
+    .avail-picker {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      user-select: none;
+    }
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .cal-month-label {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+    }
+    .cal-nav {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+      color: var(--text);
+      transition: background 0.15s, border-color 0.15s;
+      font-size: 14px;
+      min-width: 44px;
+      min-height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cal-nav:hover:not(:disabled) {
+      background: #F5F7FB;
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+    .cal-nav:disabled { opacity: 0.3; cursor: not-allowed; }
+    .cal-dow-row {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      margin-bottom: 4px;
+    }
+    .cal-dow {
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      padding: 4px 0;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+      animation: slideInRight 0.22s ease-out;
+    }
+    .cal-cell {
+      position: relative;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border: 1.5px solid transparent;
+      background: none;
+      cursor: pointer;
+      transition: background 0.14s, border-color 0.14s, transform 0.14s;
+      color: var(--text);
+      min-height: 40px;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .cal-cell:hover:not(.cal-past):not(.cal-blank):not(:disabled) {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+      transform: scale(1.08);
+    }
+    .cal-cell:active:not(.cal-past):not(:disabled) { transform: scale(0.94); }
+    .cal-cell.cal-past { color: #C5CBD8; cursor: not-allowed; }
+    .cal-cell.cal-blank { cursor: default; }
+    .cal-cell.cal-today { font-weight: 700; border-color: #C5CBD8; }
+    .cal-cell.cal-today::after {
+      content: '';
+      position: absolute;
+      bottom: 5px;
+      left: 50%; transform: translateX(-50%);
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: var(--brand);
+    }
+    .cal-cell.cal-selected {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+      font-weight: 700;
+      animation: uf-pop 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .cal-cell.cal-selected:hover { background: var(--brand-hover); }
+    .cal-cell.cal-selected.cal-today::after { background: #fff; }
+    .cal-check {
+      position: absolute;
+      top: 2px; right: 4px;
+      font-size: 8px;
+      opacity: 0.85;
+    }
+    .cal-selection-summary {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: var(--brand-soft);
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--brand);
+    }
+    .cal-clear {
+      margin-left: auto;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.78rem;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 0;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .cal-clear:hover { color: var(--brand); }
+
+    /* Time slots */
+    .time-slot-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .time-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 12px 8px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, transform 0.15s;
+      font-family: 'DM Sans', sans-serif;
+      min-height: 64px;
+    }
+    .time-slot:hover {
+      border-color: var(--brand);
+      background: #FFF8F5;
+      transform: translateY(-2px);
+    }
+    .time-slot.selected {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+    }
+    .time-slot-icon { font-size: 1.4rem; line-height: 1; color: var(--text); }
+    .time-slot.selected .time-slot-icon { color: var(--brand); }
+    .time-slot-label { font-size: 0.72rem; font-weight: 600; color: var(--text); text-align: center; }
+    .time-slot.selected .time-slot-label { color: var(--brand); }
+
+    /* Flexible toggle */
+    .flexible-toggle {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .flexible-toggle input { display: none; }
+    .flex-track {
+      position: relative;
+      width: 40px; height: 22px;
+      background: #E5E7EB;
+      border-radius: 11px;
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+    .flexible-toggle input:checked + .flex-track { background: var(--brand); }
+    .flex-thumb {
+      position: absolute;
+      top: 3px; left: 3px;
+      width: 16px; height: 16px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.18);
+    }
+    .flexible-toggle input:checked + .flex-track .flex-thumb { transform: translateX(18px); }
+    .flex-label { font-size: 0.85rem; color: var(--text); font-weight: 500; }
+
+    /* Day grid (legacy — still referenced by some helpers) */
+    .day-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+    .day-card {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 8px 0;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s var(--uf-ease), background 0.15s var(--uf-ease), color 0.15s var(--uf-ease), box-shadow 0.15s var(--uf-ease), transform 0.15s var(--uf-ease);
+      min-height: 56px;
+    }
+    .day-card .dow { font-size: 11px; color: var(--muted); font-weight: 500; }
+    .day-card .dnum { font-size: 15px; font-weight: 600; color: var(--text); }
+    .day-card.selected { background: var(--brand-soft); border: 1.5px solid var(--brand); }
+    .day-card.selected .dow, .day-card.selected .dnum { color: var(--brand); }
+    .day-card.faded { opacity: 0.35; cursor: not-allowed; }
+    .day-card .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--brand); margin-top: 2px; }
+    .day-card.today .dow { color: var(--brand); }
+
+    .time-chip {
+      display: flex; align-items: center; gap: 10px;
+      width: 100%;
+      min-height: 44px;
+      padding: 0 14px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s var(--uf-ease), background 0.15s var(--uf-ease), color 0.15s var(--uf-ease), box-shadow 0.15s var(--uf-ease), transform 0.15s var(--uf-ease);
+      color: var(--text);
+    }
+    .time-chip i { font-size: 18px; color: var(--muted); }
+    .time-chip:hover { border-color: rgba(200,90,42,0.5); }
+    .time-chip.selected { background: var(--brand-soft); border: 1.5px solid var(--brand); color: var(--brand); }
+    .time-chip.selected i { color: var(--brand); }
+
+    .flex-toggle {
+      display: flex; align-items: center; justify-content: space-between;
+      width: 100%;
+      min-height: 44px;
+      padding: 0 14px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s var(--uf-ease), background 0.15s var(--uf-ease), color 0.15s var(--uf-ease), box-shadow 0.15s var(--uf-ease), transform 0.15s var(--uf-ease);
+    }
+    .flex-toggle .left { display: inline-flex; align-items: center; gap: 10px; }
+    .flex-toggle.active {
+      background: var(--success-soft);
+      border: 1.5px solid var(--success);
+      color: var(--success);
+    }
+    .flex-toggle.active i { color: var(--success); }
+    .flex-toggle i { color: var(--muted); font-size: 18px; }
+
+    .summary-pill {
+      background: #F5F7FB;
+      color: var(--text);
+      font-size: 13px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      height: 50px;
+      border-radius: 14px;
+      background: var(--brand);
+      color: #fff;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+    .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-primary:not(:disabled):hover { opacity: 0.95; }
+    .btn-primary:not(:disabled):active { transform: scale(0.99); }
+
+    .btn-outline {
+      width: 100%;
+      height: 44px;
+      border-radius: 12px;
+      background: #fff;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* Inputs */
+    .field { margin-bottom: 12px; }
+    .input-wrap { position: relative; }
+    .input {
+      width: 100%;
+      height: 48px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 0 14px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    textarea.input { height: auto; min-height: 120px; padding: 12px 14px; resize: vertical; font-family: inherit; line-height: 1.5; }
+    .input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(200,90,42,0.12); }
+    .input.has-error { border-color: var(--error); }
+    .input.has-success { padding-right: 38px; }
+    .input-check {
+      position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+      color: var(--success); font-size: 18px;
+    }
+    .pw-input { padding-right: 42px; }
+    .pw-toggle {
+      position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; cursor: pointer;
+      color: #aaa; font-size: 18px; padding: 0; line-height: 1;
+    }
+    .pw-toggle:hover { color: var(--text); }
+    .err-msg { color: var(--error); font-size: 12px; margin-top: 4px; }
+
+    .trust-line {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      color: var(--muted);
+      font-size: 13px;
+      margin: 14px 0;
+    }
+    .trust-line i { font-size: 14px; }
+
+    /* Lead summary card */
+    .lead-summary {
+      background: #F5F7FB;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .lead-summary .row { display: flex; align-items: center; gap: 8px; color: var(--text); }
+    .lead-summary i { font-size: 15px; color: var(--muted); }
+
+    /* Spinner */
+    .spinner {
+      width: 16px; height: 16px;
+      border: 2px solid rgba(255,255,255,0.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Slide animations */
+    @keyframes slideInRight {
+      from { transform: translateX(36px); opacity: 0; }
+      to   { transform: translateX(0);    opacity: 1; }
+    }
+    @keyframes slideInLeft {
+      from { transform: translateX(-36px); opacity: 0; }
+      to   { transform: translateX(0);     opacity: 1; }
+    }
+    .step-wrap.forward { animation: slideInRight 0.30s cubic-bezier(0.22,1,0.36,1); }
+    .step-wrap.back    { animation: slideInLeft  0.30s cubic-bezier(0.22,1,0.36,1); }
+
+    /* Trade picker hover lift + selection pop */
+    .trade-card {
+      transition: transform 0.18s cubic-bezier(0.34,1.56,0.64,1),
+                  box-shadow 0.18s var(--uf-ease),
+                  border-color 0.18s var(--uf-ease),
+                  background 0.15s var(--uf-ease);
+    }
+    .trade-card:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 12px 28px rgba(200,90,42,0.15);
+      border-color: var(--brand);
+    }
+    .trade-card:active,
+    .trade-card.pressing { transform: translateY(0) scale(0.97); }
+
+    /* Dashboard */
+    .dash-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .logo {
+      font-family: var(--uf-font-head);
+      font-weight: 700;
+      font-size: 24px;
+      color: var(--text);
+      letter-spacing: -0.5px;
+    }
+    .logo .r { color: var(--brand); font-weight: 800; }
+    .avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: #E5E7EB;
+      color: var(--text);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .avatar.lg { width: 44px; height: 44px; font-size: 14px; }
+    .avatar.blue { background: #DCE7FE; color: #1A6EF5; }
+    .avatar.teal { background: #CEF3EA; color: #00A77A; }
+    .avatar.purple { background: #E5DEFD; color: #6B4CE5; }
+
+    .greeting { font-family: var(--uf-font-head); font-weight: 600; font-size: 20px; margin: 6px 0 4px; }
+    .greeting-sub { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+
+    .job-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .job-card-top {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 14px 6px;
+    }
+    .job-trade { font-weight: 600; font-size: 14px; }
+    .badge-soft {
+      background: #F5F7FB; color: var(--muted);
+      font-size: 11px; padding: 4px 8px; border-radius: 999px;
+    }
+    .job-card-body { padding: 4px 14px 12px; display: flex; flex-direction: column; gap: 6px; }
+    .job-row { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text); }
+    .job-row i { font-size: 15px; color: var(--muted); }
+    .job-card-foot {
+      background: #FAFAFB; padding: 8px 14px; font-size: 12px;
+      display: flex; align-items: center; gap: 8px; color: var(--muted);
+      border-top: 1px solid #F0F0F2;
+    }
+    .job-card-foot i { font-size: 14px; }
+
+    /* Tracker */
+    .tracker {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      padding: 4px 0 18px;
+      position: relative;
+    }
+    .track-step { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative; }
+    .track-dot {
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: #E5E7EB;
+      z-index: 1;
+    }
+    .track-dot.done { background: var(--success); }
+    .track-dot.active { background: var(--brand); animation: pulse 1.5s ease-in-out infinite; }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(200,90,42,0.5); }
+      50% { box-shadow: 0 0 0 6px rgba(200,90,42,0); }
+    }
+    .track-label { font-size: 11px; color: var(--muted); text-align: center; }
+    .track-label.done { color: var(--success); }
+    .track-label.active { color: var(--brand); font-weight: 600; }
+    .track-line {
+      position: absolute;
+      top: 5px;
+      left: 50%;
+      right: -50%;
+      height: 2px;
+      background: #E5E7EB;
+      z-index: 0;
+    }
+    .track-line.blue { background: var(--brand); }
+    .track-step:last-child .track-line { display: none; }
+
+    .section-label { font-size: 14px; font-weight: 500; margin: 10px 0 10px; }
+
+    /* Contractor card */
+    .contractor-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+      transition: border-color 0.2s ease;
+    }
+    .cc-row { display: flex; align-items: center; gap: 12px; }
+    .cc-info { flex: 1; min-width: 0; }
+    .cc-name { font-weight: 600; font-size: 14px; }
+    .cc-sub { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 4px; margin-top: 2px; }
+    .cc-sub i { font-size: 13px; }
+    .cc-sub .star { color: #F5A524; }
+
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+    .status-pill.gray { background: #F5F7FB; color: var(--muted); }
+    .status-pill.blue { background: var(--brand); color: #fff; }
+    .status-pill i { font-size: 13px; }
+
+    .quote-btn {
+      width: 100%;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--brand);
+      color: #fff;
+      border: none;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .quote-expand {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+      margin-top: 0;
+    }
+    .quote-expand.open { max-height: 600px; margin-top: 12px; }
+    .quote-inner {
+      background: #FAFBFC;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .quote-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .quote-header .name { font-weight: 600; font-size: 14px; }
+    .quote-table { display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+    .quote-table .row { display: flex; justify-content: space-between; color: var(--text); }
+    .quote-table .row .lbl { color: var(--muted); }
+    .quote-divider { height: 1px; background: var(--border); margin: 10px 0; }
+    .quote-total { display: flex; justify-content: space-between; font-weight: 600; font-size: 15px; }
+    .quote-note { font-size: 11px; color: var(--muted); margin-top: 6px; }
+    .quote-actions { display: flex; gap: 8px; margin-top: 14px; }
+
+    /* Trust bar */
+    .trust-bar {
+      border-top: 1px solid var(--border);
+      margin: 18px -24px -24px;
+      padding: 12px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px;
+    }
+    .trust-item { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); }
+    .trust-item i { font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script>
+const {
+  useState,
+  useEffect,
+  useMemo,
+  useRef
+} = React;
+const TRADES = [{
+  key: 'Plumbing',
+  icon: 'ti-droplet'
+}, {
+  key: 'Electrical',
+  icon: 'ti-bolt'
+}, {
+  key: 'HVAC',
+  icon: 'ti-wind'
+}, {
+  key: 'Carpentry',
+  icon: 'ti-hammer'
+}, {
+  key: 'Painting',
+  icon: 'ti-brush'
+}, {
+  key: 'Landscaping',
+  icon: 'ti-plant'
+}, {
+  key: 'Cleaning',
+  icon: 'ti-sparkles'
+}, {
+  key: 'Roofing',
+  icon: 'ti-home'
+}];
+const TRADE_ICON = Object.fromEntries(TRADES.map(t => [t.key, t.icon]));
+const PROBLEMS = {
+  Plumbing: ['Leaky faucet', 'Clogged drain', 'Water heater issue', 'Running toilet', 'Low water pressure', 'New installation'],
+  Electrical: ['Outlet not working', 'Breaker keeps tripping', 'New light fixture', 'Rewiring needed', 'EV charger install', 'Panel upgrade'],
+  HVAC: ['AC not cooling', 'Heater not working', 'Strange noises', 'New unit installation', 'Maintenance / tune-up', 'Thermostat issues'],
+  Carpentry: ["Door won't close", 'Deck repair', 'Cabinet installation', 'Flooring', 'Window repair', 'Custom shelving'],
+  Painting: ['Interior painting', 'Exterior painting', 'Ceiling repair', 'Trim & molding', 'Deck staining', 'Color consultation'],
+  Landscaping: ['Lawn mowing', 'Tree trimming', 'Garden design', 'Sprinkler system', 'Mulching', 'Drainage issue'],
+  Cleaning: ['Deep clean', 'Move-out clean', 'Post-construction', 'Window cleaning', 'Carpet cleaning', 'Regular housekeeping'],
+  Roofing: ['Roof leak', 'Missing/damaged shingles', 'Full roof replacement', 'Gutter or flashing issue', 'Roof inspection', 'Other']
+};
+const DETAILS = {
+  'Leaky faucet': ['Kitchen', 'Bathroom', 'Outdoor', 'Multiple'],
+  'Clogged drain': ['Sink', 'Shower or tub', 'Toilet', 'Multiple drains'],
+  'Water heater issue': ['No hot water', 'Slow to heat', 'Leaking', 'Making noise'],
+  'Running toilet': ['Runs constantly', 'Runs intermittently', 'Weak flush', "Won't flush"],
+  'Low water pressure': ['One faucet', 'Whole house', 'Hot water only', 'Outdoor only'],
+  'Outlet not working': ['Single outlet', 'Multiple outlets', 'Whole room', 'Outdoor outlet'],
+  'Breaker keeps tripping': ['One circuit', 'Multiple circuits', 'Main breaker', 'After storm'],
+  'New light fixture': ['Ceiling fixture', 'Ceiling fan', 'Under-cabinet', 'Outdoor light'],
+  'Rewiring needed': ['Single room', 'Whole house', 'Basement/attic', 'Old knob-and-tube'],
+  'AC not cooling': ['One room', 'Whole house', 'Not turning on', 'Freezing up'],
+  'Heater not working': ['No heat at all', 'Uneven heating', 'Pilot light issue', "Thermostat won't respond"],
+  'Strange noises': ['Banging', 'Rattling', 'Squealing', 'Clicking'],
+  'Thermostat issues': ["Won't turn on", 'Wrong temperature', 'No display', 'Smart thermostat install']
+};
+const URGENCIES = ['Emergency (today)', 'This week', 'Within a month', 'Just planning'];
+const PROPS = ['House', 'Condo', 'Apartment', 'Commercial'];
+const BUDGETS = ['$200–500', '$500–1,500', '$1,500+', 'Not sure yet'];
+const TIMES = [{
+  key: 'Morning',
+  label: 'Morning (8am–12pm)',
+  icon: 'ti-sunrise'
+}, {
+  key: 'Afternoon',
+  label: 'Afternoon (12pm–5pm)',
+  icon: 'ti-sun'
+}, {
+  key: 'Evening',
+  label: 'Evening (5pm–8pm)',
+  icon: 'ti-moon'
+}];
+const TODAY = new Date();
+const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+function buildDays() {
+  const out = [];
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(TODAY);
+    d.setDate(TODAY.getDate() + i);
+    out.push({
+      key: d.toISOString().slice(0, 10),
+      dow: DOW[d.getDay()],
+      dnum: d.getDate(),
+      isToday: i === 0,
+      faded: false
+    });
+  }
+  return out;
+}
+function fmtPhone(raw) {
+  const d = (raw || '').replace(/\D/g, '').slice(0, 10);
+  if (d.length === 0) return '';
+  if (d.length < 4) return '(' + d;
+  if (d.length < 7) return '(' + d.slice(0, 3) + ') ' + d.slice(3);
+  return '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6);
+}
+function availabilitySummary(lead) {
+  const {
+    availability
+  } = lead;
+  if (!availability) return '';
+  if (availability.flexible) return 'Flexible';
+  const days = availability.days || [];
+  const times = availability.times || [];
+  const dayLabels = days.map(k => {
+    const d = new Date(k + 'T00:00:00');
+    return DOW[d.getDay()] + ' ' + d.getDate();
+  });
+  const parts = [];
+  if (dayLabels.length) parts.push(dayLabels.join(', '));
+  if (times.length) parts.push(times.join(' or ') + ' preferred');
+  return parts.join(' · ');
+}
+function initials(name) {
+  if (!name) return '';
+  const parts = name.trim().split(/\s+/);
+  return (parts[0]?.[0] || '') + (parts[1]?.[0] || '');
+}
+function AvailabilityPicker({
+  value,
+  onChange
+}) {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const [viewYear, setViewYear] = useState(today.getFullYear());
+  const [viewMonth, setViewMonth] = useState(today.getMonth());
+  const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const DAY_LABELS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+  const TIME_SLOTS = ['Morning (8–12)', 'Afternoon (12–5)', 'Evening (5–8)'];
+  const TIME_KEYS = ['Morning', 'Afternoon', 'Evening'];
+  const TIME_ICONS = ['ti-sunrise', 'ti-sun', 'ti-sunset'];
+  function buildGrid() {
+    const first = new Date(viewYear, viewMonth, 1);
+    const last = new Date(viewYear, viewMonth + 1, 0);
+    const cells = [];
+    for (let i = 0; i < first.getDay(); i++) cells.push(null);
+    for (let d = 1; d <= last.getDate(); d++) cells.push(new Date(viewYear, viewMonth, d));
+    while (cells.length % 7 !== 0) cells.push(null);
+    return cells;
+  }
+  function toKey(d) {
+    if (!d) return null;
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function isPast(d) {
+    return d < today;
+  }
+  function isSelected(d) {
+    return d && value.days.includes(toKey(d));
+  }
+  function toggleDay(d) {
+    if (!d || isPast(d)) return;
+    const k = toKey(d);
+    const next = value.days.includes(k) ? value.days.filter(x => x !== k) : [...value.days, k];
+    onChange({
+      ...value,
+      days: next
+    });
+  }
+  function toggleTime(key) {
+    if (value.flexible) return;
+    const next = value.times.includes(key) ? value.times.filter(t => t !== key) : [...value.times, key];
+    onChange({
+      ...value,
+      times: next
+    });
+  }
+  function toggleFlexible(checked) {
+    onChange({
+      ...value,
+      flexible: checked,
+      times: checked ? [] : value.times
+    });
+  }
+  function prevMonth() {
+    if (viewMonth === 0) {
+      setViewMonth(11);
+      setViewYear(y => y - 1);
+    } else setViewMonth(m => m - 1);
+  }
+  function nextMonth() {
+    if (viewMonth === 11) {
+      setViewMonth(0);
+      setViewYear(y => y + 1);
+    } else setViewMonth(m => m + 1);
+  }
+  const atMinMonth = viewYear === today.getFullYear() && viewMonth === today.getMonth();
+  const cells = buildGrid();
+  return React.createElement("div", {
+    className: "avail-picker"
+  }, React.createElement("div", {
+    className: "cal-header"
+  }, React.createElement("button", {
+    type: "button",
+    className: "cal-nav",
+    onClick: prevMonth,
+    disabled: atMinMonth,
+    "aria-label": "Previous month"
+  }, React.createElement("i", {
+    className: "ti ti-chevron-left"
+  })), React.createElement("span", {
+    className: "cal-month-label"
+  }, MONTH_NAMES[viewMonth], " ", viewYear), React.createElement("button", {
+    type: "button",
+    className: "cal-nav",
+    onClick: nextMonth,
+    "aria-label": "Next month"
+  }, React.createElement("i", {
+    className: "ti ti-chevron-right"
+  }))), React.createElement("div", {
+    className: "cal-dow-row"
+  }, DAY_LABELS.map(l => React.createElement("div", {
+    key: l,
+    className: "cal-dow"
+  }, l))), React.createElement("div", {
+    className: "cal-grid",
+    key: `${viewYear}-${viewMonth}`
+  }, cells.map((d, i) => {
+    if (!d) return React.createElement("div", {
+      key: `blank-${i}`,
+      className: "cal-cell cal-blank"
+    });
+    const past = isPast(d);
+    const selected = isSelected(d);
+    const isToday = toKey(d) === toKey(today);
+    return React.createElement("button", {
+      type: "button",
+      key: toKey(d),
+      className: 'cal-cell' + (past ? ' cal-past' : '') + (selected ? ' cal-selected' : '') + (isToday ? ' cal-today' : ''),
+      onClick: () => toggleDay(d),
+      disabled: past,
+      "aria-label": d.toDateString(),
+      "aria-pressed": selected
+    }, d.getDate(), selected && React.createElement("span", {
+      className: "cal-check"
+    }, "✓"));
+  })), value.days.length > 0 && React.createElement("div", {
+    className: "cal-selection-summary"
+  }, React.createElement("i", {
+    className: "ti ti-calendar-check"
+  }), value.days.length === 1 ? '1 day selected' : `${value.days.length} days selected`, React.createElement("button", {
+    type: "button",
+    className: "cal-clear",
+    onClick: () => onChange({
+      ...value,
+      days: []
+    })
+  }, "Clear")), React.createElement("p", {
+    className: "field-label",
+    style: {
+      marginTop: 20
+    }
+  }, "Preferred time of day"), React.createElement("div", {
+    className: "time-slot-row"
+  }, TIME_SLOTS.map((label, i) => React.createElement("button", {
+    type: "button",
+    key: TIME_KEYS[i],
+    className: 'time-slot' + (value.times.includes(TIME_KEYS[i]) ? ' selected' : ''),
+    onClick: () => toggleTime(TIME_KEYS[i]),
+    disabled: value.flexible,
+    style: value.flexible ? {
+      opacity: 0.45,
+      cursor: 'not-allowed'
+    } : null
+  }, React.createElement("i", {
+    className: 'ti ' + TIME_ICONS[i] + ' time-slot-icon'
+  }), React.createElement("span", {
+    className: "time-slot-label"
+  }, label)))), React.createElement("label", {
+    className: "flexible-toggle"
+  }, React.createElement("input", {
+    type: "checkbox",
+    checked: value.flexible,
+    onChange: e => toggleFlexible(e.target.checked)
+  }), React.createElement("span", {
+    className: "flex-track"
+  }, React.createElement("span", {
+    className: "flex-thumb"
+  })), React.createElement("span", {
+    className: "flex-label"
+  }, "I'm flexible — any time works")));
+}
+function ProgressBar({
+  step,
+  total
+}) {
+  const pct = Math.min(100, Math.max(0, step / total * 100));
+  return React.createElement("div", {
+    className: "progress-track"
+  }, React.createElement("div", {
+    className: "progress-fill",
+    style: {
+      width: `${pct}%`
+    }
+  }));
+}
+function BackBtn({
+  onClick,
+  label
+}) {
+  return React.createElement("button", {
+    className: "back-btn",
+    onClick: onClick,
+    "aria-label": label || "Back",
+    title: label || "Back"
+  }, React.createElement("i", {
+    className: "ti ti-chevron-left"
+  }));
+}
+function Step1({
+  onPick
+}) {
+  const [pressed, setPressed] = useState(null);
+  return React.createElement("div", null, React.createElement("div", {
+    className: "head-row"
+  }, React.createElement(BackBtn, {
+    onClick: () => { window.location.href = '/'; },
+    label: "Back to home"
+  }), React.createElement("h1", {
+    className: "heading-xl",
+    style: { margin: 0 }
+  }, "What do you need help with?")), React.createElement("p", {
+    className: "sub"
+  }, "Select a category to get started"), React.createElement("div", {
+    className: "trade-grid"
+  }, TRADES.map(t => React.createElement("button", {
+    type: "button",
+    key: t.key,
+    className: 'trade-card' + (pressed === t.key ? ' pressing uf-pop' : ''),
+    onClick: () => {
+      setPressed(t.key);
+      setTimeout(() => onPick(t.key), 110);
+    }
+  }, React.createElement("i", {
+    className: 'ti ' + t.icon
+  }), React.createElement("span", null, t.key)))));
+}
+function Step2({
+  trade,
+  onPick,
+  onBack
+}) {
+  if (trade === 'Other') {
+    const [text, setText] = useState('');
+    return React.createElement("div", null, React.createElement("div", {
+      className: "head-row"
+    }, React.createElement(BackBtn, {
+      onClick: onBack
+    }), React.createElement("h1", {
+      className: "heading-xl",
+      style: {
+        margin: 0
+      }
+    }, "Tell us what you need")), React.createElement("p", {
+      className: "field-sub"
+    }, "Describe the job in your own words — we'll match you with the right pro."), React.createElement("div", {
+      className: "field"
+    }, React.createElement("div", {
+      className: "input-wrap"
+    }, React.createElement("textarea", {
+      className: "input",
+      rows: 5,
+      placeholder: "e.g. My kitchen sink has been leaking for a week and I think the pipe under it needs replacing.",
+      value: text,
+      onChange: e => setText(e.target.value)
+    }))), React.createElement("button", {
+      className: "btn-primary",
+      disabled: !text.trim(),
+      onClick: () => onPick(text.trim())
+    }, React.createElement("span", null, "Continue")));
+  }
+  return React.createElement("div", null, React.createElement("div", {
+    className: "head-row"
+  }, React.createElement(BackBtn, {
+    onClick: onBack
+  }), React.createElement("h1", {
+    className: "heading-xl",
+    style: {
+      margin: 0
+    }
+  }, "What's the issue?")), React.createElement("span", {
+    className: "pill-trade"
+  }, React.createElement("i", {
+    className: 'ti ' + TRADE_ICON[trade]
+  }), trade), React.createElement("div", {
+    className: "chip-list"
+  }, PROBLEMS[trade].map(p => React.createElement("button", {
+    key: p,
+    className: "chip",
+    onClick: () => onPick(p)
+  }, React.createElement("span", null, p), React.createElement("i", {
+    className: "ti ti-chevron-right"
+  })))));
+}
+function Step3({
+  problem,
+  onPick,
+  onBack
+}) {
+  const opts = DETAILS[problem] || [];
+  return React.createElement("div", null, React.createElement("div", {
+    className: "head-row"
+  }, React.createElement(BackBtn, {
+    onClick: onBack
+  }), React.createElement("h1", {
+    className: "heading-xl",
+    style: {
+      margin: 0
+    }
+  }, "Tell us a bit more")), React.createElement("span", {
+    className: "pill-trade"
+  }, problem), React.createElement("div", {
+    className: "chip-list"
+  }, opts.map(o => React.createElement("button", {
+    key: o,
+    className: "chip",
+    onClick: () => onPick(o)
+  }, React.createElement("span", null, o), React.createElement("i", {
+    className: "ti ti-chevron-right"
+  })))));
+}
+function Step4({
+  lead,
+  setLead,
+  onContinue,
+  onBack,
+  submitting,
+  submitError,
+  ctaLabel
+}) {
+  const a = lead.availability || {
+    days: [],
+    times: [],
+    flexible: false
+  };
+  const isPresetBudget = BUDGETS.includes(lead.budgetRange);
+  const isCustomBudget = !!lead.budgetRange && !isPresetBudget;
+  const [showCustomBudget, setShowCustomBudget] = useState(isCustomBudget);
+  const [customBudgetValue, setCustomBudgetValue] = useState(isCustomBudget ? lead.budgetRange.replace(/[^0-9.]/g, '') : '');
+  const anyChoice = a.days?.length || a.times?.length || a.flexible;
+  const summary = anyChoice ? (() => {
+    const days = a.days.map(k => {
+      const d = new Date(k + 'T00:00:00');
+      return DOW[d.getDay()] + ' ' + d.getDate();
+    });
+    if (a.flexible) {
+      return (days.length ? days.join(', ') + ' · ' : '') + 'Flexible — any time';
+    }
+    const parts = [];
+    if (days.length) parts.push(days.join(', '));
+    if (a.times.length) parts.push(a.times.join(' or ') + ' preferred');
+    return parts.join(' · ');
+  })() : '';
+  return React.createElement("div", null, React.createElement("div", {
+    className: "head-row"
+  }, React.createElement(BackBtn, {
+    onClick: onBack
+  }), React.createElement("h1", {
+    className: "heading-xl",
+    style: {
+      margin: 0
+    }
+  }, "Job details")), React.createElement("div", {
+    className: "section"
+  }, React.createElement("p", {
+    className: "field-label"
+  }, "How soon do you need this?"), React.createElement("div", {
+    className: "chip-row"
+  }, URGENCIES.map(u => React.createElement("button", {
+    key: u,
+    className: 'chip-inline' + (lead.urgency === u ? ' selected' : ''),
+    onClick: () => setLead({
+      ...lead,
+      urgency: u
+    })
+  }, u)))), React.createElement("div", {
+    className: "section"
+  }, React.createElement("p", {
+    className: "field-label"
+  }, "What type of property?"), React.createElement("div", {
+    className: "chip-row"
+  }, PROPS.map(p => React.createElement("button", {
+    key: p,
+    className: 'chip-inline' + (lead.propertyType === p ? ' selected' : ''),
+    onClick: () => setLead({
+      ...lead,
+      propertyType: p
+    })
+  }, p)))), React.createElement("div", {
+    className: "section"
+  }, React.createElement("p", {
+    className: "field-label"
+  }, "What's your budget? (optional)"), React.createElement("div", {
+    className: "chip-row"
+  }, React.createElement("button", {
+    key: "custom",
+    className: 'chip-inline' + (showCustomBudget ? ' selected' : ''),
+    onClick: () => {
+      setShowCustomBudget(true);
+      setLead({
+        ...lead,
+        budgetRange: customBudgetValue ? '$' + customBudgetValue : null
+      });
+    }
+  }, "Enter amount"), BUDGETS.map(b => React.createElement("button", {
+    key: b,
+    className: 'chip-inline' + (!showCustomBudget && lead.budgetRange === b ? ' selected' : ''),
+    onClick: () => {
+      setShowCustomBudget(false);
+      setLead({
+        ...lead,
+        budgetRange: b
+      });
+    }
+  }, b))), showCustomBudget && React.createElement("div", {
+    className: "field",
+    style: {
+      marginTop: 10
+    }
+  }, React.createElement("div", {
+    className: "input-wrap"
+  }, React.createElement("input", {
+    className: "input",
+    type: "number",
+    min: "0",
+    inputMode: "numeric",
+    placeholder: "e.g. 150",
+    value: customBudgetValue,
+    onChange: e => {
+      const v = e.target.value;
+      setCustomBudgetValue(v);
+      setLead({
+        ...lead,
+        budgetRange: v ? '$' + v : null
+      });
+    }
+  })))), React.createElement("div", {
+    className: "section"
+  }, React.createElement("p", {
+    className: "field-label"
+  }, "When are you available for a visit?"), React.createElement("p", {
+    className: "field-sub"
+  }, "Contractors will only reach out at times that work for you"), React.createElement(AvailabilityPicker, {
+    value: a,
+    onChange: next => setLead({
+      ...lead,
+      availability: next
+    })
+  })), anyChoice && React.createElement("div", {
+    className: "summary-pill"
+  }, summary), React.createElement("div", {
+    style: {
+      height: 16
+    }
+  }), submitError && React.createElement("div", {
+    className: "err-msg",
+    style: {
+      textAlign: 'center',
+      marginBottom: 8
+    }
+  }, submitError), React.createElement("button", {
+    className: "btn-primary",
+    disabled: !lead.urgency || submitting,
+    onClick: onContinue
+  }, submitting && React.createElement("span", {
+    className: "spinner"
+  }), React.createElement("span", null, ctaLabel || 'Continue')));
+}
+function Step5({
+  lead,
+  setLead,
+  onSubmit,
+  onBack
+}) {
+  const [name, setName] = useState(lead.name || '');
+  const [email, setEmail] = useState(lead.email || '');
+  const [password, setPassword] = useState('');
+  const [showPw, setShowPw] = useState(false);
+  const [phone, setPhone] = useState(fmtPhone(lead.phone || ''));
+  const [zip, setZip] = useState(lead.zip || '');
+  const [touched, setTouched] = useState({});
+  const [submitting, setSubmitting] = useState(false);
+  const [serverError, setServerError] = useState('');
+  const rawPhone = phone.replace(/\D/g, '');
+  const errors = {
+    name: name.trim().length < 2 ? 'Please enter your full name' : '',
+    email: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ? 'Enter a valid email address' : '',
+    password: password.length < 8 ? 'Password must be at least 8 characters' : '',
+    phone: rawPhone.length !== 10 ? 'Enter a valid 10-digit phone number' : '',
+    zip: !/^\d{5}$/.test(zip) ? 'Enter a 5-digit ZIP code' : ''
+  };
+  const valid = !errors.name && !errors.email && !errors.password && !errors.phone && !errors.zip;
+  const submit = async () => {
+    if (!valid || submitting) return;
+    setSubmitting(true);
+    setServerError('');
+    try {
+      const res = await fetch('/api/auth/register/homeowner', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim().toLowerCase(),
+          password,
+          phone: rawPhone,
+          service: lead.trade,
+          job_title: lead.problem || null,
+          description: lead.detail || null,
+          urgency: lead.urgency || null,
+          property_type: lead.propertyType || null,
+          budget_range: lead.budgetRange || null,
+          zip_code: zip,
+          availability: lead.availability || null
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setServerError(data.error || 'Something went wrong. Please try again.');
+        setSubmitting(false);
+        return;
+      }
+      localStorage.setItem('urbanfix_token', data.token);
+      localStorage.setItem('urbanfix_userId', data.userId);
+      localStorage.setItem('urbanfix_role', data.role);
+      localStorage.setItem('urbanfix_name', data.name);
+      setLead({
+        ...lead,
+        name: name.trim(),
+        email: email.trim(),
+        phone: rawPhone,
+        zip
+      });
+      onSubmit();
+    } catch (err) {
+      setServerError('Could not connect. Please try again.');
+      setSubmitting(false);
+    }
+  };
+  return React.createElement("div", null, React.createElement("div", {
+    className: "head-row"
+  }, React.createElement(BackBtn, {
+    onClick: onBack
+  }), React.createElement("h1", {
+    className: "heading-xl",
+    style: {
+      margin: 0,
+      fontSize: 20
+    }
+  }, "Almost there")), React.createElement("p", {
+    className: "sub"
+  }, "Create your free account to track quotes and message contractors."), React.createElement("div", {
+    className: "lead-summary"
+  }, React.createElement("div", {
+    className: "row"
+  }, React.createElement("i", {
+    className: 'ti ' + (TRADE_ICON[lead.trade] || 'ti-tool')
+  }), React.createElement("span", null, [lead.trade, lead.problem, lead.detail].filter(Boolean).join(' · '))), React.createElement("div", {
+    className: "row"
+  }, React.createElement("i", {
+    className: "ti ti-calendar"
+  }), React.createElement("span", null, lead.urgency, availabilitySummary(lead) ? ' · ' + availabilitySummary(lead) : ''))), React.createElement("div", {
+    className: "field"
+  }, React.createElement("div", {
+    className: "input-wrap"
+  }, React.createElement("input", {
+    className: 'input' + (touched.name && errors.name ? ' has-error' : '') + (!errors.name ? ' has-success' : ''),
+    type: "text",
+    autoComplete: "name",
+    placeholder: "Your full name",
+    value: name,
+    onChange: e => setName(e.target.value),
+    onBlur: () => setTouched(t => ({
+      ...t,
+      name: true
+    }))
+  }), !errors.name && React.createElement("i", {
+    className: "ti ti-check input-check"
+  })), touched.name && errors.name && React.createElement("div", {
+    className: "err-msg"
+  }, errors.name)), React.createElement("div", {
+    className: "field"
+  }, React.createElement("div", {
+    className: "input-wrap"
+  }, React.createElement("input", {
+    className: 'input' + (touched.email && errors.email ? ' has-error' : '') + (!errors.email ? ' has-success' : ''),
+    type: "email",
+    autoComplete: "email",
+    placeholder: "Email address",
+    value: email,
+    onChange: e => setEmail(e.target.value),
+    onBlur: () => setTouched(t => ({
+      ...t,
+      email: true
+    }))
+  }), !errors.email && React.createElement("i", {
+    className: "ti ti-check input-check"
+  })), touched.email && errors.email && React.createElement("div", {
+    className: "err-msg"
+  }, errors.email)), React.createElement("div", {
+    className: "field"
+  }, React.createElement("div", {
+    className: "input-wrap"
+  }, React.createElement("input", {
+    className: 'input pw-input' + (touched.password && errors.password ? ' has-error' : ''),
+    type: showPw ? 'text' : 'password',
+    autoComplete: "new-password",
+    placeholder: "Create a password (8+ characters)",
+    value: password,
+    onChange: e => setPassword(e.target.value),
+    onBlur: () => setTouched(t => ({
+      ...t,
+      password: true
+    }))
+  }), React.createElement("button", {
+    type: "button",
+    className: "pw-toggle",
+    onClick: () => setShowPw(s => !s),
+    "aria-label": showPw ? 'Hide password' : 'Show password',
+    "aria-pressed": showPw
+  }, React.createElement("i", {
+    className: 'ti ' + (showPw ? 'ti-eye-off' : 'ti-eye'),
+    "aria-hidden": true
+  }))), touched.password && errors.password && React.createElement("div", {
+    className: "err-msg"
+  }, errors.password)), React.createElement("div", {
+    className: "field"
+  }, React.createElement("div", {
+    className: "input-wrap"
+  }, React.createElement("input", {
+    className: 'input' + (touched.phone && errors.phone ? ' has-error' : '') + (!errors.phone ? ' has-success' : ''),
+    type: "tel",
+    autoComplete: "tel",
+    placeholder: "(555) 867-5309",
+    value: phone,
+    onChange: e => setPhone(fmtPhone(e.target.value)),
+    onBlur: () => setTouched(t => ({
+      ...t,
+      phone: true
+    }))
+  }), !errors.phone && React.createElement("i", {
+    className: "ti ti-check input-check"
+  })), touched.phone && errors.phone && React.createElement("div", {
+    className: "err-msg"
+  }, errors.phone)), React.createElement("div", {
+    className: "field"
+  }, React.createElement("div", {
+    className: "input-wrap"
+  }, React.createElement("input", {
+    className: 'input' + (touched.zip && errors.zip ? ' has-error' : '') + (!errors.zip ? ' has-success' : ''),
+    type: "text",
+    inputMode: "numeric",
+    maxLength: 5,
+    autoComplete: "postal-code",
+    placeholder: "ZIP code",
+    value: zip,
+    onChange: e => setZip(e.target.value.replace(/\D/g, '').slice(0, 5)),
+    onBlur: () => setTouched(t => ({
+      ...t,
+      zip: true
+    }))
+  }), !errors.zip && React.createElement("i", {
+    className: "ti ti-check input-check"
+  })), touched.zip && errors.zip && React.createElement("div", {
+    className: "err-msg"
+  }, errors.zip)), serverError && React.createElement("div", {
+    className: "err-msg",
+    style: {
+      textAlign: 'center',
+      marginBottom: 8
+    }
+  }, serverError), React.createElement("div", {
+    className: "trust-line"
+  }, React.createElement("i", {
+    className: "ti ti-lock"
+  }), React.createElement("span", null, "Your project details stay in UrbanFix so you can compare replies in one place")), React.createElement("button", {
+    className: "btn-primary",
+    disabled: !valid || submitting,
+    onClick: submit
+  }, submitting ? React.createElement(React.Fragment, null, React.createElement("span", {
+    className: "spinner"
+  }), React.createElement("span", null, "Creating your account…")) : React.createElement(React.Fragment, null, React.createElement("span", null, "Create account & find contractors"), React.createElement("i", {
+    className: "ti ti-arrow-right"
+  }))));
+}
+function App() {
+  const initialTrade = (() => {
+    const p = new URLSearchParams(window.location.search).get('trade');
+    return (TRADES.some(t => t.key === p) || p === 'Other') ? p : null;
+  })();
+  const authToken = localStorage.getItem('urbanfix_token');
+  const authRole = localStorage.getItem('urbanfix_role');
+  const isAuthedHomeowner = !!authToken && authRole === 'homeowner';
+  const [currentStep, setCurrentStep] = useState(initialTrade ? 2 : 1);
+  const [direction, setDirection] = useState('forward');
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+  const [lead, setLead] = useState({
+    trade: initialTrade,
+    problem: null,
+    detail: null,
+    urgency: null,
+    propertyType: null,
+    budgetRange: null,
+    availability: {
+      days: [],
+      times: [],
+      flexible: false
+    },
+    name: '',
+    phone: '',
+    zip: ''
+  });
+  const TOTAL_STEPS = isAuthedHomeowner ? 4 : 5;
+  const advance = to => {
+    setDirection('forward');
+    setCurrentStep(to);
+  };
+  const back = to => {
+    setDirection('back');
+    setCurrentStep(to);
+  };
+  const pickTrade = trade => {
+    setLead(l => ({
+      ...l,
+      trade,
+      problem: null,
+      detail: null
+    }));
+    advance(2);
+  };
+  const pickProblem = problem => {
+    const hasDetail = !!DETAILS[problem];
+    setLead(l => ({
+      ...l,
+      problem,
+      detail: hasDetail ? null : null
+    }));
+    advance(hasDetail ? 3 : 4);
+  };
+  const pickDetail = detail => {
+    setLead(l => ({
+      ...l,
+      detail
+    }));
+    advance(4);
+  };
+  const backFrom4 = () => {
+    const hasDetail = !!DETAILS[lead.problem];
+    back(hasDetail ? 3 : 2);
+  };
+  const submitAsAuthedHomeowner = async () => {
+    if (submitting) return;
+    setSubmitting(true);
+    setSubmitError('');
+    try {
+      const res = await fetch('/api/leads', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + authToken
+        },
+        body: JSON.stringify({
+          service: lead.trade,
+          job_title: lead.problem || null,
+          description: lead.detail || null,
+          urgency: lead.urgency || null,
+          property_type: lead.propertyType || null,
+          budget_range: lead.budgetRange || null,
+          availability: lead.availability || null
+        })
+      });
+      if (res.status === 401) {
+        localStorage.clear();
+        window.location.href = 'login.html?session=expired';
+        return;
+      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setSubmitError(data.error || 'Could not submit your request. Please try again.');
+        setSubmitting(false);
+        return;
+      }
+      window.location.href = 'homeowner-dashboard.html?newJob=1';
+    } catch (err) {
+      setSubmitError('Could not connect. Please try again.');
+      setSubmitting(false);
+    }
+  };
+  const handleStep4Continue = () => {
+    if (isAuthedHomeowner) {
+      submitAsAuthedHomeowner();
+    } else {
+      advance(5);
+    }
+  };
+  const stepEl = (() => {
+    switch (currentStep) {
+      case 1:
+        return React.createElement(Step1, {
+          onPick: pickTrade
+        });
+      case 2:
+        return React.createElement(Step2, {
+          trade: lead.trade,
+          onPick: pickProblem,
+          onBack: () => back(1)
+        });
+      case 3:
+        return React.createElement(Step3, {
+          problem: lead.problem,
+          onPick: pickDetail,
+          onBack: () => back(2)
+        });
+      case 4:
+        return React.createElement(Step4, {
+          lead: lead,
+          setLead: setLead,
+          onContinue: handleStep4Continue,
+          onBack: backFrom4,
+          submitting: submitting,
+          submitError: submitError,
+          ctaLabel: isAuthedHomeowner ? submitting ? 'Submitting…' : 'Submit request' : 'Continue'
+        });
+      case 5:
+        return React.createElement(Step5, {
+          lead: lead,
+          setLead: setLead,
+          onSubmit: () => {
+            window.location.href = 'homeowner-dashboard.html?newJob=1';
+          },
+          onBack: () => back(4)
+        });
+      default:
+        return null;
+    }
+  })();
+  return React.createElement("div", {
+    className: "page"
+  }, React.createElement("a", {
+    className: "funnel-brand",
+    href: "/"
+  }, "Urban", React.createElement("span", {
+    className: "r"
+  }, "Fix")), React.createElement("div", {
+    className: "shell"
+  }, React.createElement("div", {
+    className: "card"
+  }, React.createElement(ProgressBar, {
+    step: currentStep,
+    total: TOTAL_STEPS
+  }), React.createElement("div", {
+    className: "card-body"
+  }, React.createElement("div", {
+    key: currentStep,
+    className: 'step-wrap ' + direction
+  }, stepEl)))));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App, null));
+  </script>
+</body>
+</html>
