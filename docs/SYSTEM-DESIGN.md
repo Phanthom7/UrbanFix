@@ -1123,6 +1123,22 @@ Agent lanes open at phase 2, not before.
   implemented wrongly.
 - **D31 Staging: approved.** Separate Firebase project for integration tests,
   migration rehearsal, and restore drills. Section 7.
+- **D32 Extraction model: open weights locally for development, Claude at
+  ship.** Receipt extraction goes behind a provider port with two adapters.
+  Development and manual testing run a local vision model through Ollama, so
+  the work is not blocked on a paid key and real receipts never leave the
+  machine. Shipping switches the adapter by configuration, not by editing
+  extraction code. Two consequences that are easy to miss:
+
+  - **Automated tests never call a model, local or remote.** A test that
+    invokes an LLM is slow, non-deterministic and cannot run in CI. Unit tests
+    run against recorded fixtures through the port. The live model is exercised
+    by a manual script, outside `npm test`.
+  - **PDFs need rasterising for the local adapter.** Claude accepts a PDF as a
+    document block. A local vision model accepts images only, so the Ollama
+    adapter converts PDF pages to PNG first. The Anthropic adapter keeps
+    sending the PDF as-is. The port hides the difference; the adapters do not
+    pretend it is absent.
 
 ### Assumptions resolved 16 Dec 2026
 
